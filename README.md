@@ -3708,3 +3708,16 @@ php artisan optimize:clear
 ### Files Modified
 - resources/views/dynamic-page.blade.php
 - README.md
+
+
+
+## Changelog — 2026-11-29 (Part 133: Upgrade audits.old_values & new_values Columns to LONGTEXT)
+
+### What Changed
+- **Audit Log Column Size Fix (`database/migrations/2026_11_29_000001_alter_audits_values_to_longtext.php`)**:
+  - Updated `audits.old_values` and `audits.new_values` from `TEXT` (64 KB limit) to `LONGTEXT` (4 GB limit).
+  - Resolves `SQLSTATE[22001]: 1406 Data too long for column 'old_values'` when saving large rich-text project/page HTML content in CMS.
+
+### Files Modified
+- database/migrations/2026_11_29_000001_alter_audits_values_to_longtext.php (created)
+- README.md
