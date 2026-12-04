@@ -97,7 +97,7 @@
                             <td><div class="adm-truncate">{{ $lead->project ?? 'Saima' }}</div></td>
                             <td>
                                 @if($lead->page_url)
-                                    <a href="{{ $lead->page_url }}" target="_blank" rel="noopener noreferrer" style="color: #1a4731; font-weight: 600; font-size: 12px; text-decoration: underline; max-width: 200px; display: inline-block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ $lead->page_url }}">
+                                    <a href="{{ $lead->page_url }}" target="_blank" rel="noopener noreferrer" style="color: #BFA16A; font-weight: 600; font-size: 12px; text-decoration: underline; max-width: 200px; display: inline-block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="{{ $lead->page_url }}">
                                         {{ $lead->page_url }} ↗
                                     </a>
                                 @else

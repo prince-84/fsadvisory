@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Blog;
 use App\Models\City;
 use App\Models\Community;
+use App\Models\Guide;
 use App\Models\Page;
 use App\Models\Project;
 use App\Models\SiteSetting;
@@ -140,9 +141,9 @@ class SitemapController extends Controller
             ->first();
         $blogLastmod = $this->formatDate($latestBlog?->updated_at ?? now());
 
-        // 6. Dynamic pages latest updated_at
+        // 6. Dynamic pages latest updated_at (excludes guides main page & guide detail pages)
         $excludedSlugs = array_merge(
-            ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer'],
+            ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer', 'guides'],
             Page::projectSlugs(),
             City::pluck('slug')->all(),
             Community::pluck('slug')->all()
@@ -150,7 +151,8 @@ class SitemapController extends Controller
         $excludedPageIds = array_merge(
             Project::whereNotNull('page_id')->pluck('page_id')->all(),
             City::whereNotNull('page_id')->pluck('page_id')->all(),
-            Community::whereNotNull('page_id')->pluck('page_id')->all()
+            Community::whereNotNull('page_id')->pluck('page_id')->all(),
+            Guide::whereNotNull('page_id')->pluck('page_id')->all()
         );
         $latestDynamicPage = Page::where('is_published', true)
             ->where(function ($q) { $q->whereNull('status')->orWhere('status', '!=', 'draft'); })
@@ -167,12 +169,20 @@ class SitemapController extends Controller
             ->first();
         $devLastmod = $this->formatDate($latestDeveloper?->updated_at ?? now());
 
+        // 8. Guides (main page + detail pages) latest updated_at
+        $latestGuide = $this->publishedGuidesQuery()->orderBy('updated_at', 'desc')->first();
+        $guidesMainPage = Page::where('slug', 'guides')->first();
+        $guideLastmod = $this->formatDate(
+            collect([$latestGuide?->updated_at, $guidesMainPage?->updated_at])->filter()->max() ?? now()
+        );
+
         $sitemaps = [
             ['url' => $baseUrl . '/sitemap/page-sitemap.xml',      'lastmod' => $coreLastmod],
             ['url' => $baseUrl . '/sitemap/developer-sitemap.xml', 'lastmod' => $devLastmod],
             ['url' => $baseUrl . '/sitemap/project-sitemap.xml',   'lastmod' => $projLastmod],
             ['url' => $baseUrl . '/sitemap/city-sitemap.xml',      'lastmod' => $cityLastmod],
             ['url' => $baseUrl . '/sitemap/area-sitemap.xml',      'lastmod' => $areaLastmod],
+            ['url' => $baseUrl . '/sitemap/guide-sitemap.xml',     'lastmod' => $guideLastmod],
             ['url' => $baseUrl . '/sitemap/blog-sitemap.xml',      'lastmod' => $blogLastmod],
             ['url' => $baseUrl . '/sitemap/dynamic-sitemap.xml',   'lastmod' => $dynamicLastmod],
         ];
@@ -382,6 +392,77 @@ class SitemapController extends Controller
     }
 
     /**
+     * Active & published guides only (draft guides never appear in any sitemap).
+     */
+    protected function publishedGuidesQuery()
+    {
+        return Guide::where('is_active', true)
+            ->where(function ($q) {
+                $q->whereNull('status')->orWhere('status', '!=', 'draft');
+            })
+            ->where(function ($q) {
+                $q->whereNull('page_id')->orWhereHas('page', function ($p) {
+                    $p->where('is_published', true)
+                      ->where(function ($s) {
+                          $s->whereNull('status')->orWhere('status', '!=', 'draft');
+                      });
+                });
+            });
+    }
+
+    /**
+     * /sitemap/guide-sitemap.xml:
+     * Outputs the Guides main page (/guides) plus all published guide detail pages (/guide/{slug}).
+     */
+    public function guideSitemap(): Response
+    {
+        $baseUrl = $this->getBaseUrl();
+
+        $guides = $this->publishedGuidesQuery()
+            ->with('page')
+            ->orderBy('order', 'asc')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        $mainPage = Page::where('slug', 'guides')->first();
+        $mainPageVisible = !$mainPage || ($mainPage->is_published && $mainPage->status !== 'draft');
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+        if ($mainPageVisible) {
+            $mainLastmod = $this->formatDate(
+                collect([$mainPage?->updated_at, $guides->max('updated_at')])->filter()->max() ?? now()
+            );
+            $xml .= "    <url>\n";
+            $xml .= "        <loc>{$baseUrl}/guides</loc>\n";
+            $xml .= "        <lastmod>{$mainLastmod}</lastmod>\n";
+            $xml .= "        <changefreq>daily</changefreq>\n";
+            $xml .= "        <priority>0.8</priority>\n";
+            $xml .= "    </url>\n";
+        }
+
+        foreach ($guides as $guide) {
+            $cleanSlug = ltrim(preg_replace('#^guide/#', '', trim((string) $guide->slug, '/')), '/');
+            if ($cleanSlug === '') continue;
+
+            $loc = $baseUrl . '/guide/' . $cleanSlug;
+            $lastmod = $this->formatDate($guide->page?->updated_at ?? $guide->updated_at ?? now());
+
+            $xml .= "    <url>\n";
+            $xml .= "        <loc>{$loc}</loc>\n";
+            $xml .= "        <lastmod>{$lastmod}</lastmod>\n";
+            $xml .= "        <changefreq>weekly</changefreq>\n";
+            $xml .= "        <priority>0.8</priority>\n";
+            $xml .= "    </url>\n";
+        }
+
+        $xml .= '</urlset>';
+
+        return $this->xmlResponse($xml);
+    }
+
+    /**
      * /sitemap/blog-sitemap.xml:
      * Outputs all published blog posts (/blog/{slug}) with priority 0.8.
      */
@@ -437,7 +518,7 @@ class SitemapController extends Controller
     {
         $baseUrl = $this->getBaseUrl();
 
-        $coreSlugs = ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer'];
+        $coreSlugs = ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer', 'guides'];
         $projectSlugs = Page::projectSlugs();
         $citySlugs = City::pluck('slug')->all();
         $commSlugs = Community::pluck('slug')->all();
@@ -447,7 +528,8 @@ class SitemapController extends Controller
         $excludedPageIds = array_merge(
             Project::whereNotNull('page_id')->pluck('page_id')->all(),
             City::whereNotNull('page_id')->pluck('page_id')->all(),
-            Community::whereNotNull('page_id')->pluck('page_id')->all()
+            Community::whereNotNull('page_id')->pluck('page_id')->all(),
+            Guide::whereNotNull('page_id')->pluck('page_id')->all()
         );
 
         $dynamicPages = Page::where('is_published', true)

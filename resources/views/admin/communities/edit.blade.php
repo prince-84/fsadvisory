@@ -568,7 +568,7 @@
 
     function setCommCardSelectedStyle(card, id) {
         card.style.background = '#faf6f0';
-        card.style.borderColor = '#bae6fd';
+        card.style.borderColor = '#f3ead8';
         const btn = card.querySelector('button');
         if (btn) {
             btn.setAttribute('onclick', `moveCommCardToAvailable(${id})`);

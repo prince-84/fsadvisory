@@ -18,7 +18,7 @@
         text-decoration: none;
     }
     .cms-action-btn:hover {
-        color: #1a4731;
+        color: #BFA16A;
         background-color: #f1f5f9;
         transform: translateY(-1px);
     }
@@ -102,14 +102,14 @@
     }
 
     .adm-edit-layout > .adm-tabs .adm-tab.is-active {
-        background: #f0f9ff !important;
-        color: #0284c7 !important;
+        background: #faf6f0 !important;
+        color: #BFA16A !important;
         font-weight: 600 !important;
         border-radius: 10px !important;
     }
 
     .adm-edit-layout > .adm-tabs .adm-tab.is-active svg {
-        stroke: #0284c7 !important;
+        stroke: #BFA16A !important;
     }
 
     .adm-edit-layout > .adm-tabs .adm-tab.is-active::after {
@@ -120,8 +120,8 @@
         transform: translateY(-50%) rotate(45deg);
         width: 6px;
         height: 6px;
-        border-top: 2px solid #0284c7;
-        border-right: 2px solid #0284c7;
+        border-top: 2px solid #BFA16A;
+        border-right: 2px solid #BFA16A;
     }
 
     /* Right Form Area */
@@ -190,9 +190,9 @@
     .adm-edit-layout .adm-textarea:focus,
     .adm-edit-layout .adm-select:focus {
         background: #ffffff !important;
-        border-color: #0284c7 !important;
+        border-color: #BFA16A !important;
         outline: none !important;
-        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1) !important;
+        box-shadow: 0 0 0 3px rgba(191, 161, 106, 0.1) !important;
     }
 
     .adm-edit-layout .adm-field {
@@ -229,13 +229,13 @@
         user-select: none;
     }
     .project-card-chip:hover {
-        border-color: #0284c7;
-        background: #f0f9ff;
+        border-color: #BFA16A;
+        background: #faf6f0;
     }
     .project-card-chip.selected {
-        background: #0284c7;
+        background: #BFA16A;
         color: #ffffff;
-        border-color: #0284c7;
+        border-color: #BFA16A;
     }
     /* FAQ Drag & Drop Styles */
     .faq-repeater-row {
@@ -244,17 +244,17 @@
     .faq-repeater-row.is-dragging {
         opacity: 0.45 !important;
         background: #f0fdf4 !important;
-        border: 1.5px dashed #1a4731 !important;
+        border: 1.5px dashed #BFA16A !important;
     }
     .faq-repeater-row.drag-over-top {
-        border-top: 3px solid #1a4731 !important;
+        border-top: 3px solid #BFA16A !important;
     }
     .faq-repeater-row.drag-over-bottom {
-        border-bottom: 3px solid #1a4731 !important;
+        border-bottom: 3px solid #BFA16A !important;
     }
     .faq-drag-handle:hover {
         background: #f0fdf4 !important;
-        border-color: #1a4731 !important;
+        border-color: #BFA16A !important;
     }
     .faq-drag-handle:active {
         cursor: grabbing !important;
@@ -267,15 +267,10 @@
     <!-- Breadcrumbs & Heading -->
     <div class="cms-page-header" style="margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;">
         <div>
-            <h1 style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0; font-family: var(--font-display, 'Outfit', sans-serif); letter-spacing: -0.01em;">Manage &gt; Cities (City Pages)</h1>
+            <h1 style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0; font-family: var(--font-display, 'Outfit', sans-serif); letter-spacing: -0.01em;">Cities</h1>
             <div style="font-size: 13px; color: #8c9ba5; font-weight: 400;">Home &ndash; Manage &ndash; Cities &amp; Urban Hubs</div>
         </div>
         <div style="display: flex; gap: 10px; align-items: center;">
-            <div style="display: flex; background: #f8fafc; padding: 3px; border-radius: 8px; border: 1px solid #f1f5f9; gap: 2px;">
-                <a href="{{ route('admin.pages.index') }}" style="padding: 6px 14px; font-size: 12.5px; font-weight: 600; border-radius: 6px; text-decoration: none; color: #64748b;">Pages</a>
-                <a href="{{ route('admin.projects.index') }}" style="padding: 6px 14px; font-size: 12.5px; font-weight: 600; border-radius: 6px; text-decoration: none; color: #64748b;">Projects</a>
-                <a href="{{ route('admin.cities.index') }}" style="padding: 6px 14px; font-size: 12.5px; font-weight: 600; border-radius: 6px; text-decoration: none; background: #ffffff; color: #1e293b; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">Cities ({{ $totalCities }})</a>
-            </div>
             <a href="{{ route('admin.cities.create') }}" class="adm-btn adm-btn-primary" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 16px; border-radius: 8px; text-decoration: none;">
                 @include('admin.partials.icon', ['name' => 'plus']) Add City
             </a>
@@ -311,7 +306,7 @@
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b;">Page URL:</span>
-                    <span style="font-size: 14px; font-family: Consolas, Monaco, monospace; color: #0284c7; font-weight: 600;" id="add_live_url_preview">
+                    <span style="font-size: 14px; font-family: Consolas, Monaco, monospace; color: #BFA16A; font-weight: 600;" id="add_live_url_preview">
                         {{ url('/city') }}/<span id="add_slug_preview">new-city</span>
                     </span>
                 </div>
@@ -489,7 +484,7 @@
 
                         <div style="margin-top: 20px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                                <span style="font-size: 13px; font-weight: 700; color: #1a4731; text-transform: uppercase; letter-spacing: 0.5px;">
+                                <span style="font-size: 13px; font-weight: 700; color: #BFA16A; text-transform: uppercase; letter-spacing: 0.5px;">
                                     Select Property Cards:
                                 </span>
                             </div>
@@ -524,17 +519,17 @@
                                         @if($allProjects->isEmpty())
                                             <div style="text-align: center; padding: 40px 10px; color: #94a3b8; font-size: 13px;">
                                                 No property cards found.<br>
-                                                <a href="{{ route('admin.projects.index') }}" target="_blank" style="color: #0284c7; text-decoration: underline;">Create property cards in Projects module</a>
+                                                <a href="{{ route('admin.projects.index') }}" target="_blank" style="color: #BFA16A; text-decoration: underline;">Create property cards in Projects module</a>
                                             </div>
                                         @endif
                                     </div>
                                 </div>
 
                                 <!-- BOX 2: Selected Cards for This Page -->
-                                <div style="background: #ffffff; border: 1.5px solid #1a4731; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(26, 71, 49, 0.05);">
+                                <div style="background: #ffffff; border: 1.5px solid #BFA16A; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(191, 161, 106, 0.05);">
                                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;">
                                         <div>
-                                            <strong style="font-size: 13.5px; color: #1a4731; display: flex; align-items: center; gap: 6px;">
+                                            <strong style="font-size: 13.5px; color: #BFA16A; display: flex; align-items: center; gap: 6px;">
                                                 ✓ Selected Cards for This Page ( <span id="selectedCount">0</span> )
                                             </strong>
                                         </div>
@@ -617,7 +612,7 @@
                         </div>
 
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px;">
-                            <span style="font-size: 12.5px; font-weight: 700; color: #1a4731; text-transform: uppercase; letter-spacing: 0.5px;">
+                            <span style="font-size: 12.5px; font-weight: 700; color: #BFA16A; text-transform: uppercase; letter-spacing: 0.5px;">
                                 Questions &amp; Answers List:
                             </span>
                             <span style="font-size: 11.5px; color: #6b7280;">Drag ⇅ to reorder, ✕ to delete</span>
@@ -631,7 +626,7 @@
                         <div id="faqItemsContainer" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;"></div>
 
                         <!-- Add Row Button matching Image 2 -->
-                        <button type="button" onclick="addFaqRow()" style="padding: 6px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1.5px dashed #1a4731; color: #1a4731; background: #faf8f5; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;">
+                        <button type="button" onclick="addFaqRow()" style="padding: 6px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1.5px dashed #BFA16A; color: #BFA16A; background: #faf8f5; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;">
                             + Add Row
                         </button>
                     </div>
@@ -1118,7 +1113,7 @@
         div.className = 'faq-repeater-row';
         div.style.cssText = 'display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1.5fr) 34px; gap: 10px; align-items: center; background: #faf8f5; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 10px;';
         div.innerHTML = `
-            <div class="faq-drag-handle" draggable="true" style="display: flex; align-items: center; justify-content: center; width: 34px; height: 36px; border: 1px solid #d1d5db; background: #ffffff; border-radius: 6px; color: #1a4731; cursor: grab; user-select: none;" title="Drag ⇅ to reorder">
+            <div class="faq-drag-handle" draggable="true" style="display: flex; align-items: center; justify-content: center; width: 34px; height: 36px; border: 1px solid #d1d5db; background: #ffffff; border-radius: 6px; color: #BFA16A; cursor: grab; user-select: none;" title="Drag ⇅ to reorder">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 20V4m0 0L3 8m4-4l4 4"/><path d="M17 4v16m0 0l4-4m-4 4l-4-4"/></svg>
             </div>
             <input type="text" name="faq_q[]" class="adm-input" placeholder="Question" style="margin: 0; min-height: 36px; font-size: 13px;">

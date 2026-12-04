@@ -143,7 +143,26 @@
         }
 
         // --- RESOLVE CONTEXTUAL LINKS (STRICTLY MATCHED BY DETAIL PAGE TYPE, LIMIT: LATEST 10) ---
-        if ($currDeveloper) {
+        if (request()->is('guides') || request()->is('guide')) {
+            // Guide Main Page -> Show latest 7 published guides in "Popular Searches"
+            $latestGuides = \App\Models\Guide::where('is_active', true)
+                ->where(function ($q) {
+                    $q->whereNull('status')->orWhere('status', '!=', 'draft');
+                })
+                ->orderBy('id', 'desc')
+                ->take(7)
+                ->get();
+
+            if ($latestGuides->isNotEmpty()) {
+                $contextualHeader = 'Popular Searches';
+                foreach ($latestGuides as $lg) {
+                    $contextualLinks[] = [
+                        'label' => $lg->title,
+                        'url'   => '/guide/' . ltrim((string) $lg->slug, '/'),
+                    ];
+                }
+            }
+        } elseif ($currDeveloper) {
             // Developer Detail Page -> Filter and show the latest 10 PROJECTS of this developer (/project/...)
             [$devKeyword, $devTitle] = $extractBrand($currDeveloper->name, $currDeveloper->name);
             $featuredIds = is_array($currDeveloper->featured_projects)

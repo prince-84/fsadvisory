@@ -57,8 +57,8 @@
     }
 
     .blog-tab-btn.is-active {
-        background: #e0f2fe;
-        color: #0369a1;
+        background: #faf6f0;
+        color: #BFA16A;
     }
 
     .blog-tab-btn .pill-icon {
@@ -75,7 +75,7 @@
     }
 
     .blog-tab-btn.is-active .pill-icon {
-        background: #0284c7;
+        background: #BFA16A;
         color: #ffffff;
     }
 
@@ -90,7 +90,7 @@
         height: 0;
         border-top: 7px solid transparent;
         border-bottom: 7px solid transparent;
-        border-left: 8px solid #e0f2fe;
+        border-left: 8px solid #faf6f0;
     }
 
     /* Right Form Area */
@@ -147,8 +147,8 @@
 
     .blog-input-control:focus {
         background: #ffffff;
-        border-color: #0284c7;
-        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+        border-color: #BFA16A;
+        box-shadow: 0 0 0 3px rgba(191, 161, 106, 0.16);
     }
 
     /* Cover Image Box */
@@ -194,15 +194,15 @@
     }
 
     .cover-edit-btn:hover {
-        color: #0284c7;
+        color: #BFA16A;
         transform: scale(1.05);
     }
 
     /* Add FAQ Button */
     .btn-add-faq {
-        background: #e0f2fe;
-        color: #0284c7;
-        border: none;
+        background: #faf6f0;
+        color: #BFA16A;
+        border: 1px solid rgba(191, 161, 106, 0.35);
         font-weight: 600;
         font-size: 13px;
         padding: 7px 16px;
@@ -215,12 +215,12 @@
     }
 
     .btn-add-faq:hover {
-        background: #bae6fd;
+        background: #f3ead8;
     }
 
     /* Save Blog Button */
     .btn-save-blog {
-        background: #1a4731;
+        background: #BFA16A;
         color: #ffffff;
         border: none;
         font-weight: 600;
@@ -231,12 +231,12 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        box-shadow: 0 2px 5px rgba(26, 71, 49, 0.25);
+        box-shadow: 0 2px 5px rgba(191, 161, 106, 0.28);
         transition: all 0.15s ease;
     }
 
     .btn-save-blog:hover {
-        background: #123322;
+        background: #aa8d58;
         transform: translateY(-1px);
     }
 
@@ -310,7 +310,7 @@
         text-decoration: none;
     }
     .cms-action-btn:hover {
-        color: #1a4731;
+        color: #BFA16A;
         background-color: #f1f5f9;
         transform: translateY(-1px);
     }
@@ -394,9 +394,9 @@
                 <div style="font-size: 13px; color: #94a3b8; font-weight: 400;">Home &ndash; Manage &ndash; Blog</div>
             </div>
 
-            <a href="{{ route('admin.blogs.index', ['action' => 'create']) }}" class="adm-btn" style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; background: #1a4731; color: #ffffff; border-radius: 8px; font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <a href="{{ route('admin.blogs.index', ['action' => 'create']) }}" class="adm-btn adm-btn-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 20px; background: #BFA16A; color: #ffffff; border-radius: 8px; font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span>+ Add Blog</span>
+                <span>Add Blog</span>
             </a>
         </div>
 
@@ -449,7 +449,7 @@
                                         {{ $b->title }}
                                     </a>
                                 </td>
-                                <td style="padding: 12px 14px; color: #0284c7; font-family: Consolas, Monaco, monospace; font-size: 13px;">
+                                <td style="padding: 12px 14px; color: #BFA16A; font-family: Consolas, Monaco, monospace; font-size: 13px;">
                                     /blog/{{ $b->slug }}
                                 </td>
                                 <td style="padding: 12px 14px;">
@@ -521,7 +521,7 @@
                 </a>
 
                 @if($blog)
-                    <a href="{{ url('/blog/' . $blog->slug) }}" target="_blank" rel="noopener" class="adm-btn" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border: 1px solid #cbd5e1; background: #ffffff; color: #0284c7; border-radius: 8px; font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+                    <a href="{{ url('/blog/' . $blog->slug) }}" target="_blank" rel="noopener" class="adm-btn" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border: 1px solid #cbd5e1; background: #ffffff; color: #BFA16A; border-radius: 8px; font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                         <span>View Live Page</span>
                     </a>
@@ -556,12 +556,12 @@
             <div style="background:#ffffff; border-radius:14px; border:1px solid #f1f5f9; box-shadow:0 1px 3px rgba(0,0,0,0.03); padding:14px 20px; margin-bottom:22px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
                 <!-- Left: Page URL -->
                 <div style="display:flex; align-items:center; gap:12px; font-size:14px; min-width:0; overflow:hidden;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#BFA16A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
                         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
                     </svg>
                     <span style="font-weight:600; color:#475569; flex-shrink:0;">Page URL:</span>
-                    <a href="{{ $blog ? url('/blog/' . $blog->slug) : '#' }}" id="topBannerPageUrlLink" target="_blank" rel="noopener" style="color:#0284c7; text-decoration:none; font-weight:500; word-break:break-all;">
+                    <a href="{{ $blog ? url('/blog/' . $blog->slug) : '#' }}" id="topBannerPageUrlLink" target="_blank" rel="noopener" style="color:#BFA16A; text-decoration:none; font-weight:500; word-break:break-all;">
                         {{ $blog ? url('/blog/' . $blog->slug) : url('/blog/[slug]') }}
                     </a>
                 </div>

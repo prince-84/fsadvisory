@@ -6,7 +6,7 @@
 @section('subheading', 'Control search engine indexing visibility, meta tags, Open Graph images and analytics.')
 
 @section('content')
-<div class="adm-card" style="max-width: 960px; margin: 0 auto;">
+<div class="adm-card" style="width: 100%;">
     @if(session('success'))
         <div class="adm-alert adm-alert-success" style="margin-bottom: 20px;">
             @include('admin.partials.icon', ['name' => 'check'])
@@ -23,7 +23,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
                 <div style="flex: 1; min-width: 260px;">
                     <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: #1a4731; color: #fff;">
+                        <span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: #BFA16A; color: #fff;">
                             @include('admin.partials.icon', ['name' => 'globe', 'size' => 18])
                         </span>
                         <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #1f2937;">Search Engine Indexing</h3>

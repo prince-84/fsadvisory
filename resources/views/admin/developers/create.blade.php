@@ -50,8 +50,8 @@
         color: #1e293b;
     }
     .dev-tab-btn.is-active {
-        background: #f0f9ff;
-        color: #0284c7;
+        background: #faf6f0;
+        color: #BFA16A;
         font-weight: 600;
     }
     .dev-tab-btn.is-active::after {
@@ -64,7 +64,7 @@
         height: 0;
         border-top: 8px solid transparent;
         border-bottom: 8px solid transparent;
-        border-left: 8px solid #f0f9ff;
+        border-left: 8px solid #faf6f0;
     }
     .dev-tab-icon {
         width: 28px;
@@ -77,9 +77,9 @@
         transition: all 0.18s ease;
     }
     .dev-tab-btn.is-active .dev-tab-icon {
-        background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+        background: linear-gradient(135deg, #DFCFB2 0%, #BFA16A 100%);
         color: #ffffff;
-        box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25);
+        box-shadow: 0 2px 4px rgba(191, 161, 106, 0.25);
     }
     .dev-tab-btn:not(.is-active) .dev-tab-icon {
         background: #f1f5f9;
@@ -129,7 +129,7 @@
     }
     .dev-input:focus {
         background: #ffffff;
-        border-color: #38bdf8;
+        border-color: #DFCFB2;
         box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
     .dev-textarea {
@@ -148,7 +148,7 @@
     }
     .dev-textarea:focus {
         background: #ffffff;
-        border-color: #38bdf8;
+        border-color: #DFCFB2;
         box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
     .dev-slug-wrapper {
@@ -162,7 +162,7 @@
     }
     .dev-slug-wrapper:focus-within {
         background: #ffffff;
-        border-color: #38bdf8;
+        border-color: #DFCFB2;
         box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
     .dev-slug-prefix {
@@ -194,18 +194,18 @@
         padding: 8px 18px;
         font-size: 13px;
         font-weight: 600;
-        color: #0284c7;
+        color: #BFA16A;
         background: #ffffff;
-        border: 1px solid #bae6fd;
+        border: 1px solid #f3ead8;
         border-radius: 6px;
         text-decoration: none;
         transition: all 0.18s ease;
-        box-shadow: 0 1px 2px rgba(2, 132, 199, 0.05);
+        box-shadow: 0 1px 2px rgba(191, 161, 106, 0.05);
     }
     .dev-list-btn:hover {
-        background: #f0f9ff;
-        border-color: #7dd3fc;
-        color: #0369a1;
+        background: #faf6f0;
+        border-color: #DFCFB2;
+        color: #aa8d58;
     }
     .dev-status-select {
         padding: 8px 14px;
@@ -220,7 +220,7 @@
         transition: all 0.2s ease;
     }
     .dev-status-select:focus {
-        border-color: #38bdf8;
+        border-color: #DFCFB2;
         box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
     .dev-upload-box {
@@ -234,8 +234,8 @@
         transition: all 0.2s ease;
     }
     .dev-upload-box:hover {
-        border-color: #38bdf8;
-        background: #f0f9ff;
+        border-color: #DFCFB2;
+        background: #faf6f0;
     }
     .dev-faq-card {
         background: #f8fafc;
@@ -458,10 +458,10 @@
                         </div>
 
                         <!-- BOX 2: Selected Cards for This Page -->
-                        <div style="background: #ffffff; border: 1.5px solid #1a4731; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(26, 71, 49, 0.05);">
+                        <div style="background: #ffffff; border: 1.5px solid #BFA16A; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(191, 161, 106, 0.05);">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;">
                                 <div>
-                                    <strong style="font-size: 13.5px; color: #1a4731; display: flex; align-items: center; gap: 6px;">
+                                    <strong style="font-size: 13.5px; color: #BFA16A; display: flex; align-items: center; gap: 6px;">
                                         ✓ Selected Cards for This Page ( <span id="selectedDevCount">0</span> )
                                     </strong>
                                     <span style="font-size: 11.5px; color: #64748b;">Cards displayed on this page</span>
@@ -502,9 +502,9 @@
 
                     <!-- Add FAQ Button BELOW the items -->
                     <div style="margin-top: 14px;">
-                        <button type="button" class="adm-btn" onclick="addFaqItem()" style="background: #f0f9ff; color: #0284c7; border: 1px solid #bae6fd; padding: 8px 16px; font-size: 13px; font-weight: 600; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                        <button type="button" class="adm-btn" onclick="addFaqItem()" style="background: #faf6f0; color: #BFA16A; border: 1px solid #f3ead8; padding: 8px 16px; font-size: 13px; font-weight: 600; border-radius: 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-                            + Add FAQ Item
+                            Add FAQ Item
                         </button>
                     </div>
                 </div>
@@ -513,7 +513,7 @@
                 <div class="dev-row" style="margin-top: 32px;">
                     <div></div>
                     <div style="display: flex; align-items: center; gap: 12px;">
-                        <button type="submit" class="adm-btn" style="background: #1a4731; color: #ffffff; padding: 10px 26px; font-size: 13.5px; font-weight: 600; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 4px rgba(26,71,49,0.2);">
+                        <button type="submit" class="adm-btn" style="background: #BFA16A; color: #ffffff; padding: 10px 26px; font-size: 13.5px; font-weight: 600; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 4px rgba(191, 161, 106,0.2);">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                             Save Developer
                         </button>

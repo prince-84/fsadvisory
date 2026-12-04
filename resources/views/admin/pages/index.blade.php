@@ -158,7 +158,7 @@
 <div id="pagesListView">
     <!-- Image 1 Pattern: Breadcrumbs & Page Heading -->
     <div class="cms-page-header" style="margin-bottom: 22px;">
-        <h1 style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0; font-family: var(--font-display, 'Outfit', sans-serif); letter-spacing: -0.01em;">Manage &gt; Pages</h1>
+        <h1 style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0; font-family: var(--font-display, 'Outfit', sans-serif); letter-spacing: -0.01em;">Pages</h1>
         <div style="font-size: 13px; color: #8c9ba5; font-weight: 400;">Home &ndash; Manage &ndash; Pages</div>
     </div>
 
@@ -176,12 +176,6 @@
             </div>
 
             <div style="display:flex; gap:10px; align-items:center;">
-                <div style="display:flex; background:#f8fafc; padding:3px; border-radius:8px; border:1px solid #f1f5f9; gap:2px;">
-                    <a href="{{ route('admin.pages.index') }}" style="padding:6px 14px; font-size:12.5px; font-weight:600; border-radius:6px; text-decoration:none; background:#ffffff; color:#1e293b; box-shadow:0 1px 2px rgba(0,0,0,0.05);">Pages</a>
-                    <a href="{{ route('admin.projects.index') }}" style="padding:6px 14px; font-size:12.5px; font-weight:600; border-radius:6px; text-decoration:none; color:#64748b;">Projects</a>
-                    <a href="{{ route('admin.cities.index') }}" style="padding:6px 14px; font-size:12.5px; font-weight:600; border-radius:6px; text-decoration:none; color:#64748b;">Cities</a>
-                    <a href="{{ route('admin.communities.index') }}" style="padding:6px 14px; font-size:12.5px; font-weight:600; border-radius:6px; text-decoration:none; color:#64748b;">Neighbourhood / Community</a>
-                </div>
                 <button type="button" class="adm-btn adm-btn-primary" onclick="openCreatePageModal()" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; padding:8px 16px; border-radius:8px;">
                     @include('admin.partials.icon', ['name' => 'plus']) Add Page
                 </button>
@@ -208,7 +202,7 @@
                     </tr>
                 </thead>
                 <tbody id="cmsTableBody">
-                    @forelse($pages->reject(fn($p) => in_array($p->slug, $projectSlugs ?? [], true) || in_array($p->id, $projectPageIds ?? [], true) || in_array($p->id, $cityPageIds ?? [], true) || in_array($p->slug, $citySlugs ?? [], true) || in_array($p->id, $commPageIds ?? [], true) || in_array($p->slug, $commSlugs ?? [], true) || in_array($p->slug, ['developers', '/developers'], true))->values() as $page)
+                    @forelse($pages->reject(fn($p) => in_array($p->slug, $projectSlugs ?? [], true) || in_array($p->id, $projectPageIds ?? [], true) || in_array($p->id, $cityPageIds ?? [], true) || in_array($p->slug, $citySlugs ?? [], true) || in_array($p->id, $commPageIds ?? [], true) || in_array($p->slug, $commSlugs ?? [], true) || in_array($p->slug, ['developers', '/developers'], true) || str_starts_with(ltrim((string)$p->slug, '/'), 'guide/'))->values() as $page)
                         <tr class="cms-page-row" data-name="{{ strtolower($page->title) }}" style="border-bottom:1px dotted #e2e8f0; transition:background 0.15s ease;">
                             <td class="cms-row-num" style="padding:18px 12px; font-size:14px; color:#64748b; font-weight:500;">
                                 {{ $loop->iteration }}

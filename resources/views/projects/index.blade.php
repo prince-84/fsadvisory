@@ -63,14 +63,19 @@
     $commData = $commSec ? ($commSec->content ?? []) : [];
     $cardsHeading = !empty(trim($commData['heading'] ?? '')) ? $commData['heading'] : 'Projects';
 
-    $selectedIds = array_values(array_filter((array) ($commData['selected_ids'] ?? ($commData['project_ids'] ?? []))));
+    $selectedIds = array_values(array_unique(array_filter(array_map('intval', (array) ($commData['selected_ids'] ?? ($commData['project_ids'] ?? []))))));
+    $unselectedIds = array_values(array_unique(array_filter(array_map('intval', (array) ($commData['unselected_ids'] ?? [])))));
+
+    // Hide explicitly unselected cards; keep saved order for selected cards and auto-include newly added projects
+    $visibleProjects = $projects->reject(fn($p) => in_array((int) $p->id, $unselectedIds, true))->values();
     if (!empty($selectedIds)) {
-        $idOrderMap = array_flip(array_map('intval', $selectedIds));
-        $displayProjects = $projects->filter(fn($p) => isset($idOrderMap[(int)$p->id]))
-            ->sortBy(fn($p) => $idOrderMap[(int)$p->id])
-            ->values();
+        $idOrderMap = array_flip($selectedIds);
+        $displayProjects = $visibleProjects->sortBy(function ($p) use ($idOrderMap) {
+            $id = (int) $p->id;
+            return isset($idOrderMap[$id]) ? $idOrderMap[$id] : (100000 + $id);
+        })->values();
     } else {
-        $displayProjects = $projects;
+        $displayProjects = $visibleProjects;
     }
 
     // 4. FAQs from CMS (Section Key: 'faq')

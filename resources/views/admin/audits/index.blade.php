@@ -8,8 +8,8 @@
 @section('content')
 <!-- Stats Overview Cards -->
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
-    <div class="adm-card" style="padding: 18px; display: flex; align-items: center; gap: 14px; border-left: 4px solid #1a4731;">
-        <div style="width: 44px; height: 44px; border-radius: 10px; background: #e8f5e9; color: #1a4731; display: flex; align-items: center; justify-content: center;">
+    <div class="adm-card" style="padding: 18px; display: flex; align-items: center; gap: 14px; border-left: 4px solid #BFA16A;">
+        <div style="width: 44px; height: 44px; border-radius: 10px; background: #e8f5e9; color: #BFA16A; display: flex; align-items: center; justify-content: center;">
             @include('admin.partials.icon', ['name' => 'shield', 'size' => 22])
         </div>
         <div>
@@ -137,7 +137,7 @@
                         <td style="color: #6b7280; font-size: 12px; font-weight: 600;">#{{ $audit->id }}</td>
                         <td>
                             <div style="display: flex; align-items: center; gap: 10px;">
-                                <div style="width: 32px; height: 32px; border-radius: 50%; background: #1a4731; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;">
+                                <div style="width: 32px; height: 32px; border-radius: 50%; background: #BFA16A; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;">
                                     {{ strtoupper(substr($audit->user->name ?? 'S', 0, 1)) }}
                                 </div>
                                 <div>
@@ -177,7 +177,7 @@
                             <div style="font-size: 11px; color: #9ca3af;">{{ $audit->created_at->diffForHumans() }}</div>
                         </td>
                         <td style="text-align: right;">
-                            <button type="button" class="adm-btn" onclick="openAuditModal({{ $audit->id }})" style="padding: 5px 12px; font-size: 12px; background: #faf8f5; border: 1px solid #ede8e1; color: #1a4731; font-weight: 600;">
+                            <button type="button" class="adm-btn" onclick="openAuditModal({{ $audit->id }})" style="padding: 5px 12px; font-size: 12px; background: #faf8f5; border: 1px solid #ede8e1; color: #BFA16A; font-weight: 600;">
                                 @include('admin.partials.icon', ['name' => 'eye', 'size' => 14]) View
                             </button>
                         </td>

@@ -1,6 +1,7 @@
 @php
     $secHeading = page_section('communities', 'heading', 'Projects', $page->slug ?? null);
-    $secSubtitle = page_section('communities', 'subtitle', '', $page->slug ?? null);
+    $secSubtitle = $customSubtitle ?? page_section('communities', 'subtitle', '', $page->slug ?? null);
+    $isEmbedded = $embedded ?? false;
     
     $isCity = isset($city) || (isset($page) && \App\Models\City::where('page_id', $page->id)->exists());
     if ($isCity && !isset($city)) {
@@ -73,6 +74,7 @@
     }
 @endphp
 
+@if(!$isEmbedded)
 <section id="communities" aria-label="Featured Residential Projects and Communities" class="communitiesSection" style="padding: 10px 0 50px 0; background: #ffffff;">
     <div class="container" style="max-width: 1240px; margin: 0 auto; padding: 0 20px;">
         <!-- Section Header -->
@@ -85,6 +87,16 @@
 
         <!-- Communities Grid -->
         <div class="communitiesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 26px;">
+@else
+<div id="communities" class="saimaInlineProjectsArea" style="margin-bottom: 24px;">
+    @if(!empty($secHeading))
+        <h2 style="font-size: 26px; font-weight: 700; color: #111827; margin: 0 0 14px 0; text-align: left;">{{ $secHeading }}</h2>
+    @endif
+    @if(!empty($secSubtitle))
+        <p style="font-size: 14.5px; color: #6b7280; margin: 0 0 14px 0; line-height: 1.5; text-align: left;">{{ $secSubtitle }}</p>
+    @endif
+    <div class="communitiesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;">
+@endif
             @if($hasDbProjects)
                 @foreach($dbProjects as $index => $item)
                     @php
@@ -122,8 +134,12 @@
                 @endforeach
             @endif
         </div>
+@if(!$isEmbedded)
     </div>
 </section>
+@else
+</div>
+@endif
 
 <style>
 .cardCustom {

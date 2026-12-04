@@ -137,7 +137,7 @@
                     <div class="footer-col-card" data-col-index="{{ $cIdx }}" style="background: #ffffff; border: 1.5px solid #e5e7eb; border-radius: 10px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.02);">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px;">
                             <div style="font-size: 15px; font-weight: 700; color: #1f2937; display: flex; align-items: center; gap: 8px;">
-                                <span class="adm-chip" style="background: #ede8e1; color: #1a4731; font-weight: 700; font-size: 11px;">Column {{ $cIdx + 1 }}</span>
+                                <span class="adm-chip" style="background: #ede8e1; color: #BFA16A; font-weight: 700; font-size: 11px;">Column {{ $cIdx + 1 }}</span>
                                 <span class="col-title-preview">{{ $column['header'] ?? 'Column Header' }}</span>
                             </div>
                             @if(count($columns) > 1)
@@ -190,7 +190,7 @@
                                 @endforeach
                             </div>
 
-                            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="addLinkRow({{ $cIdx }}, this)" style="margin-top: 10px; font-size: 12.5px; padding: 5px 12px; color: #1a4731; border-color: #ede8e1;">
+                            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="addLinkRow({{ $cIdx }}, this)" style="margin-top: 10px; font-size: 12.5px; padding: 5px 12px; color: #BFA16A; border-color: #ede8e1;">
                                 @include('admin.partials.icon', ['name' => 'plus', 'size' => 12]) Add Link to this Column
                             </button>
                         </div>
@@ -245,22 +245,22 @@
     transition: all 0.2s ease;
 }
 .footer-tab-btn:hover {
-    color: #1a4731;
+    color: #BFA16A;
     background: #faf8f5;
 }
 .footer-tab-btn.is-active {
-    color: #6366f1;
+    color: #BFA16A;
     background: #f5f3ff;
-    border-bottom-color: #6366f1;
+    border-bottom-color: #BFA16A;
     font-weight: 700;
 }
 .link-sortable-row.is-dragging {
     opacity: 0.35;
-    border: 2px dashed #6366f1;
+    border: 2px dashed #BFA16A;
     background: #faf5ff;
 }
 .link-sortable-row.drag-over {
-    border-top: 2px solid #6366f1;
+    border-top: 2px solid #BFA16A;
 }
 </style>
 
@@ -342,7 +342,7 @@ function addNewColumn() {
     card.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #f3f4f6; padding-bottom: 10px;">
             <div style="font-size: 15px; font-weight: 700; color: #1f2937; display: flex; align-items: center; gap: 8px;">
-                <span class="adm-chip" style="background: #ede8e1; color: #1a4731; font-weight: 700; font-size: 11px;">Column ${newColIdx + 1}</span>
+                <span class="adm-chip" style="background: #ede8e1; color: #BFA16A; font-weight: 700; font-size: 11px;">Column ${newColIdx + 1}</span>
                 <span class="col-title-preview">New Column</span>
             </div>
             <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="removeColumn(this)" style="color: #ef4444; font-size: 12px; padding: 3px 8px;">
@@ -366,7 +366,7 @@ function addNewColumn() {
                     <div style="padding-top: 16px; text-align: center;"><button type="button" class="adm-btn adm-btn-ghost adm-btn-icon" onclick="deleteLinkRow(this)" style="color: #ef4444; padding: 4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button></div>
                 </div>
             </div>
-            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="addLinkRow(${newColIdx}, this)" style="margin-top: 10px; font-size: 12.5px; padding: 5px 12px; color: #1a4731; border-color: #ede8e1;">
+            <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" onclick="addLinkRow(${newColIdx}, this)" style="margin-top: 10px; font-size: 12.5px; padding: 5px 12px; color: #BFA16A; border-color: #ede8e1;">
                 + Add Link to this Column
             </button>
         </div>

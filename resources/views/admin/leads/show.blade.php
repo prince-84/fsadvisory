@@ -35,7 +35,7 @@
                     <div>
                         <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px;">Phone Number</div>
                         <div style="font-size: 16px; font-weight: 600;">
-                            <a href="tel:{{ $lead->phone }}" style="color: #1a4731; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+                            <a href="tel:{{ $lead->phone }}" style="color: #BFA16A; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
                                 @include('admin.partials.icon', ['name' => 'phone']) {{ $lead->phone }}
                             </a>
                         </div>
@@ -44,7 +44,7 @@
                         <div style="font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--text-faint); margin-bottom: 6px;">Email Address</div>
                         <div style="font-size: 15px;">
                             @if($lead->email)
-                                <a href="mailto:{{ $lead->email }}" style="color: #1a4731; text-decoration: underline;">
+                                <a href="mailto:{{ $lead->email }}" style="color: #BFA16A; text-decoration: underline;">
                                     {{ $lead->email }}
                                 </a>
                             @else
@@ -66,7 +66,7 @@
                     </div>
                     @if($lead->page_url)
                         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-                            <a href="{{ $lead->page_url }}" target="_blank" rel="noopener noreferrer" style="font-size: 14px; font-weight: 600; color: #1a4731; word-break: break-all; text-decoration: underline;">
+                            <a href="{{ $lead->page_url }}" target="_blank" rel="noopener noreferrer" style="font-size: 14px; font-weight: 600; color: #BFA16A; word-break: break-all; text-decoration: underline;">
                                 {{ $lead->page_url }}
                             </a>
                             <a href="{{ $lead->page_url }}" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn-sm adm-btn-primary" style="white-space: nowrap;">

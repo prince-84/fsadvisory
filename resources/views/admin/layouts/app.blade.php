@@ -63,8 +63,8 @@
             text-decoration: none !important;
         }
         .note-dropdown-menu .dropdown-item:hover, .note-dropdown-menu a:hover {
-            background-color: #f1f5f9 !important;
-            color: #0284c7 !important;
+            background-color: #faf6f0 !important;
+            color: #BFA16A !important;
         }
         .note-btn {
             border: 1px solid #e5e7eb !important;
@@ -75,9 +75,9 @@
             color: #374151 !important;
         }
         .note-btn:hover, .note-btn.active {
-            background: #ede8e1 !important;
-            color: #1a4731 !important;
-            border-color: #d6cbbe !important;
+            background: #faf6f0 !important;
+            color: #BFA16A !important;
+            border-color: #BFA16A !important;
         }
         .note-editable {
             font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
@@ -167,7 +167,7 @@
             margin-bottom: 4px !important;
         }
         .note-editable a {
-            color: #0284c7 !important;
+            color: #BFA16A !important;
             text-decoration: underline !important;
         }
         .note-editable img {
@@ -190,10 +190,10 @@
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #5d5fef !important;
+            color: #BFA16A !important;
         }
         .site-settings-header svg {
-            stroke: #5d5fef;
+            stroke: #BFA16A;
             opacity: 0.9;
         }
         .adm-nav-link.site-settings-link {
@@ -215,17 +215,18 @@
             color: #111827;
         }
         .adm-nav-link.site-settings-link.is-active {
-            background: #6366f1 !important;
-            color: #ffffff !important;
+            background: #faf6f0 !important;
+            color: #BFA16A !important;
             font-weight: 600;
             border-radius: 14px;
-            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+            border: 1px solid rgba(191, 161, 106, 0.25);
+            box-shadow: none;
         }
         .adm-nav-link.site-settings-link.is-active::before {
             display: none !important;
         }
         .adm-nav-link.site-settings-link.is-active svg {
-            stroke: #ffffff !important;
+            stroke: #BFA16A !important;
             opacity: 1;
         }
 
@@ -298,6 +299,7 @@
                 $isDevelopersActive = request()->routeIs('admin.developers.*');
                 $isAmenitiesActive = request()->routeIs('admin.amenities.*');
                 $isBlogsActive = request()->routeIs('admin.blogs.*');
+                $isGuidesActive = request()->routeIs('admin.guides.*');
             @endphp
             <a href="{{ route('admin.pages.index') }}" id="navPages" class="adm-nav-link {{ $isPagesActive ? 'is-active' : '' }}">
                 @include('admin.partials.icon', ['name' => 'file']) Pages
@@ -319,6 +321,9 @@
             </a>
             <a href="{{ route('admin.blogs.index') }}" id="navBlogs" class="adm-nav-link {{ $isBlogsActive ? 'is-active' : '' }}">
                 @include('admin.partials.icon', ['name' => 'book']) Blog
+            </a>
+            <a href="{{ route('admin.guides.index') }}" id="navGuides" class="adm-nav-link {{ $isGuidesActive ? 'is-active' : '' }}">
+                @include('admin.partials.icon', ['name' => 'list']) Guide
             </a>
         @endif
 

@@ -13,6 +13,9 @@
 3. **Lead Testing Protocol – Mandatory "TEST" Keyword**:
    - Whenever any developer or agent submits or tests a lead submission, they **MUST use the word "test" or "TEST"** in the lead's name, email, or comment (e.g. `name: "TEST - Verification"`, `email: "test@example.com"`, `comment: "TEST: Checking lead delivery"`). This ensures the team and CRM administrators immediately know that the submission is an automated test.
 
+4. **Mandatory End-of-Prompt Change Summary**:
+   - At the end of every prompt/response where any **Migration**, **Backend File**, or **Database Table** is created or updated, explicitly list all 3 categories (marking `None` if a category was not touched) and also update `README.md`.
+
 ---
 # Hudayriyat Island – Full-Stack Laravel Web Application
 
@@ -3720,4 +3723,376 @@ php artisan optimize:clear
 
 ### Files Modified
 - database/migrations/2026_11_29_000001_alter_audits_values_to_longtext.php (created)
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 134: Guides Main Page 3x3 Grid & Show More Button Parity + Global Prompt Summary Rule)
+
+### What Changed
+- **Global Rule Added (`README.md`)**:
+  - Added Rule #4 under `GLOBAL CONVENTIONS & RULES`: at the end of every prompt/response, list any created/updated **Migrations**, **Backend Files**, and **Database Tables**, and update `README.md`.
+- **Guides Main Page (`resources/views/guides/index.blade.php`)**:
+  - Confirmed and aligned the 3-column × 3-row (`visibleGuideLimit = 9`) card grid and **Show More** pagination (`+9` cards per click) to match `/projects` (`resources/views/projects/index.blade.php`), including matching button padding/icon hover transition and `fadeInGuideCard` reveal animation when additional guide cards are expanded.
+  - Note: The **Show More** button automatically appears whenever the active category (or `All`) has more than 9 published guides.
+
+### Files Modified
+- resources/views/guides/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 140: Navbar "GUIDES" Hover Dropdown with Latest 5 Guide Pages)
+
+### What Changed
+- **Navbar Helper (`app/helpers.php`)**:
+  - Added `get_navbar_guides(?string $currentSlug = null)` which fetches the latest 5 active, published guides (`orderBy('id', 'desc')`), excluding any draft pages and the currently viewed guide detail page.
+- **Header Partial (`resources/views/partials/header.blade.php`)**:
+  - Added desktop hover dropdown (`#navGuidesItem` / `#navGuidesDropdown`) and mobile drawer submenu (`#mobileGuidesToggle` / `#mobileGuidesSubmenu`) for **GUIDES**, matching Projects, Commercial, and Developers navbar dropdown behavior.
+
+### Files Modified
+- app/helpers.php
+- resources/views/partials/header.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 135: Dynamic "Browse Guides by Topic" Section on `/guides`)
+
+### What Changed
+- **Guides Main Page (`resources/views/guides/index.blade.php`)**:
+  - Added the **Browse Guides by Topic** section (`.guideTopicsSection`) directly below the guide cards catalog section.
+  - **100% Dynamic Data**:
+    - Loops through all guide categories (`Buying`, `Investing`, `Areas`, `Legal and Documents`, `Payment Plans`, plus any additional categories present in `guides`).
+    - Displays the exact dynamic count of active/published guides per category (`0 guides`, `1 guide`, `3 guides`, etc.).
+    - Pulls the **latest published guide** (`$catGuides->first()`, ordered by `id desc`) in each category, displaying its clickable title (linking to `/guide/{slug}`) and dynamic excerpt from its hero subtitle or content section.
+    - `View guides →` button filters the guide catalog above to that category and smoothly scrolls to `#guideFilterBar`.
+  - Styled to match the FS Advisory theme (`#BFA16A` gold accents, `#111827` headings, `#f8fafc` section background, `#ffffff` cards with `#e5e7eb` borders).
+
+### Files Modified
+- resources/views/guides/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 140: Navbar "GUIDES" Hover Dropdown with Latest 5 Guide Pages)
+
+### What Changed
+- **Navbar Helper (`app/helpers.php`)**:
+  - Added `get_navbar_guides(?string $currentSlug = null)` which fetches the latest 5 active, published guides (`orderBy('id', 'desc')`), excluding any draft pages and the currently viewed guide detail page.
+- **Header Partial (`resources/views/partials/header.blade.php`)**:
+  - Added desktop hover dropdown (`#navGuidesItem` / `#navGuidesDropdown`) and mobile drawer submenu (`#mobileGuidesToggle` / `#mobileGuidesSubmenu`) for **GUIDES**, matching Projects, Commercial, and Developers navbar dropdown behavior.
+
+### Files Modified
+- app/helpers.php
+- resources/views/partials/header.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 136: Static Long Content / Editorial Grid Section on `/guides`)
+
+### What Changed
+- **Guides Main Page (`resources/views/guides/index.blade.php`)**:
+  - Added the 2×2 static editorial/long-content section (`.guideInfoSection`) below `#guideTopicsSection`:
+    1. **How to Use These Guides**: Guidance on navigating categories and linked project/area pages.
+    2. **How FS Advisory Checks a Guide**: 2×2 checklist cards (`Ownership`, `Seller`, `Approval`, `Site`).
+    3. **Start Here, by Your Situation**: 4 quick-start guide links (auto-resolving to matching `/guide/{slug}` when published, or `#guideCatalogSection` otherwise).
+    4. **What a Guide Will Not Do**: Clear advisory disclaimer on pricing and legal/tax advice.
+
+### Files Modified
+- resources/views/guides/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 140: Navbar "GUIDES" Hover Dropdown with Latest 5 Guide Pages)
+
+### What Changed
+- **Navbar Helper (`app/helpers.php`)**:
+  - Added `get_navbar_guides(?string $currentSlug = null)` which fetches the latest 5 active, published guides (`orderBy('id', 'desc')`), excluding any draft pages and the currently viewed guide detail page.
+- **Header Partial (`resources/views/partials/header.blade.php`)**:
+  - Added desktop hover dropdown (`#navGuidesItem` / `#navGuidesDropdown`) and mobile drawer submenu (`#mobileGuidesToggle` / `#mobileGuidesSubmenu`) for **GUIDES**, matching Projects, Commercial, and Developers navbar dropdown behavior.
+
+### Files Modified
+- app/helpers.php
+- resources/views/partials/header.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 137: Guides Main Page CTA Banner, 7 FAQs & Latest 7 Guides in Footer Popular Searches)
+
+### What Changed
+- **Guides Main Page (`resources/views/guides/index.blade.php`)**:
+  - Added `@include('partials.home-cta-banner')` ("Ready to Make Your Next Real Estate Move?") and `@include('partials.home-contact-options')` below the static editorial grid section.
+  - Added `@include('partials.faq')` with 7 Karachi property guide FAQs above the footer.
+- **Footer Contextual Popular Searches (`resources/views/partials/footer.blade.php`)**:
+  - When viewing `/guides` or `/guide`, the footer **Popular Searches** column dynamically displays the **latest 7 published guides** (`orderBy('id', 'desc')->take(7)`), linking to `/guide/{slug}`.
+
+### Files Modified
+- resources/views/guides/index.blade.php
+- resources/views/partials/footer.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 135: Dynamic "Browse Guides by Topic" Section on `/guides`)
+
+### What Changed
+- **Guides Main Page (`resources/views/guides/index.blade.php`)**:
+  - Added the **Browse Guides by Topic** section (`.guideTopicsSection`) directly below the guide cards catalog section.
+  - **100% Dynamic Data**:
+    - Loops through all guide categories (`Buying`, `Investing`, `Areas`, `Legal and Documents`, `Payment Plans`, plus any additional categories present in `guides`).
+    - Displays the exact dynamic count of active/published guides per category (`0 guides`, `1 guide`, `3 guides`, etc.).
+    - Pulls the **latest published guide** (`$catGuides->first()`, ordered by `id desc`) in each category, displaying its clickable title (linking to `/guide/{slug}`) and dynamic excerpt from its hero subtitle or content section.
+    - `View guides →` button filters the guide catalog above to that category and smoothly scrolls to `#guideFilterBar`.
+  - Styled to match the FS Advisory theme (`#BFA16A` gold accents, `#111827` headings, `#f8fafc` section background, `#ffffff` cards with `#e5e7eb` borders).
+
+### Files Modified
+- resources/views/guides/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 140: Navbar "GUIDES" Hover Dropdown with Latest 5 Guide Pages)
+
+### What Changed
+- **Navbar Helper (`app/helpers.php`)**:
+  - Added `get_navbar_guides(?string $currentSlug = null)` which fetches the latest 5 active, published guides (`orderBy('id', 'desc')`), excluding any draft pages and the currently viewed guide detail page.
+- **Header Partial (`resources/views/partials/header.blade.php`)**:
+  - Added desktop hover dropdown (`#navGuidesItem` / `#navGuidesDropdown`) and mobile drawer submenu (`#mobileGuidesToggle` / `#mobileGuidesSubmenu`) for **GUIDES**, matching Projects, Commercial, and Developers navbar dropdown behavior.
+
+### Files Modified
+- app/helpers.php
+- resources/views/partials/header.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 136: Static Long Content / Editorial Grid Section on `/guides`)
+
+### What Changed
+- **Guides Main Page (`resources/views/guides/index.blade.php`)**:
+  - Added the 2×2 static editorial/long-content section (`.guideInfoSection`) below `#guideTopicsSection`:
+    1. **How to Use These Guides**: Guidance on navigating categories and linked project/area pages.
+    2. **How FS Advisory Checks a Guide**: 2×2 checklist cards (`Ownership`, `Seller`, `Approval`, `Site`).
+    3. **Start Here, by Your Situation**: 4 quick-start guide links (auto-resolving to matching `/guide/{slug}` when published, or `#guideCatalogSection` otherwise).
+    4. **What a Guide Will Not Do**: Clear advisory disclaimer on pricing and legal/tax advice.
+
+### Files Modified
+- resources/views/guides/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 140: Navbar "GUIDES" Hover Dropdown with Latest 5 Guide Pages)
+
+### What Changed
+- **Navbar Helper (`app/helpers.php`)**:
+  - Added `get_navbar_guides(?string $currentSlug = null)` which fetches the latest 5 active, published guides (`orderBy('id', 'desc')`), excluding any draft pages and the currently viewed guide detail page.
+- **Header Partial (`resources/views/partials/header.blade.php`)**:
+  - Added desktop hover dropdown (`#navGuidesItem` / `#navGuidesDropdown`) and mobile drawer submenu (`#mobileGuidesToggle` / `#mobileGuidesSubmenu`) for **GUIDES**, matching Projects, Commercial, and Developers navbar dropdown behavior.
+
+### Files Modified
+- app/helpers.php
+- resources/views/partials/header.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 137: Guides Main Page CTA Banner, 7 FAQs & Latest 7 Guides in Footer Popular Searches)
+
+### What Changed
+- **Guides Main Page (`resources/views/guides/index.blade.php`)**:
+  - Added `@include('partials.home-cta-banner')` ("Ready to Make Your Next Real Estate Move?") and `@include('partials.home-contact-options')` below the static editorial grid section.
+  - Added `@include('partials.faq')` with 7 Karachi property guide FAQs above the footer.
+- **Footer Contextual Popular Searches (`resources/views/partials/footer.blade.php`)**:
+  - When viewing `/guides` or `/guide`, the footer **Popular Searches** column dynamically displays the **latest 7 published guides** (`orderBy('id', 'desc')->take(7)`), linking to `/guide/{slug}`.
+
+### Files Modified
+- resources/views/guides/index.blade.php
+- resources/views/partials/footer.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 138: Fix Hover-Only Gold Styling on Guide Filter Pills & "View guides" Text Action)
+
+### What Changed
+- **Global Layout Button Exclusion (`resources/views/layouts/app.blade.php`)**:
+  - Excluded `.guideFilterPill` and `.guideTopicAction` from the global `#BFA16A` button override rule so they are not forced into solid gold backgrounds by default.
+- **Guides Main Page (`resources/views/guides/index.blade.php`)**:
+  - `.guideTopicAction` ("View guides →") now renders as clean dark text (`#1f2937`) with transparent background and turns golden (`#BFA16A`) only on `:hover`.
+  - `#guideFilterBar button.guideFilterPill` now renders with white background (`#ffffff`) and dark text (`#1f2937`) by default, turning golden (`#BFA16A`) only on `:hover` or `.is-active`.
+
+### Files Modified
+- resources/views/layouts/app.blade.php
+- resources/views/guides/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 139: Remove Duplicate Sections on `/guides`)
+
+### What Changed
+- **Guides Main Page (`resources/views/guides/index.blade.php`)**:
+  - Removed accidental duplicate blocks of `.guideTopicsSection`, `.guideInfoSection`, CTA banner, and FAQ section so the page renders in a clean single-pass order: Hero → Featured Guide → Filter & Cards Grid → Browse Guides by Topic → Static Long Content → Ready to Make Your Next Real Estate Move? → FAQ (7 items) → Footer.
+
+### Files Modified
+- resources/views/guides/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 140: Navbar "GUIDES" Hover Dropdown with Latest 5 Guide Pages)
+
+### What Changed
+- **Navbar Helper (`app/helpers.php`)**:
+  - Added `get_navbar_guides(?string $currentSlug = null)` which fetches the latest 5 active, published guides (`orderBy('id', 'desc')`), excluding any draft pages and the currently viewed guide detail page.
+- **Header Partial (`resources/views/partials/header.blade.php`)**:
+  - Added desktop hover dropdown (`#navGuidesItem` / `#navGuidesDropdown`) and mobile drawer submenu (`#mobileGuidesToggle` / `#mobileGuidesSubmenu`) for **GUIDES**, matching Projects, Commercial, and Developers navbar dropdown behavior.
+
+### Files Modified
+- app/helpers.php
+- resources/views/partials/header.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 141: Guides Main Page (`/guides`) Full CMS Integration)
+
+### What Changed
+- **Migration (`database/migrations/2026_12_04_000004_seed_guides_main_page_in_cms.php`)**:
+  - Seeded the `guides` main page in `pages` (`slug = 'guides'`) along with `hero`, `communities`, `content`, `faq` (with the 7 default guide FAQs), and `contact` sections in `page_sections` so it appears in **Admin → All Pages** (`/admin/pages`) just like the `projects` main page.
+- **Public Route (`routes/web.php`)**:
+  - Updated `GET /guides` (`guides.public.index`) to load `$page` (`slug = 'guides'`) with ordered `sections` and pass `compact('page', 'guides')` to `guides.index`.
+- **Guides Main Page View (`resources/views/guides/index.blade.php`)**:
+  - Wired `meta_title`, `meta_description`, `hero` (`badge`, `title`, `subtitle`, `bg_image`), `communities` (`heading`), `content` (`html`/`body` override), `faq` (`heading`, `subtitle`, `items`), and section visibility flags (`is_visible`) directly to CMS `$page` with clean fallbacks.
+
+### Files Modified
+- database/migrations/2026_12_04_000004_seed_guides_main_page_in_cms.php (created)
+- routes/web.php
+- resources/views/guides/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 142: Default Draft Status for New Guides & Full Summernote Rich-Content Rendering)
+
+### What Changed
+- **Guide Controller (`app/Http/Controllers/Admin/GuideController.php`)**:
+  - Updated `create()` and `store()` so newly created guide detail pages default to `status = 'draft'` (`is_published = false`, `is_active = false`).
+  - Draft guides remain hidden across `/guides`, `/guide/{slug}`, navbar `GUIDES` dropdown, and footer `Popular Searches` until published from Admin CMS.
+- **Summernote Rich-Content Rendering (`resources/views/guides/index.blade.php`, `resources/views/partials/page-article-summernote.blade.php`)**:
+  - Added `.guideCmsRichContent` styles on `/guides` and `h1`, `table`, `th`, `td`, `blockquote` styles in `page-article-summernote.blade.php` so headings (`h1`–`h6`), hyperlinks (`a`), lists (`ul`/`ol`), tables, and cursor-inserted images render properly on both the Guide Main Page and Guide Detail Pages.
+
+### Files Modified
+- app/Http/Controllers/Admin/GuideController.php
+- resources/views/guides/index.blade.php
+- resources/views/partials/page-article-summernote.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 143: Guides Main Page CMS — Long Content Only, Guide Cards Picker, Golden Headings)
+
+### What Changed
+- **CMS Content Tab (`resources/views/admin/pages/edit.blade.php`)**: On the Guides main page (`slug = 'guides'`) the **Short Content** Summernote is removed; only **Long Content** remains.
+- **CMS Guide Cards Picker (`resources/views/admin/pages/edit.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**: The sidebar tab is now labelled **Guide Cards** and its dual-box drag & drop picker lists **published Guide cards** (instead of Project cards). Selected guides are saved in `communities.selected_ids` (+ `items` via `buildCardItemsForPage()`); default = all published guides.
+- **Guide Model (`app/Models/Guide.php`)**: Added `image_url`, `location` (category) and `price` accessors used by the picker.
+- **Public `/guides` (`resources/views/guides/index.blade.php`)**: Card grid above the content renders the CMS-selected guides in the chosen order (all published guides when nothing is selected). All section headings now default to golden `#BFA16A`, matching the global website headings.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- app/Models/Guide.php
+- resources/views/admin/pages/edit.blade.php
+- resources/views/guides/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 144: Guides Sitemap — `/sitemap/guide-sitemap.xml`)
+
+### What Changed
+- **Sitemap Controller (`app/Http/Controllers/SitemapController.php`)**:
+  - Added `guideSitemap()` → outputs the Guides main page (`/guides`, `daily`, priority `0.8`) plus every **published** guide detail page (`/guide/{slug}`, `weekly`, priority `0.8`). Draft guides (guide `status = draft`, `is_active = false`, or draft/unpublished linked page) are never listed.
+  - Root `/sitemap.xml` index now includes `/sitemap/guide-sitemap.xml` (with its own `lastmod`).
+  - `dynamicSitemap()` and the index's dynamic `lastmod` now exclude the `guides` main page and all guide detail pages, so guide URLs appear only in the guide sitemap (same separation as Project main/detail pages).
+- **Routes (`routes/web.php`)**: Added `/sitemap/guide-sitemap.xml` (`sitemap.guide`), `/guide-sitemap.xml`, and a `/sitemap/guide-sitemap` → `.xml` 301 redirect.
+
+### Files Modified
+- app/Http/Controllers/SitemapController.php
+- routes/web.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 145: Request a Call Back Lead Form Above Footer on `/guides`)
+
+### What Changed
+- **Migration (`database/migrations/2026_12_04_000005_seed_guides_main_page_contact_section.php`)**:
+  - Seeded default `contact` section content (`pretitle`, `heading`, `subtitle`, `form_small`, `form_large`) for the `guides` main page in `page_sections` so it is editable in **Admin → Pages → Property Guides Karachi → Contact & Booking CTA**.
+- **Guides Main Page (`resources/views/guides/index.blade.php`)**:
+  - Included `@include('partials.contact', ['page' => $page])` directly above the footer (controlled by `$contactVisible`), rendering the **Request a Call Back** lead form wired to `POST /api/leads` with the current page URL and page title.
+
+### Files Modified
+- database/migrations/2026_12_04_000005_seed_guides_main_page_contact_section.php (created)
+- resources/views/guides/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 146: Fix Sticky Sidebar Form on Blog Detail Page)
+
+### What Changed
+- **Blog Detail View (`resources/views/blogs/show.blade.php`)**:
+  - Added `html, body { overflow-x: clip !important; }` (matching `partials/article.blade.php`) to override `overflow-x: hidden !important` from `partials/header.blade.php`, allowing `.saimaStickySidebar` (`position: sticky; top: 95px`) to stick smoothly while scrolling through the blog article.
+
+### Files Modified
+- resources/views/blogs/show.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 145: Request a Call Back Lead Form Above Footer on `/guides`)
+
+### What Changed
+- **Migration (`database/migrations/2026_12_04_000005_seed_guides_main_page_contact_section.php`)**:
+  - Seeded default `contact` section content (`pretitle`, `heading`, `subtitle`, `form_small`, `form_large`) for the `guides` main page in `page_sections` so it is editable in **Admin → Pages → Property Guides Karachi → Contact & Booking CTA**.
+- **Guides Main Page (`resources/views/guides/index.blade.php`)**:
+  - Included `@include('partials.contact', ['page' => $page])` directly above the footer (controlled by `$contactVisible`), rendering the **Request a Call Back** lead form wired to `POST /api/leads` with the current page URL and page title.
+
+### Files Modified
+- database/migrations/2026_12_04_000005_seed_guides_main_page_contact_section.php (created)
+- resources/views/guides/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 146: Fix Sticky Sidebar Form on Blog Detail Page)
+
+### What Changed
+- **Blog Detail View (`resources/views/blogs/show.blade.php`)**:
+  - Added `html, body { overflow-x: clip !important; }` (matching `partials/article.blade.php`) to override `overflow-x: hidden !important` from `partials/header.blade.php`, allowing `.saimaStickySidebar` (`position: sticky; top: 95px`) to stick smoothly while scrolling through the blog article.
+
+### Files Modified
+- resources/views/blogs/show.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-04 (Part 147: Auto-Select New Project & Guide Cards by Default on Main Pages)
+
+### What Changed
+- **CMS Card Picker (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `edit()` for `home`, `projects`, and `guides` main pages so all active/published cards are in **Selected** by default, and any **newly created** Project or Guide detail page (not yet in `selected_ids` or `unselected_ids`) automatically appears in **Selected** instead of Available/Unselected.
+  - Cards explicitly moved to **Available (Unselected)** (`unselected_ids`) remain unselected.
+- **Public Main Pages (`resources/views/projects/index.blade.php`, `resources/views/guides/index.blade.php`)**:
+  - Updated card filtering to hide only cards in `unselected_ids` while preserving the saved order of `selected_ids` and automatically showing newly published Project/Guide cards on `/projects` and `/guides`.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- resources/views/projects/index.blade.php
+- resources/views/guides/index.blade.php
 - README.md

@@ -12,7 +12,7 @@
         <div class="adm-card-head" style="display:flex; justify-content:space-between; align-items:center;">
             <div>
                 <h2>TOC Structure & Sections</h2>
-                <p>Drag any item up or down using the handle (<span style="color:#1a4731; font-weight:bold;">⋮⋮</span>) to reorder.</p>
+                <p>Drag any item up or down using the handle (<span style="color:#BFA16A; font-weight:bold;">⋮⋮</span>) to reorder.</p>
             </div>
             <div style="display:flex; gap:8px; align-items:center;">
                 <span id="reorderStatus" class="adm-chip" style="display:none; background:#ecfdf5; color:#047857; font-weight:600;">Saved ✓</span>
@@ -34,7 +34,7 @@
                             draggable="true"
                             data-id="{{ $item->id }}"
                             data-order="{{ $item->order }}"
-                            style="cursor: default; transition: all 0.2s ease; border-radius: 8px; border: 1px solid {{ optional($editing)->id === $item->id ? '#1a4731' : '#e5e7eb' }}; background: {{ optional($editing)->id === $item->id ? '#fffaf4' : '#ffffff' }}; box-shadow: {{ optional($editing)->id === $item->id ? '0 0 0 2px rgba(26,71,49,0.2)' : '0 1px 3px rgba(0,0,0,0.03)' }};">
+                            style="cursor: default; transition: all 0.2s ease; border-radius: 8px; border: 1px solid {{ optional($editing)->id === $item->id ? '#BFA16A' : '#e5e7eb' }}; background: {{ optional($editing)->id === $item->id ? '#fffaf4' : '#ffffff' }}; box-shadow: {{ optional($editing)->id === $item->id ? '0 0 0 2px rgba(191, 161, 106,0.2)' : '0 1px 3px rgba(0,0,0,0.03)' }};">
                             
                             <!-- Drag Handle -->
                             <div class="adm-drag-handle" title="Drag to reorder" style="cursor: grab; padding: 10px 10px; color: #9ca3af; display: flex; align-items: center; justify-content: center; user-select: none;">
@@ -42,7 +42,7 @@
                             </div>
 
                             <!-- Number Badge -->
-                            <div class="adm-toc-num" style="min-width:32px; height:32px; border-radius:6px; background:#f5efe6; color:#1a4731; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:13px;">
+                            <div class="adm-toc-num" style="min-width:32px; height:32px; border-radius:6px; background:#f5efe6; color:#BFA16A; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:13px;">
                                 {{ $index + 1 }}
                             </div>
 
@@ -125,7 +125,7 @@
                                         draggable="true"
                                         data-id="{{ $child->id }}"
                                         data-order="{{ $child->order }}"
-                                        style="border-radius: 6px; border: 1px solid {{ optional($editing)->id === $child->id ? '#1a4731' : '#e5e7eb' }}; background: {{ optional($editing)->id === $child->id ? '#fffaf4' : '#fafafa' }};">
+                                        style="border-radius: 6px; border: 1px solid {{ optional($editing)->id === $child->id ? '#BFA16A' : '#e5e7eb' }}; background: {{ optional($editing)->id === $child->id ? '#fffaf4' : '#fafafa' }};">
                                         
                                         <div class="adm-drag-handle" title="Drag to reorder sub-item" style="cursor: grab; padding: 6px 8px; color: #a8a29e;">
                                             @include('admin.partials.icon', ['name' => 'grip'])
@@ -171,7 +171,7 @@
     <div class="adm-card" id="tocEditorCard" style="position: sticky; top: 88px;">
         <div class="adm-card-head" style="display:flex; justify-content:space-between; align-items:center; background:#faf8f5; border-bottom:1px solid #ede8e1;">
             <div>
-                <h2 style="color:#1a4731; display:flex; align-items:center; gap:8px;">
+                <h2 style="color:#BFA16A; display:flex; align-items:center; gap:8px;">
                     @include('admin.partials.icon', ['name' => $editing ? 'edit' : 'plus'])
                     {{ $editing ? 'Edit Section Content' : 'Add New Section' }}
                 </h2>
@@ -268,8 +268,8 @@
                     </div>
 
                     <!-- Live Upload Preview -->
-                    <div id="tocImageLivePreview" style="display: none; margin-top: 10px; padding: 8px; background: #ffffff; border: 1px dashed #1a4731; border-radius: 6px; text-align: center;">
-                        <span style="font-size: 11px; color: #1a4731; font-weight: 700; display: block; margin-bottom: 4px;">New Image Selected:</span>
+                    <div id="tocImageLivePreview" style="display: none; margin-top: 10px; padding: 8px; background: #ffffff; border: 1px dashed #BFA16A; border-radius: 6px; text-align: center;">
+                        <span style="font-size: 11px; color: #BFA16A; font-weight: 700; display: block; margin-bottom: 4px;">New Image Selected:</span>
                         <img id="tocPreviewImg" src="" style="max-height: 110px; max-width: 100%; object-fit: contain; border-radius: 4px;">
                     </div>
                 </div>
@@ -333,10 +333,10 @@
     .adm-toc-item.is-dragging {
         opacity: 0.35 !important;
         background: #fdfaf6 !important;
-        border: 2px dashed #1a4731 !important;
+        border: 2px dashed #BFA16A !important;
     }
     .adm-toc-item.drag-over {
-        border-top: 3px solid #1a4731 !important;
+        border-top: 3px solid #BFA16A !important;
         transform: translateY(2px);
     }
     .adm-drag-handle:active {

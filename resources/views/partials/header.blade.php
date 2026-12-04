@@ -2,6 +2,7 @@
     $navbarProjects = get_navbar_projects($page->slug ?? null, $page->id ?? null);
     $navbarCommercial = get_navbar_commercial($page->slug ?? null, $page->id ?? null);
     $navbarDevelopers = get_navbar_developers($page->slug ?? null);
+    $navbarGuides = get_navbar_guides($page->slug ?? null);
     $isProjectDetailPage = isset($project) || request()->is('project/*') || (isset($page) && (\App\Models\Project::where('page_id', $page->id)->exists() || \App\Models\Project::where('slug', $page->slug)->exists()));
 @endphp
 <header id="siteHeader" class="header">
@@ -66,6 +67,25 @@
                 @else
                     <li class="navItem">
                         <a href="/developers" class="navLink {{ (request()->is('developer*') || request()->is('developers*')) ? 'navLinkActive' : '' }}">DEVELOPERS</a>
+                    </li>
+                @endif
+                @if($navbarGuides->isNotEmpty())
+                    <li class="navItem" id="navGuidesItem">
+                        <a href="/guides" class="navLink {{ (request()->is('guide*') || request()->is('guides*')) ? 'navLinkActive' : '' }}" id="navGuidesBtn">
+                            GUIDES
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </a>
+                        <div class="dropdownMenu" id="navGuidesDropdown">
+                            @foreach($navbarGuides as $navGuide)
+                                <a href="{{ $navGuide->url }}" class="dropdownItem">{{ $navGuide->title }}</a>
+                            @endforeach
+                        </div>
+                    </li>
+                @else
+                    <li class="navItem">
+                        <a href="/guides" class="navLink {{ (request()->is('guide*') || request()->is('guides*')) ? 'navLinkActive' : '' }}">GUIDES</a>
                     </li>
                 @endif
                 @if($isProjectDetailPage)
@@ -184,6 +204,27 @@
             <a href="/developers" class="mobileNavLink">DEVELOPERS</a>
         </li>
         @endif
+        @if($navbarGuides->isNotEmpty())
+        <li>
+            <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                <a href="/guides" class="mobileNavLink" style="flex: 1;">GUIDES</a>
+                <button type="button" id="mobileGuidesToggle" style="background: none; border: none; padding: 10px 12px; color: #ffffff !important; cursor: pointer; display: flex; align-items: center; justify-content: center; margin-right: 6px;" aria-label="Toggle Guides Submenu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" id="mobileGuidesChevronIcon" style="transition: transform 0.25s ease; stroke: #ffffff !important; color: #ffffff !important;">
+                        <path d="m6 9 6 6 6-6" stroke="#ffffff" style="stroke: #ffffff !important;"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobileGuidesSubmenu" class="mobileSubList" style="display: none;">
+                @foreach($navbarGuides as $navGuide)
+                    <a href="{{ $navGuide->url }}" class="mobileSubItem">{{ $navGuide->title }}</a>
+                @endforeach
+            </div>
+        </li>
+        @else
+        <li>
+            <a href="/guides" class="mobileNavLink">GUIDES</a>
+        </li>
+        @endif
         @if($isProjectDetailPage)
         <li>
             <a href="#floorplans" class="mobileNavLink" onclick="fsScrollToNavSection(event, 'floorplans', 'floorplan')">FLOOR PLAN</a>
@@ -227,10 +268,16 @@
     const developersDropdown = document.getElementById('navDevelopersDropdown');
     const developersBtn = document.getElementById('navDevelopersBtn');
 
+    // 4. Guides Dropdown Hover & Click on Desktop
+    const guidesItem = document.getElementById('navGuidesItem');
+    const guidesDropdown = document.getElementById('navGuidesDropdown');
+    const guidesBtn = document.getElementById('navGuidesBtn');
+
     const closeAllDesktopDropdowns = () => {
         projectsDropdown?.classList.remove('dropdownOpen');
         commercialDropdown?.classList.remove('dropdownOpen');
         developersDropdown?.classList.remove('dropdownOpen');
+        guidesDropdown?.classList.remove('dropdownOpen');
     };
 
     // Projects: Hover opens dropdown; Click navigates to /projects
@@ -269,6 +316,16 @@
         developersDropdown?.classList.remove('dropdownOpen');
     });
 
+    // Guides: Hover opens dropdown; Click navigates to /guides
+    guidesItem?.addEventListener('mouseenter', () => {
+        closeAllDesktopDropdowns();
+        guidesDropdown?.classList.add('dropdownOpen');
+    });
+
+    guidesItem?.addEventListener('mouseleave', () => {
+        guidesDropdown?.classList.remove('dropdownOpen');
+    });
+
     document.addEventListener('click', () => {
         closeAllDesktopDropdowns();
     });
@@ -301,6 +358,10 @@
     const mobileDevelopersSubmenu = document.getElementById('mobileDevelopersSubmenu');
     const mobileDevChevronIcon = document.getElementById('mobileDevChevronIcon');
 
+    const mobileGuidesToggle = document.getElementById('mobileGuidesToggle');
+    const mobileGuidesSubmenu = document.getElementById('mobileGuidesSubmenu');
+    const mobileGuidesChevronIcon = document.getElementById('mobileGuidesChevronIcon');
+
     const openMenu = () => {
         mobileDrawer?.classList.add('mobileDrawerOpen');
         mobileBackdrop?.classList.add('mobileDrawerOverlayActive');
@@ -326,7 +387,7 @@
 
     // Close on any link click
     document.querySelectorAll('.mobileNavLink, .mobileSubItem').forEach(item => {
-        if (item.id !== 'mobileProjectsToggle' && item.id !== 'mobileCommercialToggle' && item.id !== 'mobileDevelopersToggle') {
+        if (item.id !== 'mobileProjectsToggle' && item.id !== 'mobileCommercialToggle' && item.id !== 'mobileDevelopersToggle' && item.id !== 'mobileGuidesToggle') {
             item.addEventListener('click', closeMenu);
         }
     });
@@ -353,6 +414,14 @@
         const isOpen = mobileDevelopersSubmenu.style.display === 'flex';
         mobileDevelopersSubmenu.style.display = isOpen ? 'none' : 'flex';
         mobileDevChevronIcon.style.transform = isOpen ? 'none' : 'rotate(180deg)';
+    });
+
+    // Toggle Mobile Guides Submenu
+    mobileGuidesToggle?.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isOpen = mobileGuidesSubmenu.style.display === 'flex';
+        mobileGuidesSubmenu.style.display = isOpen ? 'none' : 'flex';
+        mobileGuidesChevronIcon.style.transform = isOpen ? 'none' : 'rotate(180deg)';
     });
 
     // 6. Smooth Scroll for Project Detail Nav Anchors
@@ -616,9 +685,11 @@ html, body {
 #mobileChevronIcon,
 #mobileCommChevronIcon,
 #mobileDevChevronIcon,
+#mobileGuidesChevronIcon,
 #mobileProjectsToggle svg,
 #mobileCommercialToggle svg,
 #mobileDevelopersToggle svg,
+#mobileGuidesToggle svg,
 .mobileNavList button svg,
 .mobileNavList svg {
     stroke: #ffffff !important;
@@ -627,7 +698,8 @@ html, body {
 
 #mobileChevronIcon path,
 #mobileCommChevronIcon path,
-#mobileDevChevronIcon path {
+#mobileDevChevronIcon path,
+#mobileGuidesChevronIcon path {
     stroke: #ffffff !important;
 }
 

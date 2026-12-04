@@ -22,9 +22,11 @@ class PageController extends Controller
         $citySlugs = \App\Models\City::pluck('slug')->all();
         $commPageIds = \App\Models\Community::whereNotNull('page_id')->pluck('page_id')->all();
         $commSlugs = \App\Models\Community::pluck('slug')->all();
+        $guidePageIds = \App\Models\Guide::whereNotNull('page_id')->pluck('page_id')->all();
+        $guideSlugs = \App\Models\Guide::pluck('slug')->map(fn($s) => 'guide/' . ltrim($s, '/'))->all();
 
-        $excludedIds = array_merge($projectPageIds, $cityPageIds, $commPageIds);
-        $excludedSlugs = array_merge($projectSlugs, $citySlugs, $commSlugs, ['developers', '/developers']);
+        $excludedIds = array_merge($projectPageIds, $cityPageIds, $commPageIds, $guidePageIds);
+        $excludedSlugs = array_merge($projectSlugs, $citySlugs, $commSlugs, $guideSlugs, ['developers', '/developers']);
 
         $pages = Page::withCount('sections')
             ->orderBy('id', 'asc')
@@ -524,17 +526,41 @@ class PageController extends Controller
         $commSection = $page->sections->firstWhere('section_key', 'communities') 
                     ?? $page->sections->firstWhere('section_key', 'projects');
         $commContent = $commSection ? ($commSection->content ?? []) : [];
-        $unselectedProjectIds = (array) ($commContent['unselected_ids'] ?? []);
+        $unselectedProjectIds = array_values(array_unique(array_filter(array_map('intval', (array) ($commContent['unselected_ids'] ?? [])))));
         $isHomePage = ($page->slug === '/' || $page->slug === 'home');
+        $isProjectsMainPage = ($page->slug === 'projects');
 
-        if (isset($commContent['selected_ids']) || isset($commContent['project_ids'])) {
+        // Guides Main Page: the card picker lists GUIDE cards (not project cards)
+        $isGuidesMainPage = ($page->slug === 'guides');
+        if ($isGuidesMainPage) {
+            $allProjects = \App\Models\Guide::with('page.sections')
+                ->where('is_active', true)
+                ->where(function ($q) {
+                    $q->whereNull('status')->orWhere('status', '!=', 'draft');
+                })
+                ->orderBy('id', 'desc')
+                ->get();
+        }
+
+        $allIds = $allProjects->pluck('id')->map(fn($id) => (int) $id)->all();
+
+        if ($isHomePage || $isProjectsMainPage || $isGuidesMainPage) {
+            if (isset($commContent['selected_ids']) || isset($commContent['project_ids']) || isset($commContent['unselected_ids'])) {
+                $rawSelected = (array) ($commContent['selected_ids'] ?? ($commContent['project_ids'] ?? []));
+                $savedSelected = array_values(array_unique(array_filter(array_map('intval', $rawSelected))));
+                $orderedExisting = array_values(array_intersect(
+                    array_values(array_diff($savedSelected, $unselectedProjectIds)),
+                    $allIds
+                ));
+                // Any newly created Project/Guide (not in selected_ids and not explicitly unselected) goes to Selected by default
+                $newlyAddedIds = array_values(array_diff($allIds, $orderedExisting, $unselectedProjectIds));
+                $selectedProjectIds = array_values(array_unique(array_merge($orderedExisting, $newlyAddedIds)));
+            } else {
+                $selectedProjectIds = $allIds;
+            }
+        } elseif (isset($commContent['selected_ids']) || isset($commContent['project_ids'])) {
             $rawSelected = (array) ($commContent['selected_ids'] ?? $commContent['project_ids']);
             $selectedProjectIds = array_values(array_unique(array_filter(array_map('intval', $rawSelected))));
-        } elseif ($isHomePage && isset($commContent['unselected_ids'])) {
-            $allIds = $allProjects->pluck('id')->all();
-            $selectedProjectIds = array_values(array_diff($allIds, array_map('intval', $unselectedProjectIds)));
-        } elseif ($isHomePage) {
-            $selectedProjectIds = $allProjects->pluck('id')->all();
         } else {
             // For dynamic / custom pages, all project cards remain unselected by default unless explicitly chosen by the user
             $selectedProjectIds = [];
@@ -569,6 +595,32 @@ class PageController extends Controller
     /**
      * Build the rendered card items for the selected project IDs (empty selection => empty list).
      */
+    /**
+     * Build card items for a page's card picker. Guides main page uses Guide cards; all other pages use Project cards.
+     */
+    private function buildCardItemsForPage(Page $page, array $selectedIds): array
+    {
+        if ($page->slug !== 'guides') {
+            return $this->buildProjectCardItems($selectedIds);
+        }
+
+        $items = [];
+        foreach ($selectedIds as $gid) {
+            $guide = \App\Models\Guide::with('page.sections')->find($gid);
+            if (!$guide) {
+                continue;
+            }
+            $items[] = [
+                'id'       => $guide->id,
+                'name'     => $guide->title,
+                'location' => $guide->category ?: 'Guide',
+                'href'     => '/guide/' . ltrim((string) $guide->slug, '/'),
+                'image'    => $guide->page?->sections?->firstWhere('section_key', 'hero')?->content['bg_image'] ?? '',
+            ];
+        }
+        return $items;
+    }
+
     private function buildProjectCardItems(array $selectedIds): array
     {
         $items = [];
@@ -1153,7 +1205,7 @@ class PageController extends Controller
                         $currentContent['project_ids'] = $cleanSelected;
                         $currentContent['unselected_ids'] = $cleanUnselected;
                         // Keep rendered cards in sync with the picker: empty selection => no cards at all
-                        $currentContent['items'] = $this->buildProjectCardItems($cleanSelected);
+                        $currentContent['items'] = $this->buildCardItemsForPage($page, $cleanSelected);
                     } else {
                         // Dual picker was NOT submitted — preserve existing selected/unselected IDs from DB
                         // so that saving other sections (e.g. content) does NOT auto-reset project card selection.
@@ -1200,7 +1252,7 @@ class PageController extends Controller
                 $cData['selected_ids'] = $cleanSelected;
                 $cData['project_ids'] = $cleanSelected;
                 $cData['unselected_ids'] = $cleanUnselected;
-                $cData['items'] = $this->buildProjectCardItems($cleanSelected);
+                $cData['items'] = $this->buildCardItemsForPage($page, $cleanSelected);
                 $commSection->update(['content' => $cData]);
             }
         }

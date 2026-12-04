@@ -505,266 +505,387 @@
 
 @if($isProjectDetailPage)
     {{-- ========================================================================= --}}
-    {{-- PROJECT DETAIL PAGE LAYOUT (EXACT SEQUENCE REQUESTED)                     --}}
-    {{-- 1. Hero Banner & Form                                                     --}}
-    {{-- 2. Project Highlights                                                     --}}
-    {{-- 3. Two-Column Wrapper (Starts after Highlights, Ends after Content)       --}}
-    {{--    Left Column: About Community -> Amenities -> Payment Plan -> Content    --}}
-    {{--    Right Column: Sticky Sidebar (WhatsApp, Call, Form & Custom Searches)  --}}
-    {{-- 4. Subsequent Sections: Gallery -> Master Plan -> Location -> FAQ -> Contact --}}
+    {{-- PROJECT DETAIL PAGE LAYOUT (RESPECTS CMS SECTION ORDER)                   --}}
     {{-- ========================================================================= --}}
 
-    {{-- 1. Hero Section --}}
-    @if($orderedSections->contains('section_key', 'hero'))
-        @php
-            $rawHeroTitle = page_section('hero', 'title', null, $page->slug);
-            $rawHeroSub = page_section('hero', 'subtitle', null, $page->slug);
-            $rawHeroBg = page_section('hero', 'bg_image', null, $page->slug);
-            $rawHeroBadge = page_section('hero', 'badge', null, $page->slug);
-            $hasHeroContent = !empty(trim((string)$rawHeroTitle)) 
-                || !empty(trim((string)$rawHeroSub)) 
-                || (!empty(trim((string)$rawHeroBg)) && $rawHeroBg !== '/hero.png')
-                || !empty(trim((string)$rawHeroBadge));
-        @endphp
-        @if($hasHeroContent)
-            @include('partials.project-hero', ['slug' => $page->slug, 'page' => $page, 'project' => $project])
+    @php
+        $projFullWidthPostKeys = ['gallery', 'master_plan', 'location', 'overview_location', 'faq', 'contact'];
+        $projTopSections = collect();
+        $projMainColSections = collect();
+        $projBottomSections = collect();
+        $hitPostSection = false;
+
+        foreach ($orderedSections as $sec) {
+            if (in_array($sec->section_key, ['hero', 'highlights'], true) && !$hitPostSection) {
+                $projTopSections->push($sec);
+            } elseif (!$hitPostSection && !in_array($sec->section_key, $projFullWidthPostKeys, true)) {
+                $projMainColSections->push($sec);
+            } else {
+                $hitPostSection = true;
+                $projBottomSections->push($sec);
+            }
+        }
+        $projLocationRendered = false;
+    @endphp
+
+    {{-- Top Full-Width Sections (Hero, Auto Header, Highlights) --}}
+    @foreach($projTopSections as $sec)
+        @if($sec->section_key === 'hero')
+            @php
+                $rawHeroTitle = page_section('hero', 'title', null, $page->slug);
+                $rawHeroSub = page_section('hero', 'subtitle', null, $page->slug);
+                $rawHeroBg = page_section('hero', 'bg_image', null, $page->slug);
+                $rawHeroBadge = page_section('hero', 'badge', null, $page->slug);
+                $hasHeroContent = !empty(trim((string)$rawHeroTitle)) 
+                    || !empty(trim((string)$rawHeroSub)) 
+                    || (!empty(trim((string)$rawHeroBg)) && $rawHeroBg !== '/hero.png')
+                    || !empty(trim((string)$rawHeroBadge));
+            @endphp
+            @if($hasHeroContent)
+                @include('partials.project-hero', ['slug' => $page->slug, 'page' => $page, 'project' => $project])
+            @endif
+            {{-- Auto Project Name / Developer / Community --}}
+            <section style="background:#f7f5f2; padding: 28px 0 8px 0;">
+                <div class="container" style="max-width:1440px; padding: 0 36px;">
+                    @include('partials.page-about', ['embedded' => true, 'isProjectContext' => true, 'project' => $project, 'part' => 'header'])
+                </div>
+            </section>
+        @elseif($sec->section_key === 'highlights')
+            @include('partials.page-highlights')
         @endif
+    @endforeach
+
+    @if(!$projTopSections->contains('section_key', 'hero'))
+        <section style="background:#f7f5f2; padding: 28px 0 8px 0;">
+            <div class="container" style="max-width:1440px; padding: 0 36px;">
+                @include('partials.page-about', ['embedded' => true, 'isProjectContext' => true, 'project' => $project, 'part' => 'header'])
+            </div>
+        </section>
     @endif
 
-    {{-- 1b. Auto Project Name / Developer / Community (between Hero and Highlights) --}}
-    <section style="background:#f7f5f2; padding: 28px 0 8px 0;">
-        <div class="container" style="max-width:1440px; padding: 0 36px;">
-            @include('partials.page-about', ['embedded' => true, 'isProjectContext' => true, 'project' => $project, 'part' => 'header'])
-        </div>
-    </section>
-
-    {{-- 2. Project Highlights (Full Width) --}}
-    @if($orderedSections->contains('section_key', 'highlights'))
-        @include('partials.page-highlights')
-    @endif
-
-    {{-- 3. Two-Column Layout (Starts after Highlights, Ends after Content) --}}
+    {{-- Two-Column Layout with Sticky Sidebar --}}
     <style>
-.fsProjectGrid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
-.fsProjectMainCol { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-.fsProjectSidebarCol { min-width: 0; align-self: stretch; position: relative; }
-.fsProjectSidebarCol .saimaStickySidebar { position: -webkit-sticky; position: sticky; top: var(--fsSbTop, 95px); max-height: none; overflow: visible; }
-.fsProjectSidebarCol .saimaStickySidebar::-webkit-scrollbar { display: none; }
+html, body { overflow-x: clip !important; }
+.fsProjectGrid { display: flex; align-items: flex-start; gap: 36px; position: relative; }
+.fsProjectMainCol { flex: 1; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.fsProjectSidebarCol { width: 380px; flex-shrink: 0; position: -webkit-sticky; position: sticky; top: 85px; display: flex; flex-direction: column; gap: 18px; z-index: 20; }
 @media (max-width: 991px) {
-  .fsProjectGrid { grid-template-columns: 1fr; }
-  .fsProjectSidebarCol .saimaStickySidebar { position: static; max-height: none; overflow: visible; }
+  .fsProjectGrid { display: flex !important; flex-direction: column !important; }
+  .fsProjectSidebarCol { width: 100% !important; margin-top: 35px !important; position: static !important; max-height: none !important; overflow-y: visible !important; }
 }
 </style>
-<section id="projectMainSection" style="padding: 35px 0 55px 0; background-color: #ffffff;">
+    @if($projMainColSections->isNotEmpty())
+    <section id="projectMainSection" style="padding: 35px 0 55px 0; background-color: #ffffff;">
         <div class="container" style="max-width:1440px; padding: 0 36px;">
             <div class="fsProjectGrid">
-                <!-- Left Main Content Column: About, Amenities, Payment Plan, Content -->
                 <div class="fsProjectMainCol">
-                    @if($orderedSections->contains('section_key', 'about'))
-                        @include('partials.page-about', ['embedded' => true, 'isProjectContext' => true, 'project' => $project, 'part' => 'body'])
-                    @endif
-
-                    @if($orderedSections->contains('section_key', 'amenities'))
-                        @include('partials.page-amenities', ['embedded' => true])
-                    @endif
-
-                    @if($orderedSections->contains('section_key', 'payment_plan'))
-                        <div id="paymentplan">@include('partials.page-payment-plan', ['embedded' => true])</div>
-                    @endif
-
-                    @if($orderedSections->contains('section_key', 'floor_plan'))
-                        @php
-                            $fpHasContent = !empty(trim((string)page_section('floor_plan', 'title', '', $page->slug)))
-                                || !empty(trim(strip_tags((string)page_section('floor_plan', 'description', '', $page->slug))))
-                                || !empty(array_filter((array)page_section('floor_plan', 'plan_images', [], $page->slug)));
-                        @endphp
-                        @if($fpHasContent)
-                            <div id="floorplan">@include('partials.page-floor-plan')</div>
+                    @foreach($projMainColSections as $sec)
+                        @if($sec->section_key === 'about')
+                            @include('partials.page-about', ['embedded' => true, 'isProjectContext' => true, 'project' => $project, 'part' => 'body'])
+                        @elseif($sec->section_key === 'payment_plan')
+                            <div id="paymentplan">@include('partials.page-payment-plan', ['embedded' => true])</div>
+                        @elseif($sec->section_key === 'floor_plan')
+                            @php
+                                $fpHasContent = !empty(trim((string)page_section('floor_plan', 'title', '', $page->slug)))
+                                    || !empty(trim(strip_tags((string)page_section('floor_plan', 'description', '', $page->slug))))
+                                    || !empty(array_filter((array)page_section('floor_plan', 'plan_images', [], $page->slug)));
+                            @endphp
+                            @if($fpHasContent)
+                                <div id="floorplan">@include('partials.page-floor-plan')</div>
+                            @endif
+                        @elseif(($sec->section_key === 'content' || $sec->section_key === 'toc') && !$articleRendered)
+                            @php $articleRendered = true; @endphp
+                            <div id="mainContentArticle">
+                                @include('partials.article', ['embedded' => true, 'slug' => $page->slug, 'page' => $page])
+                            </div>
+                        @elseif($sec->section_key === 'amenities')
+                            @include('partials.page-amenities', ['embedded' => true])
                         @endif
-                    @endif
-
-                    @if($orderedSections->contains('section_key', 'content') || $orderedSections->contains('section_key', 'toc'))
-                        @php $articleRendered = true; @endphp
-                        <div id="mainContentArticle">
-                            @include('partials.article', ['embedded' => true, 'slug' => $page->slug, 'page' => $page])
-                        </div>
-                    @endif
+                    @endforeach
                 </div>
 
-                <!-- Right Sticky Sidebar: Starts after Highlights, Ends after Content -->
+                <!-- Right Sticky Sidebar -->
                 <aside class="fsProjectSidebarCol">
                     @include('partials.sidebar-form-widget')
                 </aside>
             </div>
         </div>
     </section>
-    <script>
-    (function(){
-        function fsAdjustSidebarTop(){
-            var sb = document.querySelector('.fsProjectSidebarCol .saimaStickySidebar');
-            if(!sb) return;
-            var h = sb.offsetHeight, vh = window.innerHeight;
-            var top = Math.min(95, vh - h - 20);
-            document.documentElement.style.setProperty('--fsSbTop', top + 'px');
-        }
-        window.addEventListener('load', fsAdjustSidebarTop);
-        window.addEventListener('resize', fsAdjustSidebarTop);
-        setTimeout(fsAdjustSidebarTop, 600);
-    })();
-    </script>
-
-    {{-- 4. Project Gallery (Full Width) --}}
-    @if($orderedSections->contains('section_key', 'gallery'))
-        @include('partials.project-gallery', ['slug' => $page->slug])
     @endif
 
-    {{-- 5. Master Plan (Full Width) --}}
-    @if($orderedSections->contains('section_key', 'master_plan'))
-        @php
-            $mpImg = page_section('master_plan', 'image', '', $page->slug);
-            $mpTitle = page_section('master_plan', 'title', '', $page->slug);
-            $hasMasterPlan = !empty($mpImg) && (str_starts_with($mpImg, 'http') || file_exists(public_path(ltrim($mpImg, '/'))));
-        @endphp
-        @if($hasMasterPlan)
-        <section id="master" style="padding: 60px 0; background: #ffffff;">
-            <div class="container">
-                <div style="text-align: center; margin-bottom: 25px;">
-                    <h2 style="font-size: 32px; font-weight: 700; color: #1a1a1a;">{!! $mpTitle ?: 'Master Plan' !!}</h2>
-                </div>
-                <div style="max-width: 1100px; margin: 0 auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; padding: 15px;">
-                    <div style="width: 100%; aspect-ratio: 16 / 9; max-height: 580px; border-radius: 6px; overflow: hidden; background: #fbfaf8; position: relative;">
-                        <img src="{{ $mpImg }}" alt="{!! $mpTitle ?: 'Master Plan' !!}" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; border-radius: 6px;">
+    {{-- Subsequent Full-Width Sections (rendered in exact CMS order) --}}
+    @foreach($projBottomSections as $sec)
+        @if($sec->section_key === 'gallery')
+            @include('partials.project-gallery', ['slug' => $page->slug])
+        @elseif($sec->section_key === 'amenities')
+            @include('partials.page-amenities')
+        @elseif($sec->section_key === 'about')
+            @include('partials.page-about', ['isProjectContext' => true, 'project' => $project, 'part' => 'body'])
+        @elseif($sec->section_key === 'payment_plan')
+            <div id="paymentplan">@include('partials.page-payment-plan')</div>
+        @elseif($sec->section_key === 'floor_plan')
+            @php
+                $fpHasContent = !empty(trim((string)page_section('floor_plan', 'title', '', $page->slug)))
+                    || !empty(trim(strip_tags((string)page_section('floor_plan', 'description', '', $page->slug))))
+                    || !empty(array_filter((array)page_section('floor_plan', 'plan_images', [], $page->slug)));
+            @endphp
+            @if($fpHasContent)
+                <div id="floorplan">@include('partials.page-floor-plan')</div>
+            @endif
+        @elseif(($sec->section_key === 'content' || $sec->section_key === 'toc') && !$articleRendered)
+            @php $articleRendered = true; @endphp
+            <div id="mainContentArticle">
+                @include('partials.article', ['slug' => $page->slug, 'page' => $page])
+            </div>
+        @elseif($sec->section_key === 'highlights')
+            @include('partials.page-highlights')
+        @elseif($sec->section_key === 'master_plan')
+            @php
+                $mpImg = page_section('master_plan', 'image', '', $page->slug);
+                $mpTitle = page_section('master_plan', 'title', '', $page->slug);
+                $hasMasterPlan = !empty($mpImg) && (str_starts_with($mpImg, 'http') || file_exists(public_path(ltrim($mpImg, '/'))));
+            @endphp
+            @if($hasMasterPlan)
+            <section id="master" style="padding: 60px 0; background: #ffffff;">
+                <div class="container">
+                    <div style="text-align: center; margin-bottom: 25px;">
+                        <h2 style="font-size: 32px; font-weight: 700; color: #1a1a1a;">{!! $mpTitle ?: 'Master Plan' !!}</h2>
+                    </div>
+                    <div style="max-width: 1100px; margin: 0 auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; padding: 15px;">
+                        <div style="width: 100%; aspect-ratio: 16 / 9; max-height: 580px; border-radius: 6px; overflow: hidden; background: #fbfaf8; position: relative;">
+                            <img src="{{ $mpImg }}" alt="{!! $mpTitle ?: 'Master Plan' !!}" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; border-radius: 6px;">
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
-        @endif
-    @endif
-
-    {{-- 6. Location & Connectivity (Full Width) --}}
-    @if($orderedSections->contains('section_key', 'location') || $orderedSections->contains('section_key', 'overview_location'))
-        @php
-            $locImg = page_section('location', 'image', '', $page->slug);
-            $locCategories = page_section('location', 'categories', [], $page->slug);
-            $locCategories = array_values(array_filter((array)$locCategories, fn($c) => is_array($c) && !empty($c['name'])));
-            $locSub = trim((string)page_section('location', 'subtitle', '', $page->slug));
-            $locItems = page_section('location', 'items', [], $page->slug);
-            $locItems = array_values(array_filter((array)$locItems, fn($i) => is_array($i) && !empty($i['name'])));
-            $hasLocImg = !empty($locImg) && (str_starts_with($locImg, 'http') || file_exists(public_path(ltrim($locImg, '/'))));
-            $hasLocationContent = !empty($locCategories) || !empty($locItems) || (!empty($locSub) && $hasLocImg);
-        @endphp
-        @if($hasLocationContent)
-        <section class="GolfLocation-module__HavC9G__locationSection" id="location">
-            <div class="container">
-                <style>
-                .fsLocRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-                .fsLocText { text-align: left; }
-                @media (max-width: 900px) { .fsLocRow { grid-template-columns: 1fr; gap: 24px; } }
-                </style>
-                <div class="fsLocRow">
-                    <div class="fsLocText">
-                        <h2 style="font-size: 32px; font-weight: 700; color: #1a1a1a; margin: 0 0 12px 0;">{!! page_section('location', 'title', 'Location & Attractions', $page->slug) !!}</h2>
-                        @if(!empty($locSub))
-                        <p style="font-size: 15px; color: #666; margin: 0; line-height: 1.7;">{{ $locSub }}</p>
+            </section>
+            @endif
+        @elseif(($sec->section_key === 'location' || $sec->section_key === 'overview_location') && !$projLocationRendered)
+            @php
+                $projLocationRendered = true;
+                $locImg = page_section('location', 'image', '', $page->slug);
+                $locCategories = page_section('location', 'categories', [], $page->slug);
+                $locCategories = array_values(array_filter((array)$locCategories, fn($c) => is_array($c) && !empty($c['name'])));
+                $locSub = trim((string)page_section('location', 'subtitle', '', $page->slug));
+                $locItems = page_section('location', 'items', [], $page->slug);
+                $locItems = array_values(array_filter((array)$locItems, fn($i) => is_array($i) && !empty($i['name'])));
+                $hasLocImg = !empty($locImg) && (str_starts_with($locImg, 'http') || file_exists(public_path(ltrim($locImg, '/'))));
+                $hasLocationContent = !empty($locCategories) || !empty($locItems) || (!empty($locSub) && $hasLocImg);
+            @endphp
+            @if($hasLocationContent)
+            <section class="GolfLocation-module__HavC9G__locationSection" id="location">
+                <div class="container">
+                    <style>
+                    .fsLocRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+                    .fsLocText { text-align: left; }
+                    @media (max-width: 900px) { .fsLocRow { grid-template-columns: 1fr; gap: 24px; } }
+                    </style>
+                    <div class="fsLocRow">
+                        <div class="fsLocText">
+                            <h2 style="font-size: 32px; font-weight: 700; color: #1a1a1a; margin: 0 0 12px 0;">{!! page_section('location', 'title', 'Location & Attractions', $page->slug) !!}</h2>
+                            @if(!empty($locSub))
+                            <p style="font-size: 15px; color: #666; margin: 0; line-height: 1.7;">{{ $locSub }}</p>
+                            @endif
+                        </div>
+                        @if(!empty($locCategories))
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                            @foreach($locCategories as $cIdx => $cat)
+                                <div style="border: 1px solid #e0d7cb; border-radius: 8px; overflow: hidden; background: #fff;">
+                                    <button type="button" onclick="const p = this.nextElementSibling; p.style.display = (p.style.display === 'none' ? 'block' : 'none');" style="width: 100%; padding: 14px 18px; background: {{ $cIdx === 0 ? '#BFA16A' : '#f7f4f0' }}; color: {{ $cIdx === 0 ? '#fff' : '#333' }}; font-weight: 700; font-size: 15px; border: none; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+                                        <span>{{ $cat['name'] ?? '' }}</span>
+                                        <span style="font-size: 18px;">▾</span>
+                                    </button>
+                                    <div style="display: {{ $cIdx === 0 ? 'block' : 'none' }}; padding: 12px 18px;">
+                                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+                                            @foreach($cat['items'] ?? [] as $cItm)
+                                                 <li style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #eee; padding-bottom: 6px; font-size: 14px;">
+                                                    <span style="font-weight: 600; color: #222;">{{ $cItm['name'] ?? '' }}</span>
+                                                    <span style="color: #BFA16A; font-weight: 700; font-size: 13px;">{{ $cItm['time'] ?? '' }}</span>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
                         @endif
                     </div>
-                    @if(!empty($locCategories))
-                    <div style="display: flex; flex-direction: column; gap: 12px;">
-                        @foreach($locCategories as $cIdx => $cat)
-                            <div style="border: 1px solid #e0d7cb; border-radius: 8px; overflow: hidden; background: #fff;">
-                                <button type="button" onclick="const p = this.nextElementSibling; p.style.display = (p.style.display === 'none' ? 'block' : 'none');" style="width: 100%; padding: 14px 18px; background: {{ $cIdx === 0 ? '#BFA16A' : '#f7f4f0' }}; color: {{ $cIdx === 0 ? '#fff' : '#333' }}; font-weight: 700; font-size: 15px; border: none; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
-                                    <span>{{ $cat['name'] ?? '' }}</span>
-                                    <span style="font-size: 18px;">▾</span>
-                                </button>
-                                <div style="display: {{ $cIdx === 0 ? 'block' : 'none' }}; padding: 12px 18px;">
-                                    <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
-                                        @foreach($cat['items'] ?? [] as $cItm)
-                                             <li style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #eee; padding-bottom: 6px; font-size: 14px;">
-                                                <span style="font-weight: 600; color: #222;">{{ $cItm['name'] ?? '' }}</span>
-                                                <span style="color: #BFA16A; font-weight: 700; font-size: 13px;">{{ $cItm['time'] ?? '' }}</span>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            </div>
-                        @endforeach
+                    @if($hasLocImg)
+                    <div style="position: relative; border-radius: 10px; overflow: hidden; min-height: 380px; margin-top: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                        <img src="{{ $locImg }}" alt="{!! page_section('location', 'title', 'Location', $page->slug) !!}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
                     </div>
                     @endif
                 </div>
-                @if($hasLocImg)
-                <div style="position: relative; border-radius: 10px; overflow: hidden; min-height: 380px; margin-top: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
-                    <img src="{{ $locImg }}" alt="{!! page_section('location', 'title', 'Location', $page->slug) !!}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
-                </div>
-                @endif
-            </div>
-        </section>
+            </section>
+            @endif
+        @elseif($sec->section_key === 'faq')
+            @include('partials.faq', ['page' => $page, 'slug' => $page->slug, 'customSubtitle' => ((isset($project) && $project) || request()->is('project/*')) ? '' : null])
+        @elseif($sec->section_key === 'contact')
+            @php
+                $hasContactContent = !empty(trim((string)page_section('contact', 'heading', page_section('contact', 'title', '', $page->slug), $page->slug)))
+                    || !empty(trim((string)page_section('contact', 'subtitle', '', $page->slug)))
+                    || !empty(trim((string)page_section('contact', 'phone', '', $page->slug)))
+                    || !empty(trim((string)page_section('contact', 'email', '', $page->slug)))
+                    || !empty(trim((string)page_section('contact', 'pretitle', '', $page->slug)));
+            @endphp
+            @if($hasContactContent)
+                @include('partials.contact')
+            @endif
         @endif
-    @endif
-
-    {{-- 7. FAQ Accordion (Full Width) --}}
-    @if($orderedSections->contains('section_key', 'faq'))
-        @include('partials.faq', ['page' => $page, 'slug' => $page->slug, 'customSubtitle' => ((isset($project) && $project) || request()->is('project/*')) ? '' : null])
-    @endif
-
-    {{-- 8. Contact & Booking CTA (Full Width) --}}
-    @if($orderedSections->contains('section_key', 'contact'))
-        @php
-            $hasContactContent = !empty(trim((string)page_section('contact', 'heading', page_section('contact', 'title', '', $page->slug), $page->slug)))
-                || !empty(trim((string)page_section('contact', 'subtitle', '', $page->slug)))
-                || !empty(trim((string)page_section('contact', 'phone', '', $page->slug)))
-                || !empty(trim((string)page_section('contact', 'email', '', $page->slug)))
-                || !empty(trim((string)page_section('contact', 'pretitle', '', $page->slug)));
-        @endphp
-        @if($hasContactContent)
-            @include('partials.contact')
-        @endif
-    @endif
+    @endforeach
 
 @else
-    {{-- Non-project page default sequential loop --}}
-    @foreach($orderedSections as $sec)
-    @if($sec->section_key === 'hero')
-        @php
-            $rawHeroTitle = page_section('hero', 'title', null, $page->slug);
-            $rawHeroSub = page_section('hero', 'subtitle', null, $page->slug);
-            $rawHeroBg = page_section('hero', 'bg_image', null, $page->slug);
-            $rawHeroBadge = page_section('hero', 'badge', null, $page->slug);
-            $hasHeroContent = !empty(trim((string)$rawHeroTitle)) 
-                || !empty(trim((string)$rawHeroSub)) 
-                || (!empty(trim((string)$rawHeroBg)) && $rawHeroBg !== '/hero.png')
-                || !empty(trim((string)$rawHeroBadge));
-        @endphp
-        @if($hasHeroContent)
-            @include('partials.page-hero')
+    {{-- Non-project dynamic page: Hero/Highlights at top, then unified Two-Column Sticky Sidebar layout immediately below Hero --}}
+    @php
+        $dynPostFullKeys = ['gallery', 'master_plan', 'location', 'overview_location', 'landmarks', 'faq', 'contact'];
+        $dynTopSections = collect();
+        $dynMainSections = collect();
+        $dynBottomSections = collect();
+        $dynHitPost = false;
+
+        foreach ($orderedSections as $sec) {
+            if (in_array($sec->section_key, ['hero', 'highlights'], true) && !$dynHitPost && $dynMainSections->isEmpty()) {
+                $dynTopSections->push($sec);
+            } elseif (!$dynHitPost && !in_array($sec->section_key, $dynPostFullKeys, true)) {
+                $dynMainSections->push($sec);
+                if (in_array($sec->section_key, ['content', 'toc'], true)) {
+                    $dynHitPost = true;
+                }
+            } else {
+                $dynHitPost = true;
+                $dynBottomSections->push($sec);
+            }
+        }
+    @endphp
+
+    @foreach($dynTopSections as $sec)
+        @if($sec->section_key === 'hero')
+            @php
+                $rawHeroTitle = page_section('hero', 'title', null, $page->slug);
+                $rawHeroSub = page_section('hero', 'subtitle', null, $page->slug);
+                $rawHeroBg = page_section('hero', 'bg_image', null, $page->slug);
+                $rawHeroBadge = page_section('hero', 'badge', null, $page->slug);
+                $hasHeroContent = !empty(trim((string)$rawHeroTitle)) 
+                    || !empty(trim((string)$rawHeroSub)) 
+                    || (!empty(trim((string)$rawHeroBg)) && $rawHeroBg !== '/hero.png')
+                    || !empty(trim((string)$rawHeroBadge));
+            @endphp
+            @if($hasHeroContent)
+                @include('partials.page-hero')
+            @endif
+        @elseif($sec->section_key === 'highlights')
+            @include('partials.page-highlights')
         @endif
-    @elseif($sec->section_key === 'highlights')
-        @include('partials.page-highlights')
-    @elseif($sec->section_key === 'about')
-        @include('partials.page-about')
-    @elseif($sec->section_key === 'amenities')
-        @include('partials.page-amenities')
-    @elseif($sec->section_key === 'gallery')
-        @include('partials.project-gallery', ['slug' => $page->slug])
-    @elseif(($sec->section_key === 'content' || $sec->section_key === 'toc') && !$articleRendered)
-        @php $articleRendered = true; @endphp
-        @include('partials.article', ['slug' => $page->slug, 'page' => $page])
-    @elseif($sec->section_key === 'floor_plans')
-        @php
-            $fpUnits = page_section('floor_plans', 'units', page_section('floor_plans', 'items', [], $page->slug), $page->slug);
-            $fpUnits = array_values(array_filter((array)$fpUnits, fn($u) => is_array($u) && (!empty($u['title']) || !empty($u['name']) || !empty($u['image']))));
-        @endphp
-        @if(!empty($fpUnits))
-        <section id="floorplans" class="GolfFloorPlans-module__Vvrdhq__floorPlansSection">
-            <div class="container">
-                <div class="GolfFloorPlans-module__Vvrdhq__header">
-                    <h2 class="GolfFloorPlans-module__Vvrdhq__title">{!! page_section('floor_plans', 'title', $page->title . ' Floor Plans', $page->slug) !!}</h2>
-                    <p class="GolfFloorPlans-module__Vvrdhq__subtitle">Explore the thoughtfully designed layouts created for modern island living.</p>
+    @endforeach
+
+    @if($dynMainSections->isNotEmpty())
+        <style>
+            html, body { overflow-x: clip !important; }
+            .fsDynMainWrapper { padding: 35px 0 30px 0; background: #ffffff; }
+            .fsDynContainer { max-width: 1440px; margin: 0 auto; padding: 0 36px; }
+            .fsDynGrid { display: flex; align-items: flex-start; gap: 36px; position: relative; }
+            .fsDynContentCol { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+            .fsDynSidebarCol { width: 380px; flex-shrink: 0; position: -webkit-sticky; position: sticky; top: 85px; display: flex; flex-direction: column; gap: 18px; z-index: 20; }
+            @media (max-width: 991px) {
+                .fsDynContainer { padding: 0 20px; }
+                .fsDynGrid { display: flex !important; flex-direction: column !important; gap: 36px; }
+                .fsDynSidebarCol { width: 100% !important; margin-top: 20px !important; position: static !important; max-height: none !important; overflow-y: visible !important; }
+            }
+        </style>
+        <section class="fsDynMainWrapper">
+            <div class="fsDynContainer">
+                <div class="fsDynGrid">
+                    <div class="fsDynContentCol">
+                        @foreach($dynMainSections as $sec)
+                            @if($sec->section_key === 'communities' && !$communitiesRendered && empty($GLOBALS['communitiesRenderedGlobal']))
+                                @php
+                                    $rawSelCommIds = (isset($community) && !empty($community->featured_projects))
+                                        ? $community->featured_projects
+                                        : ((isset($city) && !empty($city->featured_communities))
+                                            ? $city->featured_communities
+                                            : (page_section('communities', 'selected_ids', [], $page->slug) ?: page_section('communities', 'project_ids', [], $page->slug)));
+                                    $hasSelProjects = !empty(array_filter((array)$rawSelCommIds));
+                                @endphp
+                                @if($hasSelProjects)
+                                    @php $communitiesRendered = true; $GLOBALS['communitiesRenderedGlobal'] = true; @endphp
+                                    @include('partials.page-communities', ['embedded' => true, 'customSubtitle' => ''])
+                                @endif
+                            @elseif($sec->section_key === 'about')
+                                @include('partials.page-about', ['embedded' => true])
+                            @elseif($sec->section_key === 'amenities')
+                                @include('partials.page-amenities', ['embedded' => true])
+                            @elseif($sec->section_key === 'payment_plan')
+                                @include('partials.page-payment-plan', ['embedded' => true])
+                            @elseif($sec->section_key === 'floor_plans')
+                                @php
+                                    $fpUnits = page_section('floor_plans', 'units', page_section('floor_plans', 'items', [], $page->slug), $page->slug);
+                                    $fpUnits = array_values(array_filter((array)$fpUnits, fn($u) => is_array($u) && (!empty($u['title']) || !empty($u['name']) || !empty($u['image']))));
+                                @endphp
+                                @if(!empty($fpUnits))
+                                <div id="floorplans" class="GolfFloorPlans-module__Vvrdhq__floorPlansSection">
+                                    <div class="GolfFloorPlans-module__Vvrdhq__header">
+                                        <h2 class="GolfFloorPlans-module__Vvrdhq__title">{!! page_section('floor_plans', 'title', $page->title . ' Floor Plans', $page->slug) !!}</h2>
+                                        <p class="GolfFloorPlans-module__Vvrdhq__subtitle">Explore the thoughtfully designed layouts created for modern island living.</p>
+                                    </div>
+                                </div>
+                                @endif
+                            @elseif(($sec->section_key === 'content' || $sec->section_key === 'toc') && !$articleRendered)
+                                @php $articleRendered = true; @endphp
+                                @include('partials.article', ['embedded' => true, 'slug' => $page->slug, 'page' => $page])
+                            @elseif($sec->section_key === 'highlights')
+                                @include('partials.page-highlights')
+                            @endif
+                        @endforeach
+                    </div>
+
+                    <aside class="fsDynSidebarCol">
+                        @include('partials.sidebar-form-widget')
+                    </aside>
                 </div>
             </div>
         </section>
-        @endif
-    @elseif($sec->section_key === 'payment_plan')
-        @include('partials.page-payment-plan')
+    @endif
+
+    @foreach($dynBottomSections as $sec)
+        @if($sec->section_key === 'hero')
+            @php
+                $rawHeroTitle = page_section('hero', 'title', null, $page->slug);
+                $rawHeroSub = page_section('hero', 'subtitle', null, $page->slug);
+                $rawHeroBg = page_section('hero', 'bg_image', null, $page->slug);
+                $rawHeroBadge = page_section('hero', 'badge', null, $page->slug);
+                $hasHeroContent = !empty(trim((string)$rawHeroTitle)) 
+                    || !empty(trim((string)$rawHeroSub)) 
+                    || (!empty(trim((string)$rawHeroBg)) && $rawHeroBg !== '/hero.png')
+                    || !empty(trim((string)$rawHeroBadge));
+            @endphp
+            @if($hasHeroContent)
+                @include('partials.page-hero')
+            @endif
+        @elseif($sec->section_key === 'highlights')
+            @include('partials.page-highlights')
+        @elseif($sec->section_key === 'about')
+            @include('partials.page-about')
+        @elseif($sec->section_key === 'amenities')
+            @include('partials.page-amenities')
+        @elseif($sec->section_key === 'gallery')
+            @include('partials.project-gallery', ['slug' => $page->slug])
+        @elseif(($sec->section_key === 'content' || $sec->section_key === 'toc') && !$articleRendered)
+            @php $articleRendered = true; @endphp
+            @include('partials.article', ['slug' => $page->slug, 'page' => $page])
+        @elseif($sec->section_key === 'payment_plan')
+            @include('partials.page-payment-plan')
+        @elseif($sec->section_key === 'communities' && !$communitiesRendered && empty($GLOBALS['communitiesRenderedGlobal']))
+            @php
+                $rawSelCommIds = (isset($community) && !empty($community->featured_projects))
+                    ? $community->featured_projects
+                    : ((isset($city) && !empty($city->featured_communities))
+                        ? $city->featured_communities
+                        : (page_section('communities', 'selected_ids', [], $page->slug) ?: page_section('communities', 'project_ids', [], $page->slug)));
+                $hasSelProjects = !empty(array_filter((array)$rawSelCommIds));
+            @endphp
+            @if($hasSelProjects)
+                @php $communitiesRendered = true; $GLOBALS['communitiesRenderedGlobal'] = true; @endphp
+                @include('partials.page-communities', ['customSubtitle' => ''])
+            @endif
     @elseif($sec->section_key === 'master_plan')
         @php
             $mpImg = page_section('master_plan', 'image', '', $page->slug);
@@ -840,7 +961,7 @@
     @elseif($sec->section_key === 'landmarks')
         <section class="GolfLandmarks-module__N9ZsyW__landmarksSection"><div class="container"><div class="GolfLandmarks-module__N9ZsyW__header"><h2 class="GolfLandmarks-module__N9ZsyW__title">Nearby Landmarks</h2></div><div class="GolfLandmarks-module__N9ZsyW__landmarksGrid"><div class="GolfLandmarks-module__N9ZsyW__card"><div class="GolfLandmarks-module__N9ZsyW__imgWrapper"><img alt="Ferrari World Abu Dhabi" class="GolfLandmarks-module__N9ZsyW__cardImg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="100vw" src="/images/golf-estates/landmark-ferrari.jpg"/></div><div class="GolfLandmarks-module__N9ZsyW__cardContent"><h3 class="GolfLandmarks-module__N9ZsyW__landmarkTitle">Ferrari World Abu Dhabi</h3><p class="GolfLandmarks-module__N9ZsyW__landmarkTime">42 Mins</p></div></div><div class="GolfLandmarks-module__N9ZsyW__card"><div class="GolfLandmarks-module__N9ZsyW__imgWrapper"><img alt="Zayed International Airport" class="GolfLandmarks-module__N9ZsyW__cardImg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="100vw" src="/images/golf-estates/landmark-airport.jpg"/></div><div class="GolfLandmarks-module__N9ZsyW__cardContent"><h3 class="GolfLandmarks-module__N9ZsyW__landmarkTitle">Zayed International Airport</h3><p class="GolfLandmarks-module__N9ZsyW__landmarkTime">25 Mins</p></div></div><div class="GolfLandmarks-module__N9ZsyW__card"><div class="GolfLandmarks-module__N9ZsyW__imgWrapper"><img alt="Louvre Abu Dhabi" class="GolfLandmarks-module__N9ZsyW__cardImg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="100vw" src="/images/golf-estates/landmark-louvre.jpg"/></div><div class="GolfLandmarks-module__N9ZsyW__cardContent"><h3 class="GolfLandmarks-module__N9ZsyW__landmarkTitle">Louvre Abu Dhabi</h3><p class="GolfLandmarks-module__N9ZsyW__landmarkTime">34 Mins</p></div></div></div></div></section>
     @elseif($sec->section_key === 'faq')
-        @include('partials.faq', ['page' => $page, 'slug' => $page->slug, 'customSubtitle' => ((isset($project) && $project) || request()->is('project/*')) ? '' : null])
+        @include('partials.faq', ['page' => $page, 'slug' => $page->slug, 'customSubtitle' => ''])
     @elseif($sec->section_key === 'contact')
         @php
             $hasContactContent = !empty(trim((string)page_section('contact', 'heading', page_section('contact', 'title', '', $page->slug), $page->slug)))
@@ -851,19 +972,6 @@
         @endphp
         @if($hasContactContent)
             @include('partials.contact')
-        @endif
-    @elseif($sec->section_key === 'communities' && !$communitiesRendered && empty($GLOBALS['communitiesRenderedGlobal']))
-        @php
-            $rawSelCommIds = (isset($community) && !empty($community->featured_projects))
-                ? $community->featured_projects
-                : ((isset($city) && !empty($city->featured_communities))
-                    ? $city->featured_communities
-                    : (page_section('communities', 'selected_ids', [], $page->slug) ?: page_section('communities', 'project_ids', [], $page->slug)));
-            $hasSelProjects = !empty(array_filter((array)$rawSelCommIds));
-        @endphp
-        @if($hasSelProjects)
-            @php $communitiesRendered = true; @endphp
-            @include('partials.page-communities')
         @endif
     @endif
 @endforeach

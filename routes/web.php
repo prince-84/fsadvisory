@@ -66,6 +66,10 @@ Route::get('/sitemap/area-sitemap.xml', [SitemapController::class, 'areaSitemap'
 Route::get('/area-sitemap.xml', [SitemapController::class, 'areaSitemap']);
 Route::get('/sitemap/area-sitemap', fn () => redirect('/sitemap/area-sitemap.xml', 301));
 
+Route::get('/sitemap/guide-sitemap.xml', [SitemapController::class, 'guideSitemap'])->name('sitemap.guide');
+Route::get('/guide-sitemap.xml', [SitemapController::class, 'guideSitemap']);
+Route::get('/sitemap/guide-sitemap', fn () => redirect('/sitemap/guide-sitemap.xml', 301));
+
 Route::get('/sitemap/blog-sitemap.xml', [SitemapController::class, 'blogSitemap'])->name('sitemap.blog');
 Route::get('/blog-sitemap.xml', [SitemapController::class, 'blogSitemap']);
 Route::get('/sitemap/blog-sitemap', fn () => redirect('/sitemap/blog-sitemap.xml', 301));
@@ -203,6 +207,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/blogs/{blog}/edit', [AdminBlogController::class, 'edit'])->name('blogs.edit');
             Route::put('/blogs/{blog}', [AdminBlogController::class, 'update'])->name('blogs.update');
             Route::delete('/blogs/{blog}', [AdminBlogController::class, 'destroy'])->name('blogs.destroy');
+
+            // Guide CMS
+            Route::get('/guides', [\App\Http\Controllers\Admin\GuideController::class, 'index'])->name('guides.index');
+            Route::get('/guides/create', [\App\Http\Controllers\Admin\GuideController::class, 'create'])->name('guides.create');
+            Route::post('/guides', [\App\Http\Controllers\Admin\GuideController::class, 'store'])->name('guides.store');
+            Route::get('/guides/{guide}/edit', [\App\Http\Controllers\Admin\GuideController::class, 'edit'])->name('guides.edit');
+            Route::put('/guides/{guide}', [\App\Http\Controllers\Admin\GuideController::class, 'update'])->name('guides.update');
+            Route::delete('/guides/{guide}', [\App\Http\Controllers\Admin\GuideController::class, 'destroy'])->name('guides.destroy');
             Route::patch('/blogs/{blog}/status', [AdminBlogController::class, 'updateStatus'])->name('blogs.status');
 
             // Amenities CMS
@@ -508,17 +520,53 @@ Route::get('/area/{slug}', function ($slug) {
     abort(404);
 })->where('slug', '^[a-zA-Z0-9_\-\/% ]+$')->name('communities.public.show');
 
+// Public Guide Main Page (/guides & /guide)
+Route::get('/guides', function () {
+    $page = \App\Models\Page::with(['sections' => fn($q) => $q->orderBy('order')])
+        ->where('slug', 'guides')
+        ->first();
+
+    $guides = \App\Models\Guide::with(['page.sections'])
+        ->where('is_active', true)
+        ->where(function ($q) {
+            $q->whereNull('status')->orWhere('status', '!=', 'draft');
+        })
+        ->orderBy('id', 'desc')
+        ->get();
+
+    return view('guides.index', compact('page', 'guides'));
+})->name('guides.public.index');
+
+Route::get('/guide', fn() => redirect()->route('guides.public.index'));
+
+// Public Guide Detail Page (/guide/{slug})
+Route::get('/guide/{slug}', function ($slug) {
+    $cleanSlug = ltrim(urldecode($slug), '/');
+    $guide = \App\Models\Guide::where('slug', $cleanSlug)->orWhere('slug', '/' . $cleanSlug)->first();
+    if (!$guide || !$guide->is_active || $guide->status === 'draft') {
+        abort(404);
+    }
+    $page = $guide->page ?: \App\Models\Page::where('slug', 'guide/' . $cleanSlug)->first();
+    if (!$page || !$page->is_published || $page->status === 'draft') {
+        abort(404);
+    }
+    $page->load(['sections' => fn($q) => $q->orderBy('order')]);
+    $allSections = $page->sections;
+    return view('dynamic-page', compact('page', 'allSections', 'guide'));
+})->where('slug', '^[a-zA-Z0-9_\-\/% ]+$')->name('guides.public.show');
+
 // Dynamic Public Page Catch-All Route for created pages & blogs
 Route::get('/{slug}', function ($slug) {
     $cleanSlug = ltrim(urldecode($slug), '/');
 
     // Never intercept reserved routes
-    if (in_array($cleanSlug, ['admin', 'project', 'city', 'area', 'blogs', 'blog'], true)
+    if (in_array($cleanSlug, ['admin', 'project', 'city', 'area', 'blogs', 'blog', 'guide', 'guides'], true)
         || str_starts_with($cleanSlug, 'admin/')
         || str_starts_with($cleanSlug, 'project/')
         || str_starts_with($cleanSlug, 'city/')
         || str_starts_with($cleanSlug, 'area/')
-        || str_starts_with($cleanSlug, 'blog/')) {
+        || str_starts_with($cleanSlug, 'blog/')
+        || str_starts_with($cleanSlug, 'guide/')) {
         abort(404);
     }
 

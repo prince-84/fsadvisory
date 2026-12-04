@@ -35,12 +35,12 @@
         cursor: pointer; user-select: none; transition: all 0.18s ease;
     }
     .dev-tab-btn:hover { background: #f8fafc; color: #1e293b; }
-    .dev-tab-btn.is-active { background: #f0f9ff; color: #0284c7; font-weight: 600; }
+    .dev-tab-btn.is-active { background: #faf6f0; color: #BFA16A; font-weight: 600; }
     .dev-tab-btn.is-active::after {
         content: ''; position: absolute; right: -8px; top: 50%;
         transform: translateY(-50%); width: 0; height: 0;
         border-top: 8px solid transparent; border-bottom: 8px solid transparent;
-        border-left: 8px solid #f0f9ff;
+        border-left: 8px solid #faf6f0;
     }
     .dev-tab-icon {
         width: 28px; height: 28px; border-radius: 6px;
@@ -48,8 +48,8 @@
         flex-shrink: 0; transition: all 0.18s ease;
     }
     .dev-tab-btn.is-active .dev-tab-icon {
-        background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-        color: #ffffff; box-shadow: 0 2px 4px rgba(2,132,199,0.25);
+        background: linear-gradient(135deg, #DFCFB2 0%, #BFA16A 100%);
+        color: #ffffff; box-shadow: 0 2px 4px rgba(191, 161, 106,0.25);
     }
     .dev-tab-btn:not(.is-active) .dev-tab-icon { background: #f1f5f9; color: #64748b; }
     .dev-content-area { flex: 1; padding: 28px 36px 36px 36px; min-width: 0; }
@@ -63,19 +63,19 @@
         border-radius: 8px; padding: 10px 14px; font-size: 13.5px;
         color: #1e293b; font-family: inherit; outline: none; transition: all 0.2s ease;
     }
-    .dev-input:focus { background: #ffffff; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
+    .dev-input:focus { background: #ffffff; border-color: #DFCFB2; box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
     .dev-textarea {
         width: 100%; background: #f8fafc; border: 1px solid #e2e8f0;
         border-radius: 8px; padding: 12px 14px; font-size: 13.5px;
         color: #1e293b; font-family: inherit; outline: none; resize: vertical;
         min-height: 100px; transition: all 0.2s ease;
     }
-    .dev-textarea:focus { background: #ffffff; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
+    .dev-textarea:focus { background: #ffffff; border-color: #DFCFB2; box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
     .dev-slug-wrapper {
         display: flex; align-items: center; background: #f8fafc;
         border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; transition: all 0.2s ease;
     }
-    .dev-slug-wrapper:focus-within { background: #ffffff; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
+    .dev-slug-wrapper:focus-within { background: #ffffff; border-color: #DFCFB2; box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
     .dev-slug-prefix {
         padding: 0 12px; color: #64748b; font-size: 13px; font-family: monospace;
         background: #f1f5f9; height: 42px; display: flex; align-items: center;
@@ -84,26 +84,26 @@
     .dev-slug-input { flex: 1; border: none !important; background: transparent !important; outline: none !important; padding: 10px 14px; font-size: 13.5px; color: #1e293b; font-family: inherit; }
     .dev-list-btn, .dev-live-btn {
         display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px;
-        font-size: 13px; font-weight: 600; color: #0284c7; background: #ffffff;
-        border: 1px solid #bae6fd; border-radius: 6px; text-decoration: none;
-        transition: all 0.18s ease; box-shadow: 0 1px 2px rgba(2,132,199,0.05);
+        font-size: 13px; font-weight: 600; color: #BFA16A; background: #ffffff;
+        border: 1px solid #f3ead8; border-radius: 6px; text-decoration: none;
+        transition: all 0.18s ease; box-shadow: 0 1px 2px rgba(191, 161, 106,0.05);
     }
-    .dev-list-btn:hover, .dev-live-btn:hover { background: #f0f9ff; border-color: #7dd3fc; color: #0369a1; }
+    .dev-list-btn:hover, .dev-live-btn:hover { background: #faf6f0; border-color: #DFCFB2; color: #aa8d58; }
     .dev-status-select {
         padding: 8px 14px; font-size: 13px; font-weight: 600; border-radius: 6px;
         border: 1px solid #cbd5e1; background: #ffffff; color: #1e293b;
         cursor: pointer; outline: none; transition: all 0.2s ease;
     }
-    .dev-status-select:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
+    .dev-status-select:focus { border-color: #DFCFB2; box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
     .dev-upload-box {
         display: flex; align-items: center; gap: 12px; background: #f8fafc;
         border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px 14px; transition: all 0.2s ease;
     }
-    .dev-upload-box:hover { border-color: #38bdf8; background: #f0f9ff; }
+    .dev-upload-box:hover { border-color: #DFCFB2; background: #faf6f0; }
     .note-editor.note-frame { border: 1px solid #e2e8f0 !important; border-radius: 8px !important; }
     .faq-drag-handle:active { cursor: grabbing; }
-    .faq-repeater-row.drag-over-top { border-top: 2px solid #0284c7 !important; }
-    .faq-repeater-row.drag-over-bottom { border-bottom: 2px solid #0284c7 !important; }
+    .faq-repeater-row.drag-over-top { border-top: 2px solid #BFA16A !important; }
+    .faq-repeater-row.drag-over-bottom { border-bottom: 2px solid #BFA16A !important; }
     .faq-repeater-row.is-dragging { opacity: 0.35; }
 </style>
 @endpush
@@ -307,10 +307,10 @@
                         </div>
 
                         <!-- BOX 2: Selected Communities -->
-                        <div style="background: #ffffff; border: 1.5px solid #0284c7; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(2,132,199,0.05);">
+                        <div style="background: #ffffff; border: 1.5px solid #BFA16A; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(191, 161, 106,0.05);">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;">
                                 <div>
-                                    <strong style="font-size: 13.5px; color: #0284c7; display: flex; align-items: center; gap: 6px;">
+                                    <strong style="font-size: 13.5px; color: #BFA16A; display: flex; align-items: center; gap: 6px;">
                                         ✓ Featured on This Page ( <span id="selectedCityCommCount">{{ $selectedCityComms->count() }}</span> )
                                     </strong>
                                 </div>
@@ -321,7 +321,7 @@
                                     <strong style="display: block; font-size: 14px; color: #475569;">Drag Cards Here</strong>
                                 </div>
                                 @foreach($selectedCityComms as $comm)
-                                    <div class="dual-city-comm" id="city_comm_card_{{ $comm->id }}" data-id="{{ $comm->id }}" draggable="true" ondragstart="dragCityCommStart(event)" ondragend="dragCityCommEnd(event)" style="display: flex; align-items: center; gap: 10px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 9px 12px; cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: all 0.15s ease;">
+                                    <div class="dual-city-comm" id="city_comm_card_{{ $comm->id }}" data-id="{{ $comm->id }}" draggable="true" ondragstart="dragCityCommStart(event)" ondragend="dragCityCommEnd(event)" style="display: flex; align-items: center; gap: 10px; background: #faf6f0; border: 1px solid #f3ead8; border-radius: 8px; padding: 9px 12px; cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: all 0.15s ease;">
                                         <span style="color: #94a3b8; font-size: 14px; cursor: grab; user-select: none;">⠿</span>
                                         @if($comm->image)
                                             <img src="{{ str_starts_with($comm->image, 'http') ? $comm->image : asset(ltrim($comm->image,'/')) }}" alt="" style="width: 48px; height: 34px; object-fit: cover; border-radius: 5px; border: 1px solid #cbd5e1; flex-shrink: 0; background: #f1f5f9;">
@@ -358,7 +358,7 @@
                     </div>
 
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px;">
-                        <span style="font-size: 12.5px; font-weight: 700; color: #0284c7; text-transform: uppercase; letter-spacing: 0.5px;">Questions &amp; Answers:</span>
+                        <span style="font-size: 12.5px; font-weight: 700; color: #BFA16A; text-transform: uppercase; letter-spacing: 0.5px;">Questions &amp; Answers:</span>
                         <span style="font-size: 11.5px; color: #6b7280;">Drag ⇅ to reorder, ✕ to delete</span>
                     </div>
 
@@ -373,7 +373,7 @@
                         @endphp
                         @foreach($cityFaqItems as $idx => $item)
                             <div class="faq-repeater-row" style="display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1.5fr) 34px; gap: 10px; align-items: center; background: #faf8f5; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 10px;">
-                                <div class="faq-drag-handle" draggable="true" style="display: flex; align-items: center; justify-content: center; width: 34px; height: 36px; border: 1px solid #d1d5db; background: #ffffff; border-radius: 6px; color: #0284c7; cursor: grab; user-select: none;" title="Drag to reorder">
+                                <div class="faq-drag-handle" draggable="true" style="display: flex; align-items: center; justify-content: center; width: 34px; height: 36px; border: 1px solid #d1d5db; background: #ffffff; border-radius: 6px; color: #BFA16A; cursor: grab; user-select: none;" title="Drag to reorder">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 20V4m0 0L3 8m4-4l4 4"/><path d="M17 4v16m0 0l4-4m-4 4l-4-4"/></svg>
                                 </div>
                                 <input type="text" name="faqs[{{ $idx }}][question]" value="{{ $item['question'] ?? ($item['q'] ?? '') }}" class="dev-input" placeholder="Question" style="margin: 0; min-height: 36px; font-size: 13px; padding: 8px 12px;">
@@ -383,7 +383,7 @@
                         @endforeach
                     </div>
 
-                    <button type="button" onclick="addCityFaqRow()" style="padding: 6px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1.5px dashed #0284c7; color: #0284c7; background: #f0f9ff; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
+                    <button type="button" onclick="addCityFaqRow()" style="padding: 6px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; border: 1.5px dashed #BFA16A; color: #BFA16A; background: #faf6f0; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
                         + Add Row
                     </button>
                 </div>
@@ -397,7 +397,7 @@
                 </div>
                 <div style="display: flex; gap: 10px;">
                     <a href="{{ route('admin.cities.index') }}" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 8px 18px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 600;">Cancel</a>
-                    <button type="submit" form="cityForm" style="background: #0284c7; color: #ffffff; border: none; padding: 8px 24px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">Save City</button>
+                    <button type="submit" form="cityForm" style="background: #BFA16A; color: #ffffff; border: none; padding: 8px 24px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">Save City</button>
                 </div>
             </div>
         </div>
@@ -536,8 +536,8 @@
     }
 
     function setCityCommSelectedStyle(card, id) {
-        card.style.background = '#f0f9ff';
-        card.style.borderColor = '#bae6fd';
+        card.style.background = '#faf6f0';
+        card.style.borderColor = '#f3ead8';
         const btn = card.querySelector('button');
         if (btn) {
             btn.setAttribute('onclick', `moveCityCommToAvailable(${id})`);
@@ -603,7 +603,7 @@
         div.className = 'faq-repeater-row';
         div.style.cssText = 'display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1.5fr) 34px; gap: 10px; align-items: center; background: #faf8f5; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 10px;';
         div.innerHTML = `
-            <div class="faq-drag-handle" draggable="true" style="display: flex; align-items: center; justify-content: center; width: 34px; height: 36px; border: 1px solid #d1d5db; background: #ffffff; border-radius: 6px; color: #0284c7; cursor: grab; user-select: none;" title="Drag to reorder">
+            <div class="faq-drag-handle" draggable="true" style="display: flex; align-items: center; justify-content: center; width: 34px; height: 36px; border: 1px solid #d1d5db; background: #ffffff; border-radius: 6px; color: #BFA16A; cursor: grab; user-select: none;" title="Drag to reorder">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 20V4m0 0L3 8m4-4l4 4"/><path d="M17 4v16m0 0l4-4m-4 4l-4-4"/></svg>
             </div>
             <input type="text" name="faqs[${idx}][question]" class="dev-input" placeholder="Question" style="margin: 0; min-height: 36px; font-size: 13px; padding: 8px 12px;">

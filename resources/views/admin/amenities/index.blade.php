@@ -274,7 +274,7 @@
     .svg-note-badge {
         display: inline-block;
         background: #eff6ff;
-        color: #0284c7;
+        color: #BFA16A;
         font-size: 11px;
         font-weight: 600;
         padding: 3px 8px;

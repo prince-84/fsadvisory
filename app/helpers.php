@@ -449,6 +449,70 @@ if (! function_exists('get_navbar_developers')) {
     }
 }
 
+if (! function_exists('get_navbar_guides')) {
+    /**
+     * Retrieve latest 5 active guides for the Guides navbar dropdown,
+     * excluding the currently viewed guide detail page.
+     */
+    function get_navbar_guides(?string $currentSlug = null): \Illuminate\Support\Collection
+    {
+        $items = collect();
+
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('guides')) {
+                $draftGuideSlugs = [];
+                try {
+                    $draftGuideSlugs = \App\Models\Page::where('status', 'draft')
+                        ->orWhere('is_published', false)
+                        ->pluck('slug')
+                        ->map(fn($s) => trim(preg_replace('#^guide/#', '', trim((string) $s, '/')), '/'))
+                        ->filter()
+                        ->all();
+                } catch (\Throwable $e) {}
+
+                $dbGuides = \App\Models\Guide::where('is_active', true)
+                    ->where(function ($q) {
+                        $q->whereNull('status')->orWhere('status', '!=', 'draft');
+                    })
+                    ->orderBy('id', 'desc')
+                    ->take(10)
+                    ->get();
+
+                foreach ($dbGuides as $g) {
+                    $gSlug = trim((string) $g->slug, '/');
+                    $cleanSlug = ltrim(preg_replace('#^guide/#', '', $gSlug), '/');
+                    if (empty($cleanSlug)) continue;
+                    if (in_array($cleanSlug, $draftGuideSlugs, true)) continue;
+                    $items->push((object)[
+                        'id'    => $g->id,
+                        'title' => $g->title,
+                        'slug'  => $cleanSlug,
+                        'url'   => '/guide/' . $cleanSlug,
+                        'type'  => 'guide',
+                    ]);
+                }
+            }
+        } catch (\Throwable $e) {
+            // ignore
+        }
+
+        $reqSlug = trim(request()->path(), '/');
+        $cleanReqSlug = ltrim(preg_replace('#^guide/#', '', $reqSlug), '/');
+        $cleanParamSlug = ltrim(preg_replace('#^guide/#', '', trim((string) $currentSlug, '/')), '/');
+        $rawExclude = [
+            trim((string) $currentSlug, '/'),
+            $cleanParamSlug,
+            $reqSlug,
+            $cleanReqSlug,
+        ];
+        $excludeSlugs = array_values(array_unique(array_filter($rawExclude, fn($s) => $s !== '' && $s !== '/')));
+
+        return $items->filter(function ($item) use ($excludeSlugs) {
+            return !in_array(trim($item->slug, '/'), $excludeSlugs, true);
+        })->values()->take(5);
+    }
+}
+
 if (! function_exists('get_page_faqs')) {
     /**
      * Get array of FAQ items ['question' => ..., 'answer' => ...] for the given or current page/blog.

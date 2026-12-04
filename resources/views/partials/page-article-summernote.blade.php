@@ -48,12 +48,47 @@
     margin: 18px 0;
     box-shadow: 0 4px 15px rgba(0,0,0,0.06);
 }
+.saimaSummernoteAfterProjects h1 {
+    font-size: 32px;
+    color: #111827;
+    font-weight: 700;
+    margin: 30px 0 16px 0;
+    line-height: 1.25;
+}
 .saimaSummernoteAfterProjects h2, 
 .saimaSummernoteAfterProjects h3, 
 .saimaSummernoteAfterProjects h4 {
     color: #111827;
     font-weight: 700;
     margin: 28px 0 14px 0;
+}
+.saimaSummernoteBodyContent table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 22px 0;
+    font-size: 14px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+}
+.saimaSummernoteBodyContent th,
+.saimaSummernoteBodyContent td {
+    border: 1px solid #e5e7eb;
+    padding: 11px 14px;
+    text-align: left;
+    vertical-align: top;
+}
+.saimaSummernoteBodyContent th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #111827;
+}
+.saimaSummernoteBodyContent blockquote {
+    border-left: 3px solid #BFA16A;
+    padding: 10px 16px;
+    margin: 18px 0;
+    background: #f8fafc;
+    color: #475569;
+    font-style: italic;
 }
 .saimaSummernoteAfterProjects p {
     margin: 0 0 16px 0;

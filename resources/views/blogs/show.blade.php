@@ -5,6 +5,9 @@
 
 @section('content')
 <style>
+html, body {
+    overflow-x: clip !important;
+}
 .blogDetailWrapper {
     width: 100%;
     background-color: #ffffff;

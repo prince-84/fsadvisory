@@ -31,7 +31,7 @@
     }
     .dev-search-input:focus {
         background: #ffffff;
-        border-color: #38bdf8;
+        border-color: #DFCFB2;
         box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
     }
     .dev-search-icon {
@@ -78,8 +78,8 @@
         text-decoration: none;
     }
     .cms-action-btn:hover {
-        color: #0284c7;
-        background-color: #f0f9ff;
+        color: #BFA16A;
+        background-color: #faf6f0;
     }
     .cms-action-btn.cms-action-delete:hover {
         color: #ef4444 !important;
@@ -92,18 +92,18 @@
         padding: 9px 18px;
         font-size: 13.5px;
         font-weight: 600;
-        color: #0284c7;
+        color: #BFA16A;
         background: #ffffff;
-        border: 1px solid #bae6fd;
+        border: 1px solid #f3ead8;
         border-radius: 6px;
         text-decoration: none;
         transition: all 0.18s ease;
-        box-shadow: 0 1px 2px rgba(2, 132, 199, 0.05);
+        box-shadow: 0 1px 2px rgba(191, 161, 106, 0.05);
     }
     .add-dev-btn:hover {
-        background: #f0f9ff;
-        border-color: #7dd3fc;
-        color: #0369a1;
+        background: #faf6f0;
+        border-color: #DFCFB2;
+        color: #aa8d58;
     }
 </style>
 @endpush
@@ -145,7 +145,7 @@
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                 </div>
                 <div style="font-weight: 700; font-size: 16px; color: #1e293b; margin-bottom: 20px;">No Developers Found</div>
-                <a href="{{ route('admin.developers.create') }}" class="add-dev-btn" style="background: #0284c7; color: #ffffff; border-color: #0284c7;">
+                <a href="{{ route('admin.developers.create') }}" class="add-dev-btn" style="background: #BFA16A; color: #ffffff; border-color: #BFA16A;">
                     + Add Developer
                 </a>
             </div>

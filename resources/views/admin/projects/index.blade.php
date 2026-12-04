@@ -283,15 +283,10 @@
     <!-- Breadcrumbs & Heading -->
     <div class="cms-page-header" style="margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;">
         <div>
-            <h1 style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0; font-family: var(--font-display, 'Outfit', sans-serif); letter-spacing: -0.01em;">Manage &gt; Projects (Property Cards)</h1>
+            <h1 style="font-size: 20px; font-weight: 700; color: #1e293b; margin: 0 0 4px 0; font-family: var(--font-display, 'Outfit', sans-serif); letter-spacing: -0.01em;">Projects</h1>
             <div style="font-size: 13px; color: #8c9ba5; font-weight: 400;">Home &ndash; Manage &ndash; Projects (Featured Property Cards)</div>
         </div>
         <div style="display: flex; gap: 10px; align-items: center;">
-            <div style="display: flex; background: #f8fafc; padding: 3px; border-radius: 8px; border: 1px solid #f1f5f9; gap: 2px;">
-                <a href="{{ route('admin.pages.index') }}" style="padding: 6px 14px; font-size: 12.5px; font-weight: 600; border-radius: 6px; text-decoration: none; color: #64748b;">Pages</a>
-                <a href="{{ route('admin.projects.index') }}" style="padding: 6px 14px; font-size: 12.5px; font-weight: 600; border-radius: 6px; text-decoration: none; background: #ffffff; color: #1e293b; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">Projects ({{ $totalProjects }})</a>
-                <a href="{{ route('admin.cities.index') }}" style="padding: 6px 14px; font-size: 12.5px; font-weight: 600; border-radius: 6px; text-decoration: none; color: #64748b;">Cities</a>
-            </div>
             <button type="button" class="adm-btn adm-btn-primary" onclick="toggleAddCardForm()" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 8px 16px; border-radius: 8px;">
                 @include('admin.partials.icon', ['name' => 'plus']) Add Property
             </button>
@@ -339,6 +334,16 @@
                         <span>About Community</span>
                     </button>
 
+                    <button type="button" class="adm-tab" onclick="switchAddTab('payment_plan')" data-tab-id="payment_plan">
+                        @include('admin.partials.icon', ['name' => 'trend'])
+                        <span>Payment Plan</span>
+                    </button>
+
+                    <button type="button" class="adm-tab" onclick="switchAddTab('content')" data-tab-id="content">
+                        @include('admin.partials.icon', ['name' => 'edit'])
+                        <span>Content</span>
+                    </button>
+
                     <button type="button" class="adm-tab" onclick="switchAddTab('amenities')" data-tab-id="amenities">
                         @include('admin.partials.icon', ['name' => 'spark'])
                         <span>Amenities &amp; Facilities</span>
@@ -347,16 +352,6 @@
                     <button type="button" class="adm-tab" onclick="switchAddTab('gallery')" data-tab-id="gallery">
                         @include('admin.partials.icon', ['name' => 'spark'])
                         <span>Project Gallery</span>
-                    </button>
-
-                    <button type="button" class="adm-tab" onclick="switchAddTab('content')" data-tab-id="content">
-                        @include('admin.partials.icon', ['name' => 'edit'])
-                        <span>Content</span>
-                    </button>
-
-                    <button type="button" class="adm-tab" onclick="switchAddTab('payment_plan')" data-tab-id="payment_plan">
-                        @include('admin.partials.icon', ['name' => 'trend'])
-                        <span>Payment Plan</span>
                     </button>
 
                     <button type="button" class="adm-tab" onclick="switchAddTab('master_plan')" data-tab-id="master_plan">
@@ -634,7 +629,7 @@
                                     <span class="adm-hl-icon-preview" style="width: 32px; height: 32px; border-radius: 6px; background: #fff; border: 1px solid #cbd5e1; display: none; align-items: center; justify-content: center; flex-shrink: 0;">
                                         <img src="" style="width: 20px; height: 20px; object-fit: contain;">
                                     </span>
-                                    <select class="adm-select add-hl-select" name="sections[highlights][items][0][label]" onchange="applyAddHighlightChoice(this)" style="font-size: 11.5px; padding: 5px 8px; border-radius: 6px; background: #faf6f0; border-color: #bae6fd; width: 100%;">
+                                    <select class="adm-select add-hl-select" name="sections[highlights][items][0][label]" onchange="applyAddHighlightChoice(this)" style="font-size: 11.5px; padding: 5px 8px; border-radius: 6px; background: #faf6f0; border-color: #f3ead8; width: 100%;">
                                         <option value="">-- Choose Amenity --</option>
                                         @if(isset($allAmenities) && $allAmenities->isNotEmpty())
                                             @foreach($allAmenities as $am)
@@ -652,7 +647,7 @@
                                     <span class="adm-hl-icon-preview" style="width: 32px; height: 32px; border-radius: 6px; background: #fff; border: 1px solid #cbd5e1; display: none; align-items: center; justify-content: center; flex-shrink: 0;">
                                         <img src="" style="width: 20px; height: 20px; object-fit: contain;">
                                     </span>
-                                    <select class="adm-select add-hl-select" name="sections[highlights][items][1][label]" onchange="applyAddHighlightChoice(this)" style="font-size: 11.5px; padding: 5px 8px; border-radius: 6px; background: #faf6f0; border-color: #bae6fd; width: 100%;">
+                                    <select class="adm-select add-hl-select" name="sections[highlights][items][1][label]" onchange="applyAddHighlightChoice(this)" style="font-size: 11.5px; padding: 5px 8px; border-radius: 6px; background: #faf6f0; border-color: #f3ead8; width: 100%;">
                                         <option value="">-- Choose Amenity --</option>
                                         @if(isset($allAmenities) && $allAmenities->isNotEmpty())
                                             @foreach($allAmenities as $am)
@@ -733,7 +728,7 @@
                                     <div class="adm-am-icon-wrap" style="width: 36px; height: 36px; border-radius: 6px; background: #faf8f5; border: 1px solid #cbd5e1; display: none; align-items: center; justify-content: center; flex-shrink: 0;">
                                         <img src="" style="width: 22px; height: 22px; object-fit: contain;">
                                     </div>
-                                    <select class="adm-select add-amenity-select" name="sections[amenities][items][0][name]" onchange="applyProjectAmenity(this)" style="flex: 1; min-width: 120px; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px; background: #faf6f0; border-color: #bae6fd;">
+                                    <select class="adm-select add-amenity-select" name="sections[amenities][items][0][name]" onchange="applyProjectAmenity(this)" style="flex: 1; min-width: 120px; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px; background: #faf6f0; border-color: #f3ead8;">
                                         <option value="">-- Choose Amenity --</option>
                                         @if(isset($allAmenities))
                                             @foreach($allAmenities as $am)
@@ -1039,7 +1034,7 @@
                 </div>
                 <div style="display: flex; gap: 10px; align-items: center;">
                     <button type="button" class="adm-btn adm-btn-secondary" onclick="toggleAddCardForm()" style="padding: 9px 18px; border-radius: 8px; font-size: 13px;">Cancel</button>
-                    <button type="submit" class="adm-btn adm-btn-primary" style="background: #BFA16A; border-color: #BFA16A; color: #fff; padding: 10px 24px; border-radius: 8px; font-weight: 600; font-size: 13.5px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 6px rgba(26,71,49,0.2);">
+                    <button type="submit" class="adm-btn adm-btn-primary" style="background: #BFA16A; border-color: #BFA16A; color: #fff; padding: 10px 24px; border-radius: 8px; font-weight: 600; font-size: 13.5px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 6px rgba(191, 161, 106,0.2);">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                         Save Changes
                     </button>
@@ -1450,7 +1445,7 @@
                 <span class="adm-hl-icon-preview" style="width: 32px; height: 32px; border-radius: 6px; background: #fff; border: 1px solid #cbd5e1; display: none; align-items: center; justify-content: center; flex-shrink: 0;">
                     <img src="" style="width: 20px; height: 20px; object-fit: contain;">
                 </span>
-                <select class="adm-select add-hl-select" name="sections[highlights][items][${newId}][label]" onchange="applyAddHighlightChoice(this)" style="font-size: 11.5px; padding: 5px 8px; border-radius: 6px; background: #faf6f0; border-color: #bae6fd; width: 100%;">
+                <select class="adm-select add-hl-select" name="sections[highlights][items][${newId}][label]" onchange="applyAddHighlightChoice(this)" style="font-size: 11.5px; padding: 5px 8px; border-radius: 6px; background: #faf6f0; border-color: #f3ead8; width: 100%;">
                     <option value="">-- Choose Amenity --</option>
                     ${amenitiesOptHtml}
                 </select>
@@ -1518,7 +1513,7 @@
                 <div class="adm-am-icon-wrap" style="width: 36px; height: 36px; border-radius: 6px; background: #faf8f5; border: 1px solid #cbd5e1; display: none; align-items: center; justify-content: center; flex-shrink: 0;">
                     <img src="" style="width: 22px; height: 22px; object-fit: contain;">
                 </div>
-                <select class="adm-select add-amenity-select" name="sections[amenities][items][${idx}][name]" onchange="applyProjectAmenity(this)" style="flex: 1; min-width: 120px; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px; background: #faf6f0; border-color: #bae6fd;">
+                <select class="adm-select add-amenity-select" name="sections[amenities][items][${idx}][name]" onchange="applyProjectAmenity(this)" style="flex: 1; min-width: 120px; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px; background: #faf6f0; border-color: #f3ead8;">
                     ${amenitiesOptions}
                 </select>
                 <input type="hidden" name="sections[amenities][items][${idx}][icon]" value="">

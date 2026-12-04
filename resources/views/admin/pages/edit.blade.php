@@ -2,7 +2,10 @@
 
 @php
     $isProjectEdit = request()->routeIs('admin.projects.*') || !empty($isProjectContext) || request('from') === 'project';
+    $isGuideEdit = !empty($isGuideEdit) || request()->routeIs('admin.guides.*');
     $projectObj = $linkedProject ?? ($project ?? null);
+    $guideObj = $guideObj ?? null;
+    $isGuidesMainPage = !$isGuideEdit && (($page->slug ?? '') === 'guides');
     if (!isset($allAmenities) || $allAmenities->isEmpty()) {
         try {
             $allAmenities = \App\Models\Amenity::where('is_active', true)->orderBy('order', 'asc')->orderBy('name', 'asc')->get();
@@ -12,7 +15,7 @@
     }
 @endphp
 
-@section('title', 'Manage ' . ($isProjectEdit && $projectObj ? $projectObj->title : $page->title))
+@section('title', $isGuideEdit ? ($guideObj ? 'Manage ' . $guideObj->title : 'Add Guide') : ('Manage ' . ($isProjectEdit && $projectObj ? $projectObj->title : $page->title)))
 
 @push('styles')
 <style>
@@ -264,10 +267,16 @@
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:14px;">
     <div>
         <h1 style="font-size:20px; font-weight:700; color:#1e293b; margin:0 0 4px 0; font-family:var(--font-display, 'Outfit', sans-serif); letter-spacing:-0.01em;">
-            Manage {{ $isProjectEdit && $projectObj ? $projectObj->title : $page->title }}
+            @if($isGuideEdit)
+                {{ $guideObj ? 'Manage ' . $guideObj->title : 'Add Guide' }}
+            @else
+                Manage {{ $isProjectEdit && $projectObj ? $projectObj->title : $page->title }}
+            @endif
         </h1>
         <div style="font-size:13px; color:#8c9ba5; font-weight:400;">
-            @if($isProjectEdit)
+            @if($isGuideEdit)
+                Home &ndash; Guide &ndash; {{ $guideObj ? 'Manage ' . $guideObj->title : 'Add Guide' }}
+            @elseif($isProjectEdit)
                 Home &ndash; Projects &ndash; Manage {{ $projectObj ? $projectObj->title : $page->title }}
             @else
                 Home &ndash; Pages &ndash; Manage {{ $page->title }}
@@ -275,7 +284,12 @@
         </div>
     </div>
     <div style="display:flex; gap:10px; align-items:center;">
-        @if($isProjectEdit)
+        @if($isGuideEdit)
+            <a href="{{ route('admin.guides.index') }}" class="adm-btn" style="background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                Back to Guides
+            </a>
+        @elseif($isProjectEdit)
             <a href="{{ route('admin.projects.index') }}" class="adm-btn" style="background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
                 Back to Projects
@@ -289,13 +303,18 @@
         @php
             $rawPageSlug = trim($page->slug ?? '', '/');
             $cleanProjSlug = ltrim(preg_replace('#^project/#', '', $rawPageSlug), '/');
-            $isProjPage = ($isProjectEdit ?? false) || in_array($cleanProjSlug, \App\Models\Page::projectSlugs(), true) || \App\Models\Project::where('page_id', $page->id)->exists();
-            $liveUrl = $isProjPage ? url('/project/' . $cleanProjSlug) : url($page->slug === '/' ? '' : $page->slug);
+            $cleanGuideSlug = $guideObj ? ltrim($guideObj->slug, '/') : ltrim(preg_replace('#^guide/#', '', $rawPageSlug), '/');
+            $isProjPage = !$isGuideEdit && (($isProjectEdit ?? false) || in_array($cleanProjSlug, \App\Models\Page::projectSlugs(), true) || \App\Models\Project::where('page_id', $page->id)->exists());
+            $liveUrl = $isGuideEdit
+                ? ($cleanGuideSlug ? url('/guide/' . $cleanGuideSlug) : url('/guide/[slug]'))
+                : ($isProjPage ? url('/project/' . $cleanProjSlug) : url($page->slug === '/' ? '' : $page->slug));
         @endphp
+        @if(!$isGuideEdit || $guideObj)
         <a href="{{ $liveUrl }}" target="_blank" rel="noopener" class="adm-btn" style="background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             View Live Page
         </a>
+        @endif
     </div>
 </div>
 
@@ -372,7 +391,7 @@
                     </svg>
                 </span>
                 @include('admin.partials.icon', ['name' => $iconName])
-                <span>{{ ($sec->section_key === 'about' && $isProjectEdit) ? 'Short Content' : $sec->section_name }}</span>
+                <span>{{ ($sec->section_key === 'about' && $isProjectEdit) ? 'Short Content' : (($isGuidesMainPage && $sec->section_key === 'communities') ? 'Guide Cards' : $sec->section_name) }}</span>
             </button>
         @endforeach
     </div>
@@ -388,9 +407,11 @@
 </div>
 
 <!-- Main Edit Form -->
-<form method="POST" action="{{ $isProjectEdit && $projectObj ? route('admin.projects.update', $projectObj) : route('admin.pages.update', $page) }}" id="pageEditForm" enctype="multipart/form-data" novalidate>
+<form method="POST" action="{{ $isGuideEdit ? ($guideObj ? route('admin.guides.update', $guideObj) : route('admin.guides.store')) : ($isProjectEdit && $projectObj ? route('admin.projects.update', $projectObj) : route('admin.pages.update', $page)) }}" id="pageEditForm" enctype="multipart/form-data" novalidate>
     @csrf
-    @method('PUT')
+    @if(!$isGuideEdit || $guideObj)
+        @method('PUT')
+    @endif
     @if($isProjectEdit && $projectObj)
         <input type="hidden" name="from_project" value="1">
         <input type="hidden" name="project_id" value="{{ $projectObj->id }}">
@@ -418,7 +439,7 @@
     <script>
     document.addEventListener('DOMContentLoaded', function () {
         var csrf = document.querySelector('input[name="_token"]')?.value;
-        var visUrlTpl = "{{ route('admin.pages.section-visibility', ['page' => $page, 'sectionKey' => '__KEY__']) }}";
+        var visUrlTpl = "{{ $page->exists ? route('admin.pages.section-visibility', ['page' => $page, 'sectionKey' => '__KEY__']) : '' }}";
         document.querySelectorAll('.tab-pane[id^="tab-"]').forEach(function (pane) {
             var key = pane.id.replace('tab-', '');
             var input = document.getElementById('sv_' + key);
@@ -438,7 +459,7 @@
                 on = !on;
                 input.value = on ? 1 : 0;
                 paint();
-                if (csrf) {
+                if (csrf && visUrlTpl) {
                     var fd = new FormData();
                     fd.append('_token', csrf);
                     fd.append('visible', on ? 1 : 0);
@@ -503,11 +524,65 @@
 
                     <div class="adm-field">
                         <label class="adm-label" for="pageSlug">Route Slug</label>
-                        <input type="text" id="pageSlug" name="slug" value="{{ old('slug', $page->slug) }}" required class="adm-input">
+                        <input type="text" id="pageSlug" name="slug" value="{{ old('slug', $isGuideEdit ? ($guideObj ? $guideObj->slug : ltrim(preg_replace('#^guide/#i', '', (string)$page->slug), '/')) : $page->slug) }}" required class="adm-input">
                         <div class="adm-help">URL path (e.g. <code>/</code> for homepage, <code>about-us</code>, <code>wadeem-gardens</code>).</div>
                     </div>
                 </div>
+                <script>
+                (function () {
+                    var titleEl = document.getElementById('pageTitle');
+                    var slugEl = document.getElementById('pageSlug');
+                    if (!titleEl || !slugEl) return;
+                    var isGuide = {{ $isGuideEdit ? 'true' : 'false' }};
+                    var manuallyEdited = slugEl.value.trim().length > 0;
+                    function slugify(str) {
+                        return (str || '').toString().toLowerCase().trim()
+                            .replace(/[^a-z0-9\s-]/g, '')
+                            .replace(/[\s_-]+/g, '-')
+                            .replace(/^-+|-+$/g, '');
+                    }
+                    function syncTopUrl(val) {
+                        if (!isGuide) return;
+                        var urlEl = document.querySelector('.adm-card-head ~ *, a[href*="/guide/"]');
+                        document.querySelectorAll('a').forEach(function (a) {
+                            if (a.textContent && a.textContent.indexOf('/guide/') !== -1) {
+                                var clean = (val || '').replace(/^\/+|guide\//gi, '').trim() || '[slug]';
+                                var newUrl = '{{ url('/guide') }}/' + clean;
+                                a.textContent = newUrl;
+                                if (clean !== '[slug]') a.href = newUrl;
+                            }
+                        });
+                    }
+                    titleEl.addEventListener('input', function () {
+                        if (manuallyEdited) return;
+                        var s = slugify(this.value);
+                        slugEl.value = s;
+                        syncTopUrl(s);
+                    });
+                    slugEl.addEventListener('input', function () {
+                        manuallyEdited = this.value.trim().length > 0;
+                        syncTopUrl(this.value);
+                    });
+                })();
+                </script>
 
+                @if($isGuideEdit)
+                <div class="adm-form-row">
+                    <div class="adm-field">
+                        <label class="adm-label" for="guideCategory">Category</label>
+                        @php
+                            $currGuideCat = old('category', $guideObj->category ?? '');
+                            $guideCategories = ['Buying', 'Investing', 'Areas', 'Legal and Documents', 'Payment Plans'];
+                        @endphp
+                        <select id="guideCategory" name="category" class="adm-select" style="width:100%;">
+                            <option value="">-- Select Category --</option>
+                            @foreach($guideCategories as $gCat)
+                                <option value="{{ $gCat }}" {{ $currGuideCat === $gCat ? 'selected' : '' }}>{{ $gCat }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                @else
                 <div class="adm-form-row">
                     <div class="adm-field">
                         <label class="adm-label" for="navbarOrder">Navbar Order Position</label>
@@ -529,6 +604,7 @@
                         </div>
                     </div>
                 </div>
+                @endif
 
                 @if($linkedProject || in_array($page->slug, $projectSlugs ?? [], true))
                     <div style="margin-top: 28px; padding-top: 24px; border-top: 1px dashed #cbd5e1;">
@@ -662,9 +738,6 @@
                             Page Components &amp; Layout
                         </h3>
                     </div>
-                    <div style="font-size: 12.5px; color: #64748b; margin-top: 4px;">
-                        Drag &amp; drop cards to arrange sequence. Whichever is first will show first on the page and sidebar.
-                    </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <span id="activeSectionsCountBadge" style="background: #BFA16A; color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 4px 12px; border-radius: 999px;">
@@ -678,11 +751,8 @@
                 <div style="margin-bottom: 22px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
                         <label style="font-size: 12px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em;">
-                            Selected Page Sections (Drag cards with mouse to reorder sequence):
+                            Selected Page Sections:
                         </label>
-                        <span style="font-size: 11.5px; color: #94a3b8;">
-                            Drag ⠿ to rearrange &bull; Click card to edit &bull; ✕ to remove
-                        </span>
                     </div>
 
                     <!-- Draggable Cards Container -->
@@ -973,8 +1043,13 @@
                 <div class="adm-card">
                     <div class="adm-card-head">
                         <div>
-                            <h2>Featured Projects (Communities Showcase)</h2>
-                            <p>Configure the section heading for property cards displayed on the home page.</p>
+                            @if($isGuidesMainPage)
+                                <h2>Guide Cards (Guides Main Page)</h2>
+                                <p>Choose which guide cards appear above the content on the Guides main page, and set the section heading.</p>
+                            @else
+                                <h2>Featured Projects (Communities Showcase)</h2>
+                                <p>Configure the section heading for property cards displayed on the home page.</p>
+                            @endif
                         </div>
                         <span class="adm-chip">communities</span>
                     </div>
@@ -990,7 +1065,7 @@
                         <!-- Select Property Cards Dual-Box Drag & Drop -->
                         <div style="display: flex; justify-content: space-between; align-items: center; margin: 24px 0 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
                             <span style="font-size: 13px; font-weight: 700; color: #BFA16A; text-transform: uppercase; letter-spacing: 0.5px;">
-                                Select Property Cards (Drag &amp; Drop Between Boxes):
+                                Select {{ $isGuidesMainPage ? 'Guide' : 'Property' }} Cards (Drag &amp; Drop Between Boxes):
                             </span>
                             <span style="font-size: 12px; color: #64748b;">
                                 Drag and drop cards between boxes or click (+ Add) / (✕ Remove)
@@ -1005,9 +1080,9 @@
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;">
                                     <div>
                                         <strong style="font-size: 13.5px; color: #1e293b; display: flex; align-items: center; gap: 6px;">
-                                            📁 Available Property Cards ( <span id="availableCount">0</span> )
+                                            📁 Available {{ $isGuidesMainPage ? 'Guide' : 'Property' }} Cards ( <span id="availableCount">0</span> )
                                         </strong>
-                                        <span style="font-size: 11.5px; color: #64748b;">All created property cards in your system</span>
+                                        <span style="font-size: 11.5px; color: #64748b;">{{ $isGuidesMainPage ? 'All published guide cards in your system' : 'All created property cards in your system' }}</span>
                                     </div>
                                     <button type="button" onclick="selectAllProjects()" style="background: none; border: none; font-size: 11.5px; color: #15803d; cursor: pointer; text-decoration: underline; font-weight: 600;">+ Select All</button>
                                 </div>
@@ -1099,6 +1174,8 @@
                             <h2>{{ $sec->section_name ?: 'Content' }} Editor</h2>
                             @if($isProjectOrCommunity)
                                 <p>WYSIWYG editor for page content, headings, and descriptions.</p>
+                            @elseif($isGuidesMainPage)
+                                <p>Visual WYSIWYG editor for the Long Content (detailed body) shown on the Guides main page.</p>
                             @else
                                 <p>Visual WYSIWYG editors for Short Content (beside appointment form) and Long Content (detailed body).</p>
                             @endif
@@ -1106,8 +1183,7 @@
                         <span class="adm-chip">content section</span>
                     </div>
                     <div class="adm-card-body">
-                        @if(!$isProjectOrCommunity)
-                            <!-- 1. Short Content (Summernote) - Only for Dynamic Custom Pages -->
+                        @if(!$isProjectOrCommunity && !$isGuidesMainPage)
                             <div class="adm-field" style="margin-bottom: 24px;">
                                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
                                     <label class="adm-label" for="content_intro_{{ $sec->id }}" style="font-weight: 700; font-size: 13px; color: #111827; margin-bottom: 0; display: block;">
@@ -3685,7 +3761,7 @@
         // 2. Persist immediately via AJAX
         @if(!$isProjectEdit)
         const csrfToken = document.querySelector('input[name="_token"]')?.value;
-        const reorderUrl = "{{ route('admin.pages.reorder-sections', $page) }}";
+        const reorderUrl = "{{ $page->exists ? route('admin.pages.reorder-sections', $page) : '' }}";
 
         if (reorderUrl && csrfToken) {
             fetch(reorderUrl, {
@@ -6207,7 +6283,7 @@
     const SECTION_CATALOG = {
         'hero': {
             key: 'hero',
-            name: 'Hero Section',
+            name: 'Hero Banner & Form',
             badge: 'TOP BANNER',
             image: '{{ asset("hero.png") }}',
             desc: 'Header banner with headline, subtitle, badge, photo & lead capture form.'
@@ -6221,14 +6297,14 @@
         },
         'about': {
             key: 'about',
-            name: 'About Community',
+            name: '{{ $isProjectEdit ? "Short Content" : "About Community" }}',
             badge: 'EDITORIAL & VIDEO',
             image: '{{ asset("about_community.png") }}',
             desc: 'Editorial story narrative, community overview paragraphs & video player showcase.'
         },
         'amenities': {
             key: 'amenities',
-            name: 'Features & Amenities',
+            name: 'Amenities & Facilities',
             badge: 'AMENITIES CHECKLIST',
             image: '{{ asset("amenities.png") }}',
             desc: 'Features and amenities checklist with green checkmark or custom icons, title, and lifestyle subtitle.'
@@ -6240,9 +6316,23 @@
             image: '{{ asset("payment_plan.png") }}',
             desc: 'Payment breakdown bar, milestone cards, and high-resolution payment plan sheets gallery with lightbox.'
         },
+        'floor_plan': {
+            key: 'floor_plan',
+            name: 'Floor Plan',
+            badge: 'FLOOR PLANS',
+            image: '{{ asset("card.png") }}',
+            desc: 'Interactive floor plan layouts, unit breakdown & lightbox viewer.'
+        },
+        'floor_plans': {
+            key: 'floor_plans',
+            name: 'Floor Plans',
+            badge: 'FLOOR PLANS',
+            image: '{{ asset("card.png") }}',
+            desc: 'Interactive floor plan layouts, unit breakdown & lightbox viewer.'
+        },
         'content': {
             key: 'content',
-            name: 'Article & Booking',
+            name: 'Content',
             badge: 'ARTICLE & BOOKING',
             image: '{{ asset("article_booking.png") }}',
             desc: 'Intro text area, "Read More" button, Summernote editor & side appointment form.'
@@ -6270,21 +6360,21 @@
         },
         'communities': {
             key: 'communities',
-            name: 'Project Cards',
+            name: 'Community / Project Cards',
             badge: 'PROJECT CARDS',
             image: '{{ asset("card.png") }}',
             desc: 'Dynamic project cards grid with page attachment dropdown, price, delivery & "Add to Card" button.'
         },
         'faq': {
             key: 'faq',
-            name: 'FAQ Section',
+            name: 'FAQ Accordion',
             badge: 'FAQ ACCORDION',
             image: '{{ asset("FAQ.png") }}',
             desc: 'Interactive questions & answers accordion with section title, description & add/delete FAQ items.'
         },
         'contact': {
             key: 'contact',
-            name: 'Contact Section',
+            name: 'Contact & Booking CTA',
             badge: 'CONTACT & CALLBACK',
             image: '{{ asset("contact_section.png") }}',
             desc: 'Lead capture and call back inquiry form with customizable titles, full phone country selector & instant submission.'
@@ -6371,6 +6461,9 @@
         dropdown.innerHTML = '';
 
         Object.keys(SECTION_CATALOG).forEach(key => {
+            @if($isGuideEdit)
+            if (key === 'about') return;
+            @endif
             const info = SECTION_CATALOG[key];
             const isSelected = currentSelectedSectionKeys.includes(key);
 
@@ -6545,7 +6638,7 @@
     function persistSectionOrderAjax(orderedKeys) {
         @if(!$isProjectEdit)
         const csrfToken = document.querySelector('input[name="_token"]')?.value;
-        const reorderUrl = "{{ route('admin.pages.reorder-sections', $page) }}";
+        const reorderUrl = "{{ $page->exists ? route('admin.pages.reorder-sections', $page) : '' }}";
         if (!reorderUrl || !csrfToken) return;
 
         fetch(reorderUrl, {

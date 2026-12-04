@@ -45,13 +45,13 @@
                         <td style="color: #9ca3af; font-size: 12px;">{{ $loop->iteration }}</td>
                         <td>
                             <div style="display: flex; align-items: center; gap: 12px;">
-                                <div style="width: 36px; height: 36px; border-radius: 50%; background: #1a4731; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">
+                                <div style="width: 36px; height: 36px; border-radius: 50%; background: #BFA16A; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">
                                     {{ strtoupper(substr($u->name, 0, 1)) }}
                                 </div>
                                 <div>
                                     <strong style="color: #111827; font-size: 14px;">{{ $u->name }}</strong>
                                     @if(auth()->id() === $u->id)
-                                        <span class="adm-chip" style="font-size: 10px; background: #ede8e1; color: #1a4731; margin-left: 4px;">You</span>
+                                        <span class="adm-chip" style="font-size: 10px; background: #ede8e1; color: #BFA16A; margin-left: 4px;">You</span>
                                     @endif
                                     <div style="font-size: 12px; color: #6b7280;">{{ $u->email }}</div>
                                 </div>

@@ -72,11 +72,20 @@
     padding: 0 36px;
 }
 
+html, body {
+    overflow-x: clip !important;
+}
+
 .saimaMainGrid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 380px;
-    gap: 48px;
-    align-items: start;
+    display: flex;
+    align-items: flex-start;
+    gap: 36px;
+    position: relative;
+}
+
+.saimaContentCol {
+    flex: 1;
+    min-width: 0;
 }
 
 .saimaReadMoreWrap {
@@ -593,18 +602,14 @@
 
 /* Right Sticky Sidebar */
 .saimaSidebarCol {
-    min-width: 0;
-    align-self: stretch;
-    position: relative;
-}
-
-.saimaStickySidebar {
+    width: 380px;
+    flex-shrink: 0;
     position: -webkit-sticky;
     position: sticky;
     top: 85px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
     z-index: 20;
 }
 
@@ -793,17 +798,16 @@
 /* Responsive */
 @media (max-width: 991px) {
     .saimaMainGrid {
-        grid-template-columns: 1fr;
+        display: flex !important;
+        flex-direction: column !important;
         gap: 36px;
     }
     .saimaSidebarCol {
-        height: auto;
-    }
-    .saimaStickySidebar {
-        position: static;
-        top: auto;
-        max-height: none;
-        overflow-y: visible;
+        width: 100% !important;
+        margin-top: 35px !important;
+        position: static !important;
+        max-height: none !important;
+        overflow-y: visible !important;
     }
 }
 </style>
@@ -838,7 +842,7 @@
                             ));
                             $pcHasCards = $pcDbProjects->isNotEmpty() || !empty($pcCustomItems);
                             $pcHeading  = page_section('communities', 'heading', 'Projects', $page->slug);
-                            $pcSubtitle = page_section('communities', 'subtitle', '', $page->slug);
+                            $pcSubtitle = '';
 
                             $readMoreLink = '<a href="#pageLongContent" class="saimaReadMoreInline" onclick="scrollToLongContent(event)" style="color: #2563eb; font-weight: 600; text-decoration: underline; cursor: pointer; margin-left: 6px; white-space: nowrap; font-size: inherit; display: inline;">Read more</a>';
                             $shortWithReadMore = $shortContentHtml;
@@ -874,7 +878,7 @@
                         @endif
 
                         {{-- Project Cards: If no short content, cards appear at the top; if short content provided, cards appear below it --}}
-                        @if($pcHasCards)
+                        @if($pcHasCards && empty($GLOBALS['communitiesRenderedGlobal']))
                             <div class="saimaInlineProjectsArea" id="saimaInlineProjectsArea" style="margin-top: {{ $hasShortContent ? '18px' : '0px' }}; margin-bottom: 10px;">
                                 @if(!empty($pcHeading))
                                     <h2 style="font-size: 26px; font-weight: 700; color: #111827; margin: 0 0 10px 0; text-align: left;">{{ $pcHeading }}</h2>
@@ -1167,6 +1171,14 @@
                         @endforeach
                     @endif
                 @endif
+            @if($isNewPage && $hasProjectCards && !empty(trim($longContentHtml ?? '')))
+                <!-- Long Content Section - Inside left column so sticky sidebar stays alongside up to end of Long Content -->
+                <div class="saimaLongContentSection" id="pageLongContent" style="margin-top: 32px; padding-top: 28px; border-top: 1px solid #ebdccb; scroll-margin-top: 85px;">
+                    <div class="saimaLongContentBody" style="width: 100%; max-width: 100%; margin: 0 auto; font-size: 16.5px; line-height: 1.85; color: #2b2b2b;">
+                        {!! $longContentHtml !!}
+                    </div>
+                </div>
+            @endif
             </article>
 
             <!-- Right Column: Sticky Sidebar -->
@@ -1180,18 +1192,7 @@
 </section>
 @endif
 
-@if($isNewPage && $hasProjectCards)
-    <!-- Long Content Section - Displayed below project cards when split layout is active -->
-    @if(!empty(trim($longContentHtml ?? '')))
-        <section class="saimaLongContentSection" id="pageLongContent" style="padding: 40px 0 70px 0; background: #ffffff; border-top: 1px solid #ebdccb; scroll-margin-top: 85px;">
-            <div class="saimaContainer">
-                <div class="saimaLongContentBody" style="width: 100%; max-width: 100%; margin: 0 auto; font-size: 16.5px; line-height: 1.85; color: #2b2b2b;">
-                    {!! $longContentHtml !!}
-                </div>
-            </div>
-        </section>
-    @endif
-@endif
+
 <script>
 function scrollToLongContent(e) {
     if (e) e.preventDefault();
