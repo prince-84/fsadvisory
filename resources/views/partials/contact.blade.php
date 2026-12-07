@@ -83,7 +83,7 @@
                     initContactPhone();
                 } else {
                     const s = document.createElement('script');
-                    s.src = "{{ asset('js/universal-phone-selector.js') }}?v={{ time() }}";
+                    s.src = "{{ asset('js/universal-phone-selector.js') }}";
                     s.onload = initContactPhone;
                     document.head.appendChild(s);
                 }
@@ -93,7 +93,7 @@
                 initContactPhone();
             } else {
                 const s = document.createElement('script');
-                s.src = "{{ asset('js/universal-phone-selector.js') }}?v={{ time() }}";
+                s.src = "{{ asset('js/universal-phone-selector.js') }}";
                 s.onload = initContactPhone;
                 document.head.appendChild(s);
             }

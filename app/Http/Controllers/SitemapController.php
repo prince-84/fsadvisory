@@ -143,7 +143,7 @@ class SitemapController extends Controller
 
         // 6. Dynamic pages latest updated_at (excludes guides main page & guide detail pages)
         $excludedSlugs = array_merge(
-            ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer', 'guides'],
+            ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer', 'guides', 'developers', '/developers', 'projects', '/projects'],
             Page::projectSlugs(),
             City::pluck('slug')->all(),
             Community::pluck('slug')->all()
@@ -210,9 +210,17 @@ class SitemapController extends Controller
         $baseUrl = $this->getBaseUrl();
 
         // Query pages for exact timestamps
-        $pagesBySlug = Page::whereIn('slug', ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions'])
+        $pagesBySlug = Page::whereIn('slug', ['', '/', 'home', 'projects', '/projects', 'developers', '/developers', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions'])
             ->get()
             ->keyBy(fn($p) => trim($p->slug, '/'));
+
+        $latestDeveloperUpdatedAt = \App\Models\Developer::where('is_active', true)
+            ->where(function ($q) { $q->whereNull('status')->orWhere('status', '!=', 'draft'); })
+            ->max('updated_at');
+
+        $latestProjectUpdatedAt = Project::where('is_active', true)
+            ->where(function ($q) { $q->whereNull('status')->orWhere('status', '!=', 'draft'); })
+            ->max('updated_at');
 
         $items = [
             [
@@ -220,6 +228,12 @@ class SitemapController extends Controller
                 'slug_key'   => '',
                 'changefreq' => 'daily',
                 'priority'   => '1.0',
+            ],
+            [
+                'path'       => 'projects',
+                'slug_key'   => 'projects',
+                'changefreq' => 'weekly',
+                'priority'   => '0.8',
             ],
             [
                 'path'       => 'developers',
@@ -259,7 +273,14 @@ class SitemapController extends Controller
         foreach ($items as $item) {
             $loc = $item['path'] === '' ? $baseUrl . '/' : $baseUrl . '/' . $item['path'];
             $pageRecord = $pagesBySlug->get($item['slug_key']) ?: ($item['slug_key'] === '' ? $pagesBySlug->get('home') : null);
-            $lastmod = $this->formatDate($pageRecord?->updated_at ?? now());
+            if ($item['slug_key'] === 'developers') {
+                $lastmodSource = collect([$pageRecord?->updated_at, $latestDeveloperUpdatedAt])->filter()->max();
+            } elseif ($item['slug_key'] === 'projects') {
+                $lastmodSource = collect([$pageRecord?->updated_at, $latestProjectUpdatedAt])->filter()->max();
+            } else {
+                $lastmodSource = $pageRecord?->updated_at;
+            }
+            $lastmod = $this->formatDate($lastmodSource ?? now());
 
             $xml .= "    <url>\n";
             $xml .= "        <loc>{$loc}</loc>\n";
@@ -518,7 +539,7 @@ class SitemapController extends Controller
     {
         $baseUrl = $this->getBaseUrl();
 
-        $coreSlugs = ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer', 'guides'];
+        $coreSlugs = ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer', 'guides', 'developers', '/developers', 'projects', '/projects'];
         $projectSlugs = Page::projectSlugs();
         $citySlugs = City::pluck('slug')->all();
         $commSlugs = Community::pluck('slug')->all();

@@ -4096,3 +4096,79 @@ php artisan optimize:clear
 - resources/views/projects/index.blade.php
 - resources/views/guides/index.blade.php
 - README.md
+
+
+
+## Changelog — 2026-12-07 (Part 148: Fix Versioned JS/CSS `?v=time()` URLs & Default Pakistan Flag Sync in Phone Selector)
+
+### What Changed
+- **Removed `time()` Cache-Busting on JS/CSS (`layouts/app.blade.php`, `dynamic-page.blade.php`, `areas/show.blade.php`, `cities/show.blade.php`, `communities/show.blade.php`, `developers/show.blade.php`, `partials/contact.blade.php`)**:
+  - Replaced `{{ asset('js/universal-phone-selector.js') }}?v={{ time() }}` with the single stable URL `{{ asset('js/universal-phone-selector.js') }}` (`/js/universal-phone-selector.js`).
+  - Replaced `?v={{ time() }}` on all other JS/CSS assets (`saima.css`, `communities/global.css`, `Saima-golf-estates.css`, `communities/{slug}.css`, `community-interactions.js`) with `filemtime(...)` so URLs never change on page reload.
+- **Phone Selector Flag & Country Sync (`public/js/universal-phone-selector.js`)**:
+  - Updated `detectInitialCountry()` to strictly default to Pakistan (`pk`, `+92`) unless the user explicitly selected another country in `sessionStorage`.
+  - Updated `getFlagImg()` inside `applyCountry()` to render eagerly (without `loading="lazy"`) so the flag updates instantly when switching countries without page reload.
+
+### Files Modified
+- public/js/universal-phone-selector.js
+- resources/views/layouts/app.blade.php
+- resources/views/dynamic-page.blade.php
+- resources/views/areas/show.blade.php
+- resources/views/cities/show.blade.php
+- resources/views/communities/show.blade.php
+- resources/views/developers/show.blade.php
+- resources/views/partials/contact.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-07 (Part 149: Auto-Detect Visitor Country Flag & Dial Code in Phone Selector)
+
+### What Changed
+- **Frontend Auto-Detection (`public/js/universal-phone-selector.js`)**:
+  - Restored automatic country detection in `detectInitialCountry()` using browser timezone (`Intl.DateTimeFormat().resolvedOptions().timeZone`) with Pakistan (`pk`, `+92`) as default fallback, while still honoring any manual selection stored in `sessionStorage`.
+  - Enabled `checkIpCountryAsync()` to query `/api/detect-country` and automatically sync the flag and dial code if the server/CDN provides the visitor's IP country.
+- **Backend IP Country Endpoint (`app/Http/Controllers/LeadController.php`)**:
+  - Updated `detectCountry()` to return `detected: true` with the visitor's `CF-IPCountry` / `X-Country-Code` header when present (or `detected: false` when absent so local/direct requests keep timezone detection).
+
+### Files Modified
+- public/js/universal-phone-selector.js
+- app/Http/Controllers/LeadController.php
+- README.md
+
+
+
+## Changelog — 2026-12-07 (Part 150: Client GeoIP Fallback for VPN & Localhost Auto-Country Detection)
+
+### What Changed
+- **Phone Selector GeoIP Fallback (`public/js/universal-phone-selector.js`)**:
+  - Updated `checkIpCountryAsync()` so when `/api/detect-country` returns `detected: false` (e.g. localhost or servers without `CF-IPCountry`), it falls back to `https://api.country.is/` from the browser. Because this request routes through the user's active browser VPN (e.g. Browsec US), the flag and dial code automatically update to the VPN country (`us` / `+1`) without changing the system timezone.
+
+### Files Modified
+- public/js/universal-phone-selector.js
+- README.md
+
+
+
+## Changelog — 2026-12-07 (Part 151: Remove Duplicate `/developers` URL from `dynamic-sitemap.xml`)
+
+### What Changed
+- **Sitemap Controller (`app/Http/Controllers/SitemapController.php`)**:
+  - Excluded `'developers'` and `'/developers'` from `dynamicSitemap()` and the dynamic `lastmod` query in `index()`, so `/developers` appears exclusively in `/sitemap/page-sitemap.xml` and is no longer duplicated in `/sitemap/dynamic-sitemap.xml`.
+
+### Files Modified
+- app/Http/Controllers/SitemapController.php
+- README.md
+
+
+
+## Changelog — 2026-12-07 (Part 152: Fix `/developers` Static `lastmod` & Move `/projects` Main Page to `page-sitemap.xml`)
+
+### What Changed
+- **Sitemap Controller (`app/Http/Controllers/SitemapController.php`)**:
+  - Fixed `/developers` `lastmod` in `pageSitemap()` to use the actual latest `updated_at` from `developers` (and `pages` if present) instead of falling back to `now()` on every request.
+  - Added `/projects` main page (`changefreq = weekly`, `priority = 0.8`, `lastmod` from `pages`/`projects` `updated_at`) to `pageSitemap()` and excluded `'projects'` / `'/projects'` from `dynamicSitemap()` and `index()` dynamic `lastmod` so `/projects` is listed only once.
+
+### Files Modified
+- app/Http/Controllers/SitemapController.php
+- README.md

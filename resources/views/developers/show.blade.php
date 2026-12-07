@@ -53,9 +53,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,600;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="{{ asset('css/communities/global.css') }}?v={{ time() }}">
-    <link rel="stylesheet" href="{{ asset('css/communities/Saima-golf-estates.css') }}?v={{ time() }}">
-    <link rel="stylesheet" href="{{ asset('css/saima.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="{{ asset('css/communities/global.css') }}?v={{ file_exists(public_path('css/communities/global.css')) ? filemtime(public_path('css/communities/global.css')) : '1' }}">
+    <link rel="stylesheet" href="{{ asset('css/communities/Saima-golf-estates.css') }}?v={{ file_exists(public_path('css/communities/Saima-golf-estates.css')) ? filemtime(public_path('css/communities/Saima-golf-estates.css')) : '1' }}">
+    <link rel="stylesheet" href="{{ asset('css/saima.css') }}?v={{ file_exists(public_path('css/saima.css')) ? filemtime(public_path('css/saima.css')) : '1' }}">
 
     <style>
       html {
@@ -747,8 +747,8 @@
     </main>
 
     <!-- Client JavaScripts -->
-    <script src="{{ asset('js/communities/community-interactions.js') }}?v={{ time() }}"></script>
-    <script src="{{ asset('js/universal-phone-selector.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/communities/community-interactions.js') }}?v={{ file_exists(public_path('js/communities/community-interactions.js')) ? filemtime(public_path('js/communities/community-interactions.js')) : '1' }}"></script>
+    <script src="{{ asset('js/universal-phone-selector.js') }}"></script>
     <script>
         document.getElementById('saimaAppointmentForm')?.addEventListener('submit', function(e) {
             e.preventDefault();

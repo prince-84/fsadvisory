@@ -72,16 +72,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,600;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
     
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="{{ asset('css/communities/global.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="{{ asset('css/communities/global.css') }}?v={{ file_exists(public_path('css/communities/global.css')) ? filemtime(public_path('css/communities/global.css')) : '1' }}">
             {{-- Hudayriyat stylesheet removed --}}
-    <link rel="stylesheet" href="{{ asset('css/communities/Saima-golf-estates.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="{{ asset('css/communities/Saima-golf-estates.css') }}?v={{ file_exists(public_path('css/communities/Saima-golf-estates.css')) ? filemtime(public_path('css/communities/Saima-golf-estates.css')) : '1' }}">
     
 @if(file_exists(public_path('css/communities/' . $page->slug . '.css')
 ) && $page->slug !== 'Saima-golf-estates')
-    <link rel="stylesheet" href="{{ asset('css/communities/' . $page->slug . '.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="{{ asset('css/communities/' . $page->slug . '.css') }}?v={{ filemtime(public_path('css/communities/' . $page->slug . '.css')) }}">
     
 @endif
-    <link rel="stylesheet" href="{{ asset('css/saima.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="{{ asset('css/saima.css') }}?v={{ file_exists(public_path('css/saima.css')) ? filemtime(public_path('css/saima.css')) : '1' }}">
     
     <style>
       body {
@@ -980,9 +980,9 @@ html, body { overflow-x: clip !important; }
 @include('partials.footer')<button type="button" class="ScrollToTop-module__bPaVnG__scrollTopBtn " aria-label="Scroll to top of page"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button></main>
 
     <!-- Community Client JavaScript -->
-    <script src="{{ asset('js/communities/community-interactions.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/communities/community-interactions.js') }}?v={{ file_exists(public_path('js/communities/community-interactions.js')) ? filemtime(public_path('js/communities/community-interactions.js')) : '1' }}"></script>
     <!-- Universal International Phone Selector (218 Countries Worldwide & Dynamic Validation) -->
-    <script src="{{ asset('js/universal-phone-selector.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/universal-phone-selector.js') }}"></script>
 
     <!-- List Your Property Modal -->
     <div id="listPropertyModal" class="modalOverlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 100000; align-items: center; justify-content: center; padding: 20px;">

@@ -130,9 +130,17 @@ class LeadController extends Controller
      */
     public function detectCountry(Request $request)
     {
-        $country = $request->header('CF-IPCountry') 
-            ?? $request->header('X-Country-Code') 
-            ?? 'AE';
+        $rawCountry = $request->header('CF-IPCountry')
+            ?? $request->header('X-Country-Code');
+
+        $code = $rawCountry ? strtoupper(trim((string) $rawCountry)) : null;
+        if (!$code || in_array($code, ['XX', 'T1'], true)) {
+            return response()->json([
+                'detected' => false,
+                'country'  => null,
+                'dialCode' => null,
+            ]);
+        }
 
         $dialCodes = [
             'AE' => '+971',
@@ -150,14 +158,16 @@ class LeadController extends Controller
             'RU' => '+7',
             'DE' => '+49',
             'FR' => '+33',
+            'TR' => '+90',
+            'MY' => '+60',
+            'SG' => '+65',
+            'EG' => '+20',
         ];
 
-        $code = strtoupper($country);
-        $dialCode = $dialCodes[$code] ?? '+971';
-
         return response()->json([
-            'country' => $code,
-            'dialCode' => $dialCode,
+            'detected' => true,
+            'country'  => $code,
+            'dialCode' => $dialCodes[$code] ?? null,
         ]);
     }
 }

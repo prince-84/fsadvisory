@@ -65,7 +65,7 @@
     @include('partials.favicon')
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('css/saima.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="{{ asset('css/saima.css') }}?v={{ file_exists(public_path('css/saima.css')) ? filemtime(public_path('css/saima.css')) : '1' }}">
 
     <!-- Sitewide Brand Theme (#BFA16A Gold & White Navbar) -->
     <style id="sitewide-gold-theme">
@@ -706,7 +706,7 @@
     </div>
 
     <!-- Universal International Phone Selector (218 Countries Worldwide & Dynamic Validation) -->
-    <script src="{{ asset('js/universal-phone-selector.js') }}?v={{ time() }}"></script>
+    <script src="{{ asset('js/universal-phone-selector.js') }}"></script>
 
 
     <!-- Global App Scripts -->

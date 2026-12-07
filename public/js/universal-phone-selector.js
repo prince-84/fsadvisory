@@ -18,10 +18,11 @@
         if (!BY_DIAL[c.dial]) BY_DIAL[c.dial] = c;
     });
 
-    function getFlagImg(c, size) {
+    function getFlagImg(c, size, eager) {
         size = size || 22;
         const h = Math.round(size * 15 / 22);
-        return '<img src="https://flagcdn.com/w40/' + c.code + '.png" srcset="https://flagcdn.com/w80/' + c.code + '.png 2x" width="' + size + '" height="' + h + '" alt="' + c.name + '" class="flagImgUniversal" loading="lazy" style="border-radius:2px;object-fit:cover;display:inline-block;vertical-align:middle;box-shadow:0 1px 2px rgba(0,0,0,0.18);flex-shrink:0;">';
+        const loadingAttr = eager ? '' : ' loading="lazy"';
+        return '<img src="https://flagcdn.com/w40/' + c.code + '.png" srcset="https://flagcdn.com/w80/' + c.code + '.png 2x" width="' + size + '" height="' + h + '" alt="' + c.name + '" class="flagImgUniversal"' + loadingAttr + ' style="border-radius:2px;object-fit:cover;display:inline-block;vertical-align:middle;box-shadow:0 1px 2px rgba(0,0,0,0.18);flex-shrink:0;">';
     }
 
     window.getCountryByCode = function(code) {
@@ -43,14 +44,16 @@
         }
     } catch(e) {}
 
-    // Detect Country
+    // Auto-detect user's country: manual selection > browser timezone > Pakistan ('pk', +92) fallback
     function detectInitialCountry() {
-        const manual = sessionStorage.getItem('fs_country_manual');
-        if (manual && BY_CODE[manual.toLowerCase()]) {
-            return manual.toLowerCase();
-        }
+        try {
+            const manual = sessionStorage.getItem('fs_country_manual');
+            if (manual && BY_CODE[manual.toLowerCase()]) {
+                return manual.toLowerCase();
+            }
+        } catch(e) {}
 
-        let detected = 'pk'; // Default fallback for FS Real Estate Advisory is strictly Pakistan (+92)
+        let detected = 'pk';
         try {
             const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').toLowerCase();
             if (tz.includes('karachi') || tz.includes('pakistan') || tz.includes('islamabad')) {
@@ -63,6 +66,12 @@
                 detected = 'in';
             } else if (tz.includes('london')) {
                 detected = 'gb';
+            } else if (tz.includes('new_york') || tz.includes('chicago') || tz.includes('los_angeles') || tz.includes('denver') || tz.includes('phoenix') || tz.includes('detroit')) {
+                detected = 'us';
+            } else if (tz.includes('toronto') || tz.includes('vancouver') || tz.includes('montreal')) {
+                detected = 'ca';
+            } else if (tz.includes('sydney') || tz.includes('melbourne') || tz.includes('brisbane')) {
+                detected = 'au';
             } else if (tz.includes('doha') || tz.includes('qatar')) {
                 detected = 'qa';
             } else if (tz.includes('kuwait')) {
@@ -71,10 +80,6 @@
                 detected = 'om';
             } else if (tz.includes('bahrain') || tz.includes('manama')) {
                 detected = 'bh';
-            } else if (tz.includes('toronto') || tz.includes('vancouver') || tz.includes('montreal')) {
-                detected = 'ca';
-            } else if (tz.includes('sydney') || tz.includes('melbourne') || tz.includes('brisbane')) {
-                detected = 'au';
             } else if (tz.includes('berlin') || tz.includes('frankfurt')) {
                 detected = 'de';
             } else if (tz.includes('paris')) {
@@ -83,15 +88,51 @@
                 detected = 'sg';
             } else if (tz.includes('tokyo')) {
                 detected = 'jp';
+            } else if (tz.includes('istanbul')) {
+                detected = 'tr';
+            } else if (tz.includes('kuala_lumpur')) {
+                detected = 'my';
+            } else if (tz.includes('jakarta')) {
+                detected = 'id';
+            } else if (tz.includes('cairo')) {
+                detected = 'eg';
             }
         } catch(e) {}
 
         return detected;
     }
 
-    // No external IP override: device timezone and explicit selection are honored
+    // Check server/CDN IP country (/api/detect-country), then browser GeoIP (works with VPN & localhost)
     function checkIpCountryAsync() {
-        // Disabled to prevent VPN/proxy IP from overriding Pakistan
+        try {
+            if (sessionStorage.getItem('fs_country_manual')) return;
+        } catch(e) {}
+
+        function applyDetectedCode(rawCode) {
+            if (!rawCode) return;
+            const code = String(rawCode).trim().toLowerCase();
+            if (BY_CODE[code] && (!window._activeCountry || window._activeCountry.code !== code)) {
+                window.setUniversalCountry(code);
+            }
+        }
+
+        fetch('/api/detect-country', { headers: { 'Accept': 'application/json' } })
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+                if (data && data.detected && data.country) {
+                    applyDetectedCode(data.country);
+                    return null;
+                }
+                // Fallback to client-side GeoIP so browser VPNs and non-Cloudflare hosts detect real IP country
+                return fetch('https://api.country.is/', { headers: { 'Accept': 'application/json' } })
+                    .then(r => r.ok ? r.json() : null)
+                    .then(geo => {
+                        if (geo && geo.country) {
+                            applyDetectedCode(geo.country);
+                        }
+                    });
+            })
+            .catch(() => {});
     }
 
     window.setUniversalCountry = function(code) {
@@ -227,7 +268,7 @@
 
         function applyCountry(country) {
             activeCountry = country;
-            flagSlot.innerHTML = getFlagImg(country, 22);
+            flagSlot.innerHTML = getFlagImg(country, 22, true);
             input.setAttribute('data-country-code', country.code);
             input.setAttribute('data-dial-code', country.dial);
             input.setAttribute('placeholder', country.placeholder || (country.dial + ' ••••••••••'));
