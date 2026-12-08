@@ -4269,3 +4269,15 @@ php artisan optimize:clear
 ### Files Modified
 - resources/views/admin/layouts/app.blade.php
 - README.md
+
+
+
+## Changelog — 2026-12-08 (Part 160: Fix Floor Plan Last-Image Deletion Persistence)
+
+### What Changed
+- **Floor Plan Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Added `<input type="hidden" name="sections[floor_plan][_has_plan_images]" value="1">` inside `#tab-floor_plan` (matching `#tab-payment_plan`) so deleting all Floor Plan images and clicking **Save Changes** properly clears `plan_images` in `page_sections` instead of keeping the old image.
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md

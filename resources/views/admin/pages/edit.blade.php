@@ -2587,6 +2587,7 @@
                         <span class="adm-chip">floor_plan</span>
                     </div>
                     <div class="adm-card-body">
+                        <input type="hidden" name="sections[floor_plan][_has_plan_images]" value="1">
                         <div class="adm-field">
                             <label class="adm-label">Section Title</label>
                             <input type="text" name="sections[floor_plan][title]" value="{{ old('sections.floor_plan.title', html_entity_decode($sContent['title'] ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8')) }}" class="adm-input" placeholder="e.g. Floor Plan">
