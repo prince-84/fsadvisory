@@ -4172,3 +4172,35 @@ php artisan optimize:clear
 ### Files Modified
 - app/Http/Controllers/SitemapController.php
 - README.md
+
+
+
+## Changelog — 2026-12-08 (Part 153: Default Project Detail Section Sequence Migration)
+
+### What Changed
+- **Migration (`database/migrations/2026_12_08_000001_set_default_section_sequence_on_project_pages.php`)**:
+  - Updated `page_sections.order` across all existing project detail pages to match the standard sequence: `hero` → `highlights` → `about` (Short Content) → `payment_plan` → `floor_plan` → `content` → `amenities` → `gallery` → `master_plan` → `location` → `faq` → `contact`.
+  - Sections remain fully reorderable per project via CMS **General Settings** drag-and-drop.
+- **Blueprint Service (`app/Services/PageBlueprintService.php`)**:
+  - Aligned `default_order` values in `getGlobalSections()` with `getCustomPageSectionKeys()` so all newly created project pages also use this exact sequence by default.
+
+### Files Modified
+- database/migrations/2026_12_08_000001_set_default_section_sequence_on_project_pages.php (created)
+- app/Services/PageBlueprintService.php
+- README.md
+
+
+
+## Changelog — 2026-12-08 (Part 154: Align Add Property Modal Tab Sequence & Labels with Project Edit Page)
+
+### What Changed
+- **Add Property Modal (`resources/views/admin/projects/index.blade.php`)**:
+  - Updated sidebar tab labels and sequence to match `admin/pages/edit.blade.php` identically: `Hero Banner & Form` → `Project Highlights` → `Short Content` → `Payment Plan` → `Floor Plan` → `Content` → `Amenities & Facilities` → `Project Gallery` → `Master Plan` → `Location & Connectivity` → `FAQ Accordion` → `Contact & Booking CTA` → `SEO & Meta`.
+  - Added `#add_tab_floor_plan` pane between `Payment Plan` and `Content`.
+- **Project Store (`app/Http/Controllers/Admin/ProjectController.php`)**:
+  - Wired `sections[floor_plan]` (`title`, `description`) in `store()` when creating a project from the Add Property modal.
+
+### Files Modified
+- resources/views/admin/projects/index.blade.php
+- app/Http/Controllers/Admin/ProjectController.php
+- README.md

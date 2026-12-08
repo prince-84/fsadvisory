@@ -299,6 +299,15 @@ class ProjectController extends Controller
                 $ppSec->update(['content' => $ppContent]);
             }
 
+            // 7b. Floor Plan
+            $fpSec = $page->sections()->where('section_key', 'floor_plan')->first();
+            if ($fpSec) {
+                $fpContent = $fpSec->content ?? [];
+                if (!empty($submittedSections['floor_plan']['title'])) $fpContent['title'] = $submittedSections['floor_plan']['title'];
+                if (!empty($submittedSections['floor_plan']['description'])) $fpContent['description'] = $submittedSections['floor_plan']['description'];
+                $fpSec->update(['content' => $fpContent]);
+            }
+
             // 8. FAQ
             $faqSec = $page->sections()->where('section_key', 'faq')->first();
             if ($faqSec) {

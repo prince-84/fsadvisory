@@ -321,7 +321,7 @@
 
                     <button type="button" class="adm-tab" onclick="switchAddTab('hero')" data-tab-id="hero">
                         @include('admin.partials.icon', ['name' => 'spark'])
-                        <span>Hero Banner</span>
+                        <span>Hero Banner &amp; Form</span>
                     </button>
 
                     <button type="button" class="adm-tab" onclick="switchAddTab('highlights')" data-tab-id="highlights">
@@ -331,12 +331,17 @@
 
                     <button type="button" class="adm-tab" onclick="switchAddTab('about')" data-tab-id="about">
                         @include('admin.partials.icon', ['name' => 'book'])
-                        <span>About Community</span>
+                        <span>Short Content</span>
                     </button>
 
                     <button type="button" class="adm-tab" onclick="switchAddTab('payment_plan')" data-tab-id="payment_plan">
                         @include('admin.partials.icon', ['name' => 'trend'])
                         <span>Payment Plan</span>
+                    </button>
+
+                    <button type="button" class="adm-tab" onclick="switchAddTab('floor_plan')" data-tab-id="floor_plan">
+                        @include('admin.partials.icon', ['name' => 'grid'])
+                        <span>Floor Plan</span>
                     </button>
 
                     <button type="button" class="adm-tab" onclick="switchAddTab('content')" data-tab-id="content">
@@ -366,7 +371,7 @@
 
                     <button type="button" class="adm-tab" onclick="switchAddTab('faq')" data-tab-id="faq">
                         @include('admin.partials.icon', ['name' => 'list'])
-                        <span>Frequently Asked Questions</span>
+                        <span>FAQ Accordion</span>
                     </button>
 
                     <button type="button" class="adm-tab" onclick="switchAddTab('contact')" data-tab-id="contact">
@@ -856,6 +861,24 @@
                         <button type="button" class="adm-btn adm-btn-secondary" onclick="addAddMilestoneItem()" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px;">
                             + Add Milestone Row
                         </button>
+                    </div>
+
+                    <!-- FLOOR PLAN TAB -->
+                    <div id="add_tab_floor_plan" class="tab-pane">
+                        <div class="adm-card-head">
+                            <div>
+                                <h2>Floor Plan</h2>
+                            </div>
+                            <span class="adm-chip">floor plan</span>
+                        </div>
+                        <div class="adm-field">
+                            <label class="adm-label">Section Title</label>
+                            <input type="text" name="sections[floor_plan][title]" value="" placeholder="e.g. Floor Plan" class="adm-input">
+                        </div>
+                        <div class="adm-field">
+                            <label class="adm-label">Description</label>
+                            <textarea name="sections[floor_plan][description]" class="adm-textarea" rows="3" placeholder="Floor plan overview..."></textarea>
+                        </div>
                     </div>
 
                     <!-- 9. MASTER PLAN TAB -->
