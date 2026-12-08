@@ -1122,10 +1122,19 @@ class PageController extends Controller
                                     $actualFile = is_array($gFile) ? ($gFile['file'] ?? ($gFile['image'] ?? null)) : $gFile;
                                     if ($actualFile instanceof \Illuminate\Http\UploadedFile && $actualFile->isValid()) {
                                         $ext = strtolower($actualFile->getClientOriginalExtension());
-                                        if (in_array($ext, ['jpg', 'jpeg', 'webp', 'png', 'svg', 'avif'])) {
+                                        if ($ext === '') {
+                                            $mime = strtolower((string) $actualFile->getMimeType());
+                                            if (str_contains($mime, 'webp')) $ext = 'webp';
+                                            elseif (str_contains($mime, 'jpeg') || str_contains($mime, 'jpg')) $ext = 'jpg';
+                                            elseif (str_contains($mime, 'png')) $ext = 'png';
+                                        }
+                                        if (in_array($ext, ['jpg', 'jpeg', 'webp', 'png', 'svg', 'avif', 'jfif'])) {
                                             $fileName = time() . '_' . uniqid() . '.' . $ext;
                                             $actualFile->move($uploadDir, $fileName);
                                             $filePath = '/uploads/pages/' . $fileName;
+                                            if (!isset($currentContent[$fKey]) || !is_array($currentContent[$fKey])) {
+                                                $currentContent[$fKey] = [];
+                                            }
                                             if (!isset($currentContent[$fKey][$gIdx]) || !is_array($currentContent[$fKey][$gIdx])) {
                                                 $currentContent[$fKey][$gIdx] = [];
                                             }

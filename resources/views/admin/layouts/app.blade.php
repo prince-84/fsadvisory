@@ -852,8 +852,17 @@
         }
 
         function cleanupImageModalsAndBackdrops() {
-            $('.note-modal.image-dialog, .note-image-dialog').remove();
-            if (!$('.note-modal.link-dialog.open, .note-modal.link-dialog:visible').length) {
+            $('.note-modal').each(function() {
+                const $m = $(this);
+                const isImageModal = $m.hasClass('image-dialog')
+                    || $m.hasClass('note-image-dialog')
+                    || $m.find('.note-image-input, .note-image-url, .note-image-btn').length > 0;
+                if (isImageModal) {
+                    $m.find('input[type="file"]').val('');
+                    $m.removeClass('open').css('display', 'none').hide();
+                }
+            });
+            if (!$('.note-modal.open:visible, .note-modal:visible').length) {
                 $('.note-modal-backdrop, .modal-backdrop').remove();
                 $('body').removeClass('modal-open').css('overflow', '');
             }
@@ -877,6 +886,67 @@
             }
         });
 
+        // Capture native Range inside a Summernote editable element so images insert at exact cursor position
+        function captureNativeRangeForEditor($editor) {
+            if (!$editor || !$editor.length || window._insertingSummernoteImg) return;
+            const editableEl = $editor.next('.note-editor').find('.note-editable')[0];
+            if (!editableEl) return;
+            const sel = window.getSelection();
+            if (sel && sel.rangeCount > 0) {
+                const r = sel.getRangeAt(0);
+                if (editableEl.contains(r.commonAncestorContainer)) {
+                    $editor.data('saved-native-range', r.cloneRange());
+                }
+            }
+        }
+
+        function insertImageAtSavedRange($editor, imageUrl) {
+            const editableEl = $editor.next('.note-editor').find('.note-editable')[0];
+            if (!editableEl) {
+                $editor.summernote('insertImage', imageUrl);
+                return;
+            }
+
+            const savedRange = $editor.data('saved-native-range');
+            let targetRange = null;
+
+            if (savedRange && editableEl.contains(savedRange.commonAncestorContainer)) {
+                targetRange = savedRange.cloneRange();
+            } else {
+                targetRange = document.createRange();
+                targetRange.selectNodeContents(editableEl);
+                targetRange.collapse(false);
+            }
+
+            window._insertingSummernoteImg = true;
+            try {
+                editableEl.focus({ preventScroll: true });
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(targetRange);
+
+                const img = document.createElement('img');
+                img.src = imageUrl;
+                img.style.maxWidth = '100%';
+                img.style.height = 'auto';
+                img.style.borderRadius = '8px';
+                img.style.margin = '15px 0';
+                img.style.display = 'block';
+
+                targetRange.deleteContents();
+                targetRange.insertNode(img);
+
+                const afterRange = document.createRange();
+                afterRange.setStartAfter(img);
+                afterRange.collapse(true);
+                sel.removeAllRanges();
+                sel.addRange(afterRange);
+                $editor.data('saved-native-range', afterRange.cloneRange());
+            } finally {
+                window._insertingSummernoteImg = false;
+            }
+        }
+
         // Global Image Upload Handler for Summernote WYSIWYG
         window.uploadAndInsertSummernoteFile = function(file, $editor) {
             if (!file) return;
@@ -886,6 +956,11 @@
             if (!$target || !$target.length) {
                 $target = $('textarea.adm-summernote:visible:first');
             }
+            if (!$target || !$target.length) return;
+
+            // Prevent duplicate simultaneous uploads
+            if ($target.data('uploading-image')) return;
+            $target.data('uploading-image', true);
 
             const formData = new FormData();
             formData.append('image', file);
@@ -902,32 +977,21 @@
                 processData: false,
                 success: function(res) {
                     document.body.style.cursor = origCursor;
+                    $target.data('uploading-image', false);
                     if (res && res.url) {
-                        // 1. Focus editor and restore exact saved cursor position
-                        $target.summernote('focus');
-                        $target.summernote('restoreRange');
+                        insertImageAtSavedRange($target, res.url);
 
-                        // 2. Insert image at exact cursor location
-                        $target.summernote('insertImage', res.url, function($img) {
-                            $img.css({
-                                'max-width': '100%',
-                                'height': 'auto',
-                                'border-radius': '8px',
-                                'margin': '15px 0',
-                                'display': 'block'
-                            });
-                        });
-
-                        // 3. Keep textarea synchronized
+                        // Keep textarea synchronized
                         const clean = stripAutoTagAttrs($target.summernote('code'));
                         $target.val(clean);
 
-                        // 4. Clean up image dialog if any
+                        // Clean up image dialog if any
                         cleanupImageModalsAndBackdrops();
                     }
                 },
                 error: function(err) {
                     document.body.style.cursor = origCursor;
+                    $target.data('uploading-image', false);
                     cleanupImageModalsAndBackdrops();
                     alert('Image upload failed: ' + (err.responseJSON?.message || 'Please check file size and format (max 15MB).'));
                 }
@@ -971,6 +1035,14 @@
                         styleTags: defaultStyleTags,
                         callbacks: {
                             onInit: function() {
+                                const editableEl = $thisTextarea.next('.note-editor').find('.note-editable')[0];
+                                if (editableEl) {
+                                    ['keyup', 'mouseup', 'click', 'input'].forEach(function(evt) {
+                                        editableEl.addEventListener(evt, function() {
+                                            captureNativeRangeForEditor($thisTextarea);
+                                        });
+                                    });
+                                }
                                 const ctx = $thisTextarea.data('summernote');
                                 if (ctx && ctx.modules && ctx.modules.editor) {
                                     const origFormatBlock = ctx.modules.editor.formatBlock.bind(ctx.modules.editor);
@@ -1059,9 +1131,11 @@
                             },
                             onKeyUp: function() {
                                 $thisTextarea.summernote('saveRange');
+                                captureNativeRangeForEditor($thisTextarea);
                             },
                             onMouseUp: function() {
                                 $thisTextarea.summernote('saveRange');
+                                captureNativeRangeForEditor($thisTextarea);
                             }
                         }
                     });
@@ -1072,22 +1146,38 @@
 
         initSummernote();
 
+        // Capture native range before clicking any "Choose File & Insert Image" button
+        $(document).on('mousedown', 'label[for^="content_img_file_"], label[for^="content_intro_file_"]', function() {
+            const targetId = $(this).attr('for') || '';
+            const secId = targetId.replace('content_img_file_', '').replace('content_intro_file_', '');
+            const $editor = targetId.startsWith('content_intro_file_')
+                ? $('#content_intro_' + secId)
+                : $('#content_wysiwyg_' + secId);
+            if ($editor.length) {
+                window.currentActiveSummernote = $editor;
+                captureNativeRangeForEditor($editor);
+            }
+        });
+
         // Intercept Summernote toolbar picture button to save range and open OS File Picker directly
         $(document).on('mousedown', '.note-btn[data-original-title="Picture"], .note-btn[aria-label="Picture"], button[data-name="picture"], button[data-event="showImageDialog"]', function() {
             const $editor = $(this).closest('.note-editor').prev('textarea.adm-summernote, textarea.summernote');
             if ($editor.length) {
                 window.currentActiveSummernote = $editor;
                 $editor.summernote('saveRange');
+                captureNativeRangeForEditor($editor);
             }
         });
 
         $(document).on('click', '.note-btn[data-original-title="Picture"], .note-btn[aria-label="Picture"], button[data-name="picture"], button[data-event="showImageDialog"]', function(e) {
             e.preventDefault();
             e.stopPropagation();
+            e.stopImmediatePropagation();
             const $editor = $(this).closest('.note-editor').prev('textarea.adm-summernote, textarea.summernote');
             if ($editor.length) {
                 window.currentActiveSummernote = $editor;
                 $editor.summernote('saveRange');
+                captureNativeRangeForEditor($editor);
             }
             let $hiddenInput = $('#summernote_global_file_picker');
             if (!$hiddenInput.length) {

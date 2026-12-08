@@ -4204,3 +4204,68 @@ php artisan optimize:clear
 - resources/views/admin/projects/index.blade.php
 - app/Http/Controllers/Admin/ProjectController.php
 - README.md
+
+
+
+## Changelog — 2026-12-08 (Part 155: Remove Sidebar Scrollbar & Keep SEO & Meta at Bottom in Page Editor)
+
+### What Changed
+- **Page Editor Sidebar (`resources/views/admin/pages/edit.blade.php`)**:
+  - Removed fixed `max-height` / `overflow-y: auto` from `#pageSectionTabs` and updated `adjustEditLayoutHeight()` so `#pageSectionTabs` stays `height: auto; max-height: none; overflow: visible;` — eliminating both vertical and horizontal scrollbars and keeping `SEO & Meta` anchored at the bottom of the sidebar list.
+  - Removed `transform: translateX(2px)` on `.adm-tab:hover` to prevent horizontal overflow.
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-08 (Part 156: Remove Sidebar Scrollbar in Add Property Form on `/admin/projects`)
+
+### What Changed
+- **Add Property Sidebar (`resources/views/admin/projects/index.blade.php`)**:
+  - Updated `.adm-edit-layout > .adm-tabs` to `height: auto !important; max-height: none !important; overflow: visible !important;` (matching `admin/pages/edit.blade.php`) so the Add Property sidebar has no scrollbar and `SEO & Meta` always stays at the bottom.
+
+### Files Modified
+- resources/views/admin/projects/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-08 (Part 157: Auto-Convert JPG/PNG to WebP for Payment Plan & Floor Plan Uploads)
+
+### What Changed
+- **Client-Side Auto WebP Conversion (`resources/views/admin/pages/edit.blade.php`)**:
+  - Added `window.convertFileInputToWebp()` using HTML5 `<canvas>.toBlob('image/webp', 0.88)` + `DataTransfer` so any JPG/JPEG/PNG selected in **Payment Plan** (`payment_plan`) or **Floor Plan** (`floor_plan`) is automatically converted to `.webp` before form submission and previewed immediately.
+- **Upload Guard (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Added MIME-type extension fallback and ensured `$currentContent['plan_images']` is always initialized as an array before storing uploaded files.
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-08 (Part 158: Fix Summernote Cursor Image Insertion & Prevent Duplicate Upload in Guide/Page CMS)
+
+### What Changed
+- **Admin Layout Summernote (`resources/views/admin/layouts/app.blade.php`)**:
+  - Added `captureNativeRangeForEditor()` and `insertImageAtSavedRange()` (matching the Blog Summernote fix from Part 127) so images uploaded via `Choose File & Insert Image` or the Picture toolbar button insert at the exact saved cursor position instead of jumping to the top of the editor.
+  - Added an active upload lock (`$target.data('uploading-image')`) in `uploadAndInsertSummernoteFile()` and `e.stopImmediatePropagation()` on the Picture button handler to prevent duplicate image uploads.
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-08 (Part 159: Auto-Close Summernote "Insert Image" Modal After Image Upload)
+
+### What Changed
+- **Summernote Modal Cleanup (`resources/views/admin/layouts/app.blade.php`)**:
+  - Updated `cleanupImageModalsAndBackdrops()` to detect Summernote Lite's `Insert Image` modal via `.note-image-input, .note-image-url, .note-image-btn` (in addition to `.image-dialog` / `.note-image-dialog`), hide it (`.removeClass('open').css('display', 'none').hide()`), clear its file input, and remove `.note-modal-backdrop` immediately after image upload completes.
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- README.md

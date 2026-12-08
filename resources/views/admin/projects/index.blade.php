@@ -75,8 +75,8 @@
         position: sticky !important;
         top: 20px !important;
         height: auto !important;
-        max-height: calc(100vh - 140px) !important;
-        overflow-y: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
     }
 
     .adm-edit-layout > .adm-tabs .adm-tab {
@@ -148,8 +148,8 @@
         box-shadow: none !important;
         padding: 0 0 20px 0 !important;
         height: auto !important;
-        max-height: calc(100vh - 140px) !important;
-        overflow-y: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
     }
 
     /* Full-width sticky save bar at bottom */

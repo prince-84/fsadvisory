@@ -49,8 +49,8 @@
         position: sticky !important;
         top: 20px !important;
         height: auto !important;
-        max-height: calc(100vh - 140px) !important;
-        overflow-y: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
     }
 
     .adm-edit-layout > #pageSectionTabs .adm-tab {
@@ -2556,12 +2556,16 @@
                                             <button type="button" class="adm-btn-item-delete" onclick="document.getElementById('pay_img_card_{{ $pIdx }}').remove(); updatePayImgCount();" style="padding: 4px 8px; font-size: 11px;">✕</button>
                                         </div>
                                         @if(!empty($pSrc))
-                                            <div style="width: 100%; height: 140px; border-radius: 6px; overflow: hidden; margin-bottom: 8px; border: 1px solid #e2e8f0; background: #f8fafc;">
-                                                <img src="{{ str_starts_with($pSrc, 'http') ? $pSrc : asset(ltrim($pSrc, '/')) }}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;" alt="Preview">
+                                            <div id="pay_img_preview_{{ $pIdx }}" style="width: 100%; height: 140px; border-radius: 6px; overflow: hidden; margin-bottom: 8px; border: 1px solid #e2e8f0; background: #f8fafc;">
+                                                <img id="pay_img_thumb_{{ $pIdx }}" src="{{ str_starts_with($pSrc, 'http') ? $pSrc : asset(ltrim($pSrc, '/')) }}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;" alt="Preview">
+                                            </div>
+                                        @else
+                                            <div id="pay_img_preview_{{ $pIdx }}" style="display:none; width:100%; height:120px; border-radius:6px; overflow:hidden; margin-bottom:8px; border:1px solid #e2e8f0; background:#f8fafc;">
+                                                <img id="pay_img_thumb_{{ $pIdx }}" src="" style="width:100%;height:100%;object-fit:cover;object-position:top;" alt="Preview">
                                             </div>
                                         @endif
                                         <label style="font-size: 11px; font-weight: 600; color: #64748b; display: block; margin-bottom: 2px;">Upload Image File</label>
-                                        <input type="file" name="section_files[payment_plan][plan_images][{{ $pIdx }}][file]" accept="image/*" class="adm-input" style="font-size: 12px; padding: 6px 10px; margin-bottom: 6px;">
+                                        <input type="file" name="section_files[payment_plan][plan_images][{{ $pIdx }}][file]" accept="image/*" class="adm-input" style="font-size: 12px; padding: 6px 10px; margin-bottom: 6px;" onchange="window.convertFileInputToWebp(this, 'pay_img_preview_{{ $pIdx }}', 'pay_img_thumb_{{ $pIdx }}')">
                                         <input type="hidden" name="sections[payment_plan][plan_images][{{ $pIdx }}][image]" value="{{ $pSrc }}">
                                     </div>
                                 @endforeach
@@ -2630,10 +2634,7 @@
                                             </div>
                                         @endif
                                         <label style="font-size: 11px; font-weight: 600; color: #64748b; display: block; margin-bottom: 2px;">Upload Image File</label>
-                                        <input type="file" name="section_files[floor_plan][plan_images][{{ $fpIdx }}][file]" accept="image/*" class="adm-input" style="font-size: 12px; padding: 6px 10px; margin-bottom: 6px;" onchange="
-                                            const f=this.files[0];
-                                            if(f){const r=new FileReader();r.onload=e=>{const p=document.getElementById('fp_img_preview_{{ $fpIdx }}');const t=document.getElementById('fp_img_thumb_{{ $fpIdx }}');if(t){t.src=e.target.result;}if(p)p.style.display='block';};r.readAsDataURL(f);}
-                                        ">
+                                        <input type="file" name="section_files[floor_plan][plan_images][{{ $fpIdx }}][file]" accept="image/*" class="adm-input" style="font-size: 12px; padding: 6px 10px; margin-bottom: 6px;" onchange="window.convertFileInputToWebp(this, 'fp_img_preview_{{ $fpIdx }}', 'fp_img_thumb_{{ $fpIdx }}')">
                                         <input type="hidden" name="sections[floor_plan][plan_images][{{ $fpIdx }}][image]" value="{{ $fpSrc }}">
                                     </div>
                                 @endforeach
@@ -3324,11 +3325,9 @@
         margin-bottom: 0;
         position: sticky;
         top: 16px;
-        height: calc(100vh - 190px);
-        max-height: calc(100vh - 190px);
-        overflow-y: auto;
-        scrollbar-width: thin;
-        scrollbar-color: #c9b9a4 transparent;
+        height: auto;
+        max-height: none;
+        overflow: visible;
     }
     .adm-edit-layout > #pageSectionTabs .adm-tab {
         display: flex;
@@ -3340,7 +3339,7 @@
     .adm-edit-layout > #pageSectionTabs .adm-tab.is-hidden {
         display: none !important;
     }
-    .adm-edit-layout > #pageSectionTabs .adm-tab:hover { transform: translateX(2px); }
+    .adm-edit-layout > #pageSectionTabs .adm-tab:hover { transform: none; }
     .adm-edit-layout > #pageSectionTabs .adm-draggable-tabs-group {
         display: flex;
         flex-direction: column;
@@ -3597,8 +3596,8 @@
         form.style.height = availableHeight + 'px';
         form.style.maxHeight = availableHeight + 'px';
         if (tabs) {
-            tabs.style.height = availableHeight + 'px';
-            tabs.style.maxHeight = availableHeight + 'px';
+            tabs.style.height = 'auto';
+            tabs.style.maxHeight = 'none';
         }
     }
 
@@ -5310,6 +5309,68 @@
         if (container && countSpan) countSpan.textContent = container.children.length;
     }
 
+    window.convertFileInputToWebp = function(inputEl, previewContainerId, previewImgId) {
+        const file = inputEl && inputEl.files && inputEl.files[0];
+        if (!file) return;
+
+        const showPreview = function(srcUrl) {
+            const prev = previewContainerId ? document.getElementById(previewContainerId) : null;
+            const thumb = previewImgId ? document.getElementById(previewImgId) : null;
+            if (thumb) thumb.src = srcUrl;
+            if (prev) prev.style.display = 'block';
+        };
+
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            showPreview(ev.target.result);
+        };
+        reader.readAsDataURL(file);
+
+        // Auto-convert JPG/PNG/raster images to .webp before upload
+        const lowerName = (file.name || '').toLowerCase();
+        const isAlreadyWebp = file.type === 'image/webp' || lowerName.endsWith('.webp');
+        const isSvg = file.type === 'image/svg+xml' || lowerName.endsWith('.svg');
+        if (isAlreadyWebp || isSvg || !file.type.startsWith('image/')) {
+            return;
+        }
+
+        inputEl.dataset.converting = '1';
+        const objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function() {
+            try {
+                const canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth || img.width;
+                canvas.height = img.naturalHeight || img.height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+                canvas.toBlob(function(blob) {
+                    URL.revokeObjectURL(objUrl);
+                    if (blob && typeof DataTransfer !== 'undefined') {
+                        const baseName = (file.name || 'image').replace(/\.[^.]+$/, '');
+                        const webpFile = new File([blob], baseName + '.webp', {
+                            type: 'image/webp',
+                            lastModified: Date.now()
+                        });
+                        const dt = new DataTransfer();
+                        dt.items.add(webpFile);
+                        inputEl.files = dt.files;
+                        showPreview(URL.createObjectURL(webpFile));
+                    }
+                    inputEl.dataset.converting = '0';
+                }, 'image/webp', 0.88);
+            } catch (err) {
+                URL.revokeObjectURL(objUrl);
+                inputEl.dataset.converting = '0';
+            }
+        };
+        img.onerror = function() {
+            URL.revokeObjectURL(objUrl);
+            inputEl.dataset.converting = '0';
+        };
+        img.src = objUrl;
+    };
+
     function addPaymentPlanImage() {
         const container = document.getElementById('payment_images_container');
         if (!container) return;
@@ -5329,18 +5390,7 @@
                 <img id="pay_img_thumb_${newIdx}" src="" style="width:100%;height:100%;object-fit:cover;object-position:top;" alt="Preview">
             </div>
             <label style="font-size: 11px; font-weight: 600; color: #64748b; display: block; margin-bottom: 2px;">Upload Image File</label>
-            <input type="file" name="section_files[payment_plan][plan_images][${newIdx}][file]" accept="image/*" class="adm-input" style="font-size: 12px; padding: 6px 10px; margin-bottom: 6px;" onchange="
-                const f = this.files[0];
-                if(f){
-                    const r = new FileReader();
-                    r.onload = e => {
-                        const prev = document.getElementById('pay_img_preview_${newIdx}');
-                        const thumb = document.getElementById('pay_img_thumb_${newIdx}');
-                        if(prev && thumb){ thumb.src = e.target.result; prev.style.display='block'; }
-                    };
-                    r.readAsDataURL(f);
-                }
-            ">
+            <input type="file" name="section_files[payment_plan][plan_images][${newIdx}][file]" accept="image/*" class="adm-input" style="font-size: 12px; padding: 6px 10px; margin-bottom: 6px;" onchange="window.convertFileInputToWebp(this, 'pay_img_preview_${newIdx}', 'pay_img_thumb_${newIdx}')">
             <input type="hidden" name="sections[payment_plan][plan_images][${newIdx}][image]" value="">
         `;
         container.appendChild(card);
@@ -5372,10 +5422,7 @@
                 <img id="fp_img_thumb_${newIdx}" src="" style="width:100%;height:100%;object-fit:cover;object-position:top;" alt="Preview">
             </div>
             <label style="font-size: 11px; font-weight: 600; color: #64748b; display: block; margin-bottom: 2px;">Upload Image File</label>
-            <input type="file" name="section_files[floor_plan][plan_images][${newIdx}][file]" accept="image/*" class="adm-input" style="font-size: 12px; padding: 6px 10px; margin-bottom: 6px;" onchange="
-                const f=this.files[0];
-                if(f){const r=new FileReader();r.onload=e=>{const p=document.getElementById('fp_img_preview_${newIdx}');const t=document.getElementById('fp_img_thumb_${newIdx}');if(t){t.src=e.target.result;}if(p)p.style.display='block';};r.readAsDataURL(f);}
-            ">
+            <input type="file" name="section_files[floor_plan][plan_images][${newIdx}][file]" accept="image/*" class="adm-input" style="font-size: 12px; padding: 6px 10px; margin-bottom: 6px;" onchange="window.convertFileInputToWebp(this, 'fp_img_preview_${newIdx}', 'fp_img_thumb_${newIdx}')">
             <input type="hidden" name="sections[floor_plan][plan_images][${newIdx}][image]" value="">
         `;
         container.appendChild(card);
