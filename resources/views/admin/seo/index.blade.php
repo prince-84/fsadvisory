@@ -109,7 +109,7 @@
                     <label class="adm-label">Default Share Image (og:image)</label>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                         <input type="file" name="og_image_file" accept="image/*" class="adm-input" style="padding: 7px 10px; font-size: 12.5px;" onchange="previewOgImage(this)">
-                        <input type="text" name="og_image" id="ogImageInput" value="{{ old('og_image', $settings['og_image']) }}" class="adm-input" placeholder="/images/hero/slide-1.jpg">
+                        <input type="text" name="og_image" id="ogImageInput" value="{{ old('og_image', $settings['og_image']) }}" class="adm-input" placeholder="/images/hero/slide-1.webp">
                     </div>
                     <span class="adm-help">Recommended dimension: 1200 x 630 pixels (JPG/PNG).</span>
                 </div>

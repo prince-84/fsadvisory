@@ -3389,7 +3389,7 @@ table tbody tr:hover td,
 
 .contactHeroSection {
   background: linear-gradient(rgba(15, 12, 9, 0.72), rgba(15, 12, 9, 0.85)),
-    url("/images/hero/slide-1.jpg") no-repeat center center / cover;
+    url("/images/hero/slide-1.webp") no-repeat center center / cover;
   padding: 175px 0 95px;
   text-align: center;
   position: relative;

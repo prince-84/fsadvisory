@@ -1,6 +1,6 @@
 <section id="hero" class="hero" aria-label="Saima Hero and Callback Request">
     @php
-        $heroBg = page_section('hero', 'bg_image', '/images/hero/slide-1.jpg');
+        $heroBg = page_section('hero', 'bg_image', '/images/hero/slide-1.webp');
         if ($heroBg && !str_starts_with($heroBg, 'http') && !str_starts_with($heroBg, '/')) {
             $heroBg = asset($heroBg);
         }
@@ -107,7 +107,7 @@
             submitBtn.textContent = 'SUBMITTING...';
 
             try {
-                await fetch('/api/leads', {
+                const resp = await fetch('/api/leads', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -132,6 +132,10 @@
                     })
                 });
 
+                if (resp.ok) {
+                    window.location.href = '/thank-you';
+                    return;
+                }
                 document.getElementById('heroSuccessMsg').style.display = 'block';
                 heroLeadForm.reset();
                 if (window._activeCountry) {

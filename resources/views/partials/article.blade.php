@@ -1424,15 +1424,7 @@ document.addEventListener('DOMContentLoaded', function() {
             })
             .then(res => res.json())
             .then(data => {
-                btn.textContent = originalText;
-                btn.disabled = false;
-                if (successMsg) {
-                    successMsg.style.display = 'block';
-                }
-                apptForm.reset();
-                setTimeout(() => {
-                    if (successMsg) successMsg.style.display = 'none';
-                }, 6000);
+                window.location.href = '/thank-you';
             })
             .catch(err => {
                 console.log('Lead submission:', err);

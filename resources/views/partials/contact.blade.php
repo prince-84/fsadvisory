@@ -109,7 +109,7 @@
         submitBtn.textContent = 'SUBMITTING...';
 
         try {
-            await fetch('/api/leads', {
+            const resp = await fetch('/api/leads', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -134,6 +134,10 @@
                 })
             });
 
+            if (resp.ok) {
+                window.location.href = '/thank-you';
+                return;
+            }
             document.getElementById('contactSuccessMsg').style.display = 'block';
             contactForm.reset();
             if (window._activeCountry) {

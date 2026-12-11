@@ -19,7 +19,7 @@
 <body>
 <div class="adm-login">
     <section class="adm-login-visual" aria-hidden="true">
-        <img src="{{ asset('images/hero/slide-1.jpg') }}" alt="">
+        <img src="{{ asset('images/hero/slide-1.webp') }}" alt="">
         <div class="adm-login-copy">
             <div class="adm-eyebrow" style="margin-bottom:14px">Content Management System</div>
             <h2>Manage <span>Saima</span><br>with elegance.</h2>

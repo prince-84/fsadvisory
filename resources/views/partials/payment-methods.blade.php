@@ -1,9 +1,9 @@
 @php
 $defaultPaymentList = [
-    ['name' => 'Card', 'icon' => '/images/payments/card.png'],
-    ['name' => 'Cheque', 'icon' => '/images/payments/cheque.png'],
-    ['name' => 'Cash', 'icon' => '/images/payments/cash.png'],
-    ['name' => 'Bitcoin', 'icon' => '/images/payments/bitcoin.png'],
+    ['name' => 'Card', 'icon' => '/images/payments/card.webp'],
+    ['name' => 'Cheque', 'icon' => '/images/payments/cheque.webp'],
+    ['name' => 'Cash', 'icon' => '/images/payments/cash.webp'],
+    ['name' => 'Bitcoin', 'icon' => '/images/payments/bitcoin.webp'],
 ];
 $dbPaymentList = page_section('payment_methods', 'items', null);
 if (!is_array($dbPaymentList) || empty($dbPaymentList)) {

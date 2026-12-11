@@ -28,10 +28,31 @@
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 
-    # 5. SEND ALL REQUESTS TO LARAVEL FRONT CONTROLLER (index.php)
+    # 5. WEBP FALLBACK FOR LEGACY PNG/JPG REQUESTS
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{DOCUMENT_ROOT}/$1.webp -f
+    RewriteRule ^(.+)\.(png|jpe?g|jfif)$ $1.webp [T=image/webp,E=webp:1,L]
+
+    # 6. SEND ALL REQUESTS TO LARAVEL FRONT CONTROLLER (index.php)
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# 7. BROWSER CACHING & GZIP COMPRESSION FOR MOBILE SPEED
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
 </IfModule>
 
 # 6. GSC SUBDOMAIN INDEXING SHIELD (NOINDEX HEADER)

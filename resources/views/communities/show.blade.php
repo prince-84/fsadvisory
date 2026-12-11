@@ -10,7 +10,7 @@
         $pageTitle = $customMetaTitle ?: (($community->h1 ?: $community->name) . ' | FS Real Estate Advisory');
         $pageDesc = $pageMeta?->meta_description ?: (\Illuminate\Support\Str::limit(strip_tags($community->short_content ?: $community->tagline ?: ''), 160));
         $pageKeywords = $pageMeta?->meta_keywords ?: ($community->name . ', real estate, properties');
-        $ogImg = $community->image ? (str_starts_with($community->image, 'http') ? $community->image : asset(ltrim($community->image, '/'))) : asset('images/hero/slide-1.jpg');
+        $ogImg = $community->image ? (str_starts_with($community->image, 'http') ? $community->image : asset(ltrim($community->image, '/'))) : asset('images/hero/slide-1.webp');
     @endphp
     <title>{{ $pageTitle }}</title>
     <link rel="canonical" href="{{ canonical_url() }}" />
@@ -263,7 +263,8 @@
       }
 
       html, body {
-        overflow-x: visible !important;
+        max-width: 100%;
+        overflow-x: clip !important;
       }
 
       /* Dynamic Page Sticky Sidebar */
@@ -276,6 +277,23 @@
       .devLeftCol {
           flex: 1;
           min-width: 0;
+          max-width: 100%;
+      }
+      .devContentArea, .saimaDynamicContent, .saimaLongContentBody {
+          max-width: 100%;
+          min-width: 0;
+          overflow-wrap: break-word;
+      }
+      .devTableWrap {
+          width: 100%;
+          max-width: 100%;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          margin: 20px 0;
+      }
+      .devTableWrap table {
+          margin-top: 0 !important;
+          margin-bottom: 0 !important;
       }
       .devSidebarCol {
           width: 360px;
@@ -294,6 +312,12 @@
           .devMainLayout {
               display: flex !important;
               flex-direction: column !important;
+              align-items: stretch !important;
+          }
+          .devLeftCol {
+              width: 100% !important;
+              max-width: 100% !important;
+              min-width: 0 !important;
           }
           .devSidebarCol {
               width: 100% !important;
@@ -304,6 +328,12 @@
           }
           .devProjectsGrid {
               grid-template-columns: 1fr !important;
+          }
+      }
+      @media (max-width: 768px) {
+          .devMainSection > .container {
+              padding-left: 16px !important;
+              padding-right: 16px !important;
           }
       }
     </style>
@@ -333,7 +363,7 @@
     
     $heroCoverUrl = $community->image 
         ? ((str_starts_with($community->image, 'http') || str_starts_with($community->image, '/')) ? $community->image : asset($community->image))
-        : asset('images/hero/slide-1.jpg');
+        : asset('images/hero/slide-1.webp');
 
     // Prepare short content with "Read More ↓" appended inline at the end of the text
     $rawShort = trim($community->short_content ?? '');
@@ -350,98 +380,7 @@
 @endphp
 
     <main style="min-height:100vh;background-color:#ffffff">
-        <!-- Header (100% Matching Dynamic Page) -->
-        <header class="GolfHeader-module__ZF_nIG__header">
-            <div class="container GolfHeader-module__ZF_nIG__headerContainer">
-                <a class="GolfHeader-module__ZF_nIG__logoLink" href="/">
-                    <img src="{{ asset('FS LOGO n FAVICON-06.svg') }}" alt="FS Real Estate Advisory" class="GolfHeader-module__ZF_nIG__logoImg" style="color:transparent; height: 50px; width: auto; max-height: 54px; object-fit: contain;"/>
-                </a>
-                <nav class="GolfHeader-module__ZF_nIG__nav">
-                    <ul class="GolfHeader-module__ZF_nIG__navList">
-                        <li class="GolfHeader-module__ZF_nIG__navItem"><a class="GolfHeader-module__ZF_nIG__navLink" href="/">HOME</a></li>
-                        <li class="GolfHeader-module__ZF_nIG__navItem">
-                            <a href="/projects" class="GolfHeader-module__ZF_nIG__navLink" style="display:inline-flex;align-items:center;gap:4px">
-                                PROJECTS
-                                @if($navProjects->isNotEmpty())
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
-                                @endif
-                            </a>
-                            @if($navProjects->isNotEmpty())
-                                <div class="GolfHeader-module__ZF_nIG__dropdownMenu">
-                                    @foreach($navProjects as $proj)
-                                        <a class="GolfHeader-module__ZF_nIG__dropdownItem" href="{{ $proj->url }}">{{ $proj->title }}</a>
-                                    @endforeach
-                                </div>
-                            @endif
-                        </li>
-                        @if($navCommercial->isNotEmpty())
-                            <li class="GolfHeader-module__ZF_nIG__navItem">
-                                <button type="button" class="GolfHeader-module__ZF_nIG__navLink" style="background:none;border:none;cursor:pointer">
-                                    COMMERCIAL
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
-                                </button>
-                                <div class="GolfHeader-module__ZF_nIG__dropdownMenu">
-                                    @foreach($navCommercial as $proj)
-                                        <a class="GolfHeader-module__ZF_nIG__dropdownItem" href="{{ $proj->url }}">{{ $proj->title }}</a>
-                                    @endforeach
-                                </div>
-                            </li>
-                        @endif
-                        <li class="GolfHeader-module__ZF_nIG__navItem"><a class="GolfHeader-module__ZF_nIG__navLink" href="/developers">DEVELOPERS</a></li>
-                        @if(!empty($commFaqs))
-                            <li class="GolfHeader-module__ZF_nIG__navItem"><a href="#faq" class="GolfHeader-module__ZF_nIG__navLink">FAQ</a></li>
-                        @endif
-                        <li class="GolfHeader-module__ZF_nIG__navItem"><a class="GolfHeader-module__ZF_nIG__navLink" href="/contact-us">CONTACT US</a></li>
-                    </ul>
-                </nav>
-                <button type="button" class="GolfHeader-module__ZF_nIG__mobileToggle" aria-label="Toggle navigation menu">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
-                </button>
-            </div>
-        </header>
-
-        <!-- Mobile Drawer -->
-        <div class="GolfHeader-module__ZF_nIG__mobileDrawer">
-            <button type="button" class="GolfHeader-module__ZF_nIG__mobileCloseBtn" aria-label="Close menu">
-                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
-            </button>
-            <ul class="GolfHeader-module__ZF_nIG__mobileNavList">
-                <li><a class="GolfHeader-module__ZF_nIG__mobileNavLink" href="/">Home</a></li>
-                <li>
-                    @if($navProjects->isNotEmpty())
-                        <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-                            <a href="/projects" class="GolfHeader-module__ZF_nIG__mobileNavLink" style="flex: 1;">Projects</a>
-                            <button type="button" class="GolfHeader-module__ZF_nIG__mobileNavLink" style="background: none; border: none; padding: 10px 14px; cursor: pointer;" onclick="const sl = this.parentElement.nextElementSibling; const isO = sl.style.display==='flex'; sl.style.display=isO?'none':'flex'; this.querySelector('svg').style.transform=isO?'none':'rotate(180deg)';">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" style="transform:none;transition:transform 0.2s"><path d="m6 9 6 6 6-6"></path></svg>
-                            </button>
-                        </div>
-                        <div class="mobileSubList" style="display: none; padding-left: 14px; flex-direction: column; gap: 8px; margin-top: 8px;">
-                            @foreach($navProjects as $proj)
-                                <a href="{{ $proj->url }}" class="mobileSubItem" style="color: rgba(255, 255, 255, 0.85); font-size: 14px; text-decoration: none; padding: 6px 0; display: block;">{{ $proj->title }}</a>
-                            @endforeach
-                        </div>
-                    @else
-                        <a href="/projects" class="GolfHeader-module__ZF_nIG__mobileNavLink">Projects</a>
-                    @endif
-                </li>
-                @if($navCommercial->isNotEmpty())
-                    <li>
-                        <button type="button" class="GolfHeader-module__ZF_nIG__mobileNavLink">Commercial<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" style="transform:none;transition:transform 0.2s"><path d="m6 9 6 6 6-6"></path></svg></button>
-                        <div class="mobileSubList" style="display: none; padding-left: 14px; flex-direction: column; gap: 8px; margin-top: 8px;">
-                            @foreach($navCommercial as $proj)
-                                <a href="{{ $proj->url }}" class="mobileSubItem" style="color: rgba(255, 255, 255, 0.85); font-size: 14px; text-decoration: none; padding: 6px 0; display: block;">{{ $proj->title }}</a>
-                            @endforeach
-                        </div>
-                    </li>
-                @endif
-                <li><a class="GolfHeader-module__ZF_nIG__mobileNavLink" href="/developers">Developers</a></li>
-                @if(!empty($commFaqs))
-                    <li><a href="#faq" class="GolfHeader-module__ZF_nIG__mobileNavLink">FAQ</a></li>
-                @endif
-                <li><a class="GolfHeader-module__ZF_nIG__mobileNavLink" href="/contact-us">Contact Us</a></li>
-                <li style="margin-top:12px"><button type="button" class="GolfHeader-module__ZF_nIG__listPropBtnMobile" onclick="if(window.openListModal){window.openListModal();}">LIST YOUR PROPERTY</button></li>
-            </ul>
-        </div>
+        @include('partials.header')
 
         <!-- 1. Hero Section: ONLY H1 & Tagline, Centered -->
         <section id="hero" class="devHeroSection" style="background-image: url('{{ $heroCoverUrl }}');">
@@ -455,7 +394,7 @@
         </section>
 
         <!-- 2. Main Top Layout: Left (Short Content + Project Cards + Long Content) | Right Dynamic Sticky Sidebar -->
-        <section style="padding: 55px 0 50px 0; background: #ffffff;">
+        <section class="devMainSection" style="padding: 55px 0 50px 0; background: #ffffff;">
             <div class="container" style="max-width: 1440px; margin: 0 auto; padding: 0 36px;">
                 <div class="devMainLayout">
                     
@@ -464,7 +403,7 @@
                         
                         <!-- Short Content with "Read More ↓" appended inline at the end of the text -->
                         @if(!empty($shortWithReadMore))
-                            <div style="margin-bottom: 35px;">
+                            <div style="margin-bottom: 35px; min-width: 0; max-width: 100%;">
                                 <div class="saimaDynamicContent devContentArea" style="font-size: 15.5px; line-height: 1.62; color: #374151;">
                                     {!! $shortWithReadMore !!}
                                 </div>
@@ -583,18 +522,25 @@
             })
             .then(r => r.json())
             .then(res => {
-                btn.innerText = 'SUBMITTED';
-                const s = document.getElementById('saimaFormSuccess');
-                if (s) {
-                    s.style.display = 'block';
-                    form.reset();
-                }
+                window.location.href = '/thank-you';
             })
             .catch(() => {
                 btn.innerText = origText;
                 btn.disabled = false;
                 alert('Thank you! Your request has been received.');
             });
+        });
+    </script>
+    <script>
+        document.querySelectorAll('.devContentArea table').forEach(function (tbl) {
+            if (tbl.parentElement && tbl.parentElement.classList.contains('devTableWrap')) return;
+            var wrap = document.createElement('div');
+            wrap.className = 'devTableWrap';
+            wrap.setAttribute('tabindex', '0');
+            wrap.setAttribute('role', 'region');
+            wrap.setAttribute('aria-label', 'Data table');
+            tbl.parentNode.insertBefore(wrap, tbl);
+            wrap.appendChild(tbl);
         });
     </script>
     @include('partials.mobile-sticky-bar')

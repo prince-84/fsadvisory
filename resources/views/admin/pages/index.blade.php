@@ -691,7 +691,7 @@
                                             </label>
                                             <div style="display:flex; gap:10px; align-items:center; background:#ffffff; border:1px solid #d1d5db; padding:6px 10px; border-radius:6px;">
                                                 <div style="width:58px; height:38px; border-radius:5px; overflow:hidden; border:1px solid #BFA16A; flex-shrink:0; background:#f3f4f6;">
-                                                    <img id="heroImagePreview" src="{{ asset('images/hero/slide-1.jpg') }}" alt="Preview" style="width:100%; height:100%; object-fit:cover; display:block;">
+                                                    <img id="heroImagePreview" src="{{ asset('images/hero/slide-1.webp') }}" alt="Preview" style="width:100%; height:100%; object-fit:cover; display:block;">
                                                 </div>
                                                 <div style="flex:1; display:flex; flex-direction:column; gap:4px; min-width:0;">
                                                     <div style="display:flex; gap:6px; align-items:center;">
@@ -699,9 +699,9 @@
                                                         <button type="button" onclick="document.getElementById('heroFileInput').click()" class="adm-btn adm-btn-secondary" style="padding:4px 9px; font-size:11.5px; font-weight:600; white-space:nowrap; background:#faf8f5; border:1px solid #BFA16A; color:#BFA16A;">
                                                              Upload Image
                                                         </button>
-                                                        <input type="text" id="heroBgImageInput" name="hero_bg_image" class="adm-input" placeholder="/images/hero/slide-1.jpg" value="" style="font-size:12px; padding:4px 8px; height:auto;" oninput="updateHeroPreviewFromUrl(this.value)">
+                                                        <input type="text" id="heroBgImageInput" name="hero_bg_image" class="adm-input" placeholder="/images/hero/slide-1.webp" value="" style="font-size:12px; padding:4px 8px; height:auto;" oninput="updateHeroPreviewFromUrl(this.value)">
                                                     </div>
-                                                    <span id="heroFileNameHint" style="font-size:11px; color:#6b7280; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">Default: /images/hero/slide-1.jpg</span>
+                                                    <span id="heroFileNameHint" style="font-size:11px; color:#6b7280; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">Default: /images/hero/slide-1.webp</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -831,7 +831,7 @@
                                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
                                         <div>
                                             <label class="adm-label" for="aboutVideoPosterInput" style="font-weight:600; font-size:12.5px;">Video Poster Image URL</label>
-                                            <input type="text" id="aboutVideoPosterInput" name="about_video_poster" class="adm-input" placeholder="/images/golf-estates/video-poster.jpg" value="" style="font-size:12.5px;">
+                                            <input type="text" id="aboutVideoPosterInput" name="about_video_poster" class="adm-input" placeholder="/images/golf-estates/video-poster.webp" value="" style="font-size:12.5px;">
                                         </div>
                                         <div>
                                             <label class="adm-label" for="aboutVideoSrcInput" style="font-weight:600; font-size:12.5px;">Video File / Stream URL (.mp4)</label>

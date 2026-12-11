@@ -565,13 +565,19 @@
 
     {{-- Two-Column Layout with Sticky Sidebar --}}
     <style>
-html, body { overflow-x: clip !important; }
+html, body { overflow-x: clip !important; max-width: 100%; }
 .fsProjectGrid { display: flex; align-items: flex-start; gap: 36px; position: relative; }
-.fsProjectMainCol { flex: 1; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.fsProjectMainCol { flex: 1; display: flex; flex-direction: column; gap: 24px; min-width: 0; max-width: 100%; }
 .fsProjectSidebarCol { width: 380px; flex-shrink: 0; position: -webkit-sticky; position: sticky; top: 85px; display: flex; flex-direction: column; gap: 18px; z-index: 20; }
+.fsTableWrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 20px 0; }
+.fsTableWrap table { margin-top: 0 !important; margin-bottom: 0 !important; }
 @media (max-width: 991px) {
-  .fsProjectGrid { display: flex !important; flex-direction: column !important; }
+  .fsProjectGrid { display: flex !important; flex-direction: column !important; align-items: stretch !important; }
+  .fsProjectMainCol { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
   .fsProjectSidebarCol { width: 100% !important; margin-top: 35px !important; position: static !important; max-height: none !important; overflow-y: visible !important; }
+}
+@media (max-width: 768px) {
+  #projectMainSection > .container { padding-left: 16px !important; padding-right: 16px !important; }
 }
 </style>
     @if($projMainColSections->isNotEmpty())
@@ -779,15 +785,18 @@ html, body { overflow-x: clip !important; }
 
     @if($dynMainSections->isNotEmpty())
         <style>
-            html, body { overflow-x: clip !important; }
+            html, body { overflow-x: clip !important; max-width: 100%; }
             .fsDynMainWrapper { padding: 35px 0 30px 0; background: #ffffff; }
             .fsDynContainer { max-width: 1440px; margin: 0 auto; padding: 0 36px; }
             .fsDynGrid { display: flex; align-items: flex-start; gap: 36px; position: relative; }
-            .fsDynContentCol { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+            .fsDynContentCol { flex: 1; min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 24px; }
             .fsDynSidebarCol { width: 380px; flex-shrink: 0; position: -webkit-sticky; position: sticky; top: 85px; display: flex; flex-direction: column; gap: 18px; z-index: 20; }
+            .fsTableWrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 20px 0; }
+            .fsTableWrap table { margin-top: 0 !important; margin-bottom: 0 !important; }
             @media (max-width: 991px) {
-                .fsDynContainer { padding: 0 20px; }
-                .fsDynGrid { display: flex !important; flex-direction: column !important; gap: 36px; }
+                .fsDynContainer { padding: 0 16px; }
+                .fsDynGrid { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 36px; }
+                .fsDynContentCol { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
                 .fsDynSidebarCol { width: 100% !important; margin-top: 20px !important; position: static !important; max-height: none !important; overflow-y: visible !important; }
             }
         </style>
@@ -959,7 +968,7 @@ html, body { overflow-x: clip !important; }
         </section>
         @endif
     @elseif($sec->section_key === 'landmarks')
-        <section class="GolfLandmarks-module__N9ZsyW__landmarksSection"><div class="container"><div class="GolfLandmarks-module__N9ZsyW__header"><h2 class="GolfLandmarks-module__N9ZsyW__title">Nearby Landmarks</h2></div><div class="GolfLandmarks-module__N9ZsyW__landmarksGrid"><div class="GolfLandmarks-module__N9ZsyW__card"><div class="GolfLandmarks-module__N9ZsyW__imgWrapper"><img alt="Ferrari World Abu Dhabi" class="GolfLandmarks-module__N9ZsyW__cardImg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="100vw" src="/images/golf-estates/landmark-ferrari.jpg"/></div><div class="GolfLandmarks-module__N9ZsyW__cardContent"><h3 class="GolfLandmarks-module__N9ZsyW__landmarkTitle">Ferrari World Abu Dhabi</h3><p class="GolfLandmarks-module__N9ZsyW__landmarkTime">42 Mins</p></div></div><div class="GolfLandmarks-module__N9ZsyW__card"><div class="GolfLandmarks-module__N9ZsyW__imgWrapper"><img alt="Zayed International Airport" class="GolfLandmarks-module__N9ZsyW__cardImg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="100vw" src="/images/golf-estates/landmark-airport.jpg"/></div><div class="GolfLandmarks-module__N9ZsyW__cardContent"><h3 class="GolfLandmarks-module__N9ZsyW__landmarkTitle">Zayed International Airport</h3><p class="GolfLandmarks-module__N9ZsyW__landmarkTime">25 Mins</p></div></div><div class="GolfLandmarks-module__N9ZsyW__card"><div class="GolfLandmarks-module__N9ZsyW__imgWrapper"><img alt="Louvre Abu Dhabi" class="GolfLandmarks-module__N9ZsyW__cardImg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="100vw" src="/images/golf-estates/landmark-louvre.jpg"/></div><div class="GolfLandmarks-module__N9ZsyW__cardContent"><h3 class="GolfLandmarks-module__N9ZsyW__landmarkTitle">Louvre Abu Dhabi</h3><p class="GolfLandmarks-module__N9ZsyW__landmarkTime">34 Mins</p></div></div></div></div></section>
+        <section class="GolfLandmarks-module__N9ZsyW__landmarksSection"><div class="container"><div class="GolfLandmarks-module__N9ZsyW__header"><h2 class="GolfLandmarks-module__N9ZsyW__title">Nearby Landmarks</h2></div><div class="GolfLandmarks-module__N9ZsyW__landmarksGrid"><div class="GolfLandmarks-module__N9ZsyW__card"><div class="GolfLandmarks-module__N9ZsyW__imgWrapper"><img alt="Ferrari World Abu Dhabi" class="GolfLandmarks-module__N9ZsyW__cardImg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="100vw" src="/images/golf-estates/landmark-ferrari.webp"/></div><div class="GolfLandmarks-module__N9ZsyW__cardContent"><h3 class="GolfLandmarks-module__N9ZsyW__landmarkTitle">Ferrari World Abu Dhabi</h3><p class="GolfLandmarks-module__N9ZsyW__landmarkTime">42 Mins</p></div></div><div class="GolfLandmarks-module__N9ZsyW__card"><div class="GolfLandmarks-module__N9ZsyW__imgWrapper"><img alt="Zayed International Airport" class="GolfLandmarks-module__N9ZsyW__cardImg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="100vw" src="/images/golf-estates/landmark-airport.webp"/></div><div class="GolfLandmarks-module__N9ZsyW__cardContent"><h3 class="GolfLandmarks-module__N9ZsyW__landmarkTitle">Zayed International Airport</h3><p class="GolfLandmarks-module__N9ZsyW__landmarkTime">25 Mins</p></div></div><div class="GolfLandmarks-module__N9ZsyW__card"><div class="GolfLandmarks-module__N9ZsyW__imgWrapper"><img alt="Louvre Abu Dhabi" class="GolfLandmarks-module__N9ZsyW__cardImg" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" sizes="100vw" src="/images/golf-estates/landmark-louvre.webp"/></div><div class="GolfLandmarks-module__N9ZsyW__cardContent"><h3 class="GolfLandmarks-module__N9ZsyW__landmarkTitle">Louvre Abu Dhabi</h3><p class="GolfLandmarks-module__N9ZsyW__landmarkTime">34 Mins</p></div></div></div></div></section>
     @elseif($sec->section_key === 'faq')
         @include('partials.faq', ['page' => $page, 'slug' => $page->slug, 'customSubtitle' => ''])
     @elseif($sec->section_key === 'contact')
@@ -1050,11 +1059,15 @@ html, body { overflow-x: clip !important; }
         formData.append("form_identifier", "project_list_modal");
         formData.append("activity_description", "List Your Property Modal Submission");
         try {
-            await fetch("/api/leads", {
+            const resp = await fetch("/api/leads", {
                 method: "POST",
                 body: formData,
                 headers: { "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") || "" }
             });
+            if (resp.ok) {
+                window.location.href = "/thank-you";
+                return;
+            }
         } catch(err){}
         f.style.display = "none";
         document.getElementById("modalSuccessBox").style.display = "block";
@@ -1066,6 +1079,18 @@ html, body { overflow-x: clip !important; }
             submitBtn.disabled = false;
             submitBtn.textContent = "SUBMIT PROPERTY";
         }, 3000);
+    });
+    </script>
+    <script>
+    document.querySelectorAll('.saimaDynamicContent table, .saimaLongContentBody table, .saimaArticleContent table, .pageArticleSection table').forEach(function (tbl) {
+        if (tbl.parentElement && tbl.parentElement.classList.contains('fsTableWrap')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'fsTableWrap';
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', 'Data table');
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
     });
     </script>
     @include('partials.mobile-sticky-bar')

@@ -586,7 +586,7 @@
                                     <div style="margin-bottom: 8px;">
                                         <input type="file" name="section_files[hero][bg_image]" accept="image/*" class="adm-input" onchange="previewAddImage(this, 'preview_add_hero_img', 'input_add_hero_img')">
                                     </div>
-                                    <input type="text" name="sections[hero][bg_image]" id="input_add_hero_img" value="" class="adm-input" placeholder="Or enter image path / URL (e.g. /images/hero/slide-1.jpg)" oninput="document.getElementById('preview_add_hero_img').src = this.value || '/images/placeholder.svg'">
+                                    <input type="text" name="sections[hero][bg_image]" id="input_add_hero_img" value="" class="adm-input" placeholder="Or enter image path / URL (e.g. /images/hero/slide-1.webp)" oninput="document.getElementById('preview_add_hero_img').src = this.value || '/images/placeholder.svg'">
                                     <div class="adm-help" style="color: #BFA16A; font-weight: 600;">✓ Hero banner image will automatically sync with the property card.</div>
                                 </div>
                             </div>
@@ -1779,7 +1779,7 @@
 
         document.getElementById('edit_image').value = project.image || '';
         document.getElementById('edit_status').value = project.status || (project.is_active ? 'publish' : 'draft');
-        document.getElementById('edit_preview_img').src = project.image || '/images/communities/wadeem-gardens.png';
+        document.getElementById('edit_preview_img').src = project.image || '/images/communities/wadeem-gardens.webp';
 
         const showInProjEl = document.getElementById('edit_show_in_projects');
         if (showInProjEl) {

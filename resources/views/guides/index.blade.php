@@ -18,7 +18,7 @@
     $rawHeroBg = trim((string) ($heroData['bg_image'] ?? ''));
     $guideHeroBg = $rawHeroBg !== ''
         ? ((str_starts_with($rawHeroBg, 'http') || str_starts_with($rawHeroBg, '/')) ? $rawHeroBg : asset($rawHeroBg))
-        : asset('images/Hudayriyat-Island---Marsana-East-Beach---Sign---Sunset-2.jpg');
+        : asset('images/Hudayriyat-Island---Marsana-East-Beach---Sign---Sunset-2.webp');
 
     $commSec = $page?->sections?->firstWhere('section_key', 'communities');
     $commData = $commSec ? ($commSec->content ?? []) : [];
@@ -87,7 +87,7 @@
     $totalGuides = $guides->count();
     $featuredGuide = $guides->first();
     $featuredTitle = $featuredGuide ? $featuredGuide->title : 'Karachi Property Complete Guide';
-    $featuredImg = asset('images/hudayriyat-overview.jpg');
+    $featuredImg = asset('images/hudayriyat-overview.webp');
     $featuredExcerpt = '';
 
     if ($featuredGuide && $featuredGuide->page) {
@@ -121,7 +121,7 @@
         min-height: 360px;
         display: flex;
         align-items: center;
-        background-image: url('{{ asset('images/Hudayriyat-Island---Marsana-East-Beach---Sign---Sunset-2.jpg') }}');
+        background-image: url('{{ asset('images/Hudayriyat-Island---Marsana-East-Beach---Sign---Sunset-2.webp') }}');
         background-size: cover;
         background-position: center;
         padding: 120px 0 64px 0;
@@ -700,6 +700,10 @@
     .guideCmsRichContent a:hover { color: #aa8d58 !important; }
     .guideCmsRichContent blockquote { border-left: 3px solid #BFA16A; padding: 10px 16px; margin: 18px 0; background: #f8fafc; color: #475569; font-style: italic; }
     .guideCmsRichContent img { max-width: 100%; height: auto; border-radius: 10px; margin: 18px 0; display: block; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); }
+    html, body { max-width: 100%; overflow-x: clip; }
+    .guideCmsRichContent { max-width: 100%; min-width: 0; overflow-wrap: break-word; }
+    .guideTableWrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 22px 0; }
+    .guideTableWrap table { margin-top: 0 !important; margin-bottom: 0 !important; }
     .guideCmsRichContent table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 14px; background: #ffffff; border: 1px solid #e5e7eb; }
     .guideCmsRichContent th,
     .guideCmsRichContent td { border: 1px solid #e5e7eb; padding: 11px 14px; text-align: left; vertical-align: top; }
@@ -775,7 +779,7 @@
             @foreach($catalogGuides as $g)
                 @php
                     $gHref = url('/guide/' . ltrim($g->slug, '/'));
-                    $gImg = asset('images/hudayriyat-overview.jpg');
+                    $gImg = asset('images/hudayriyat-overview.webp');
                     $gTitle = $g->title;
                     $gSub = 'FS Advisory Guide';
                     if ($g->page) {
@@ -1184,7 +1188,19 @@ function selectGuideTopic(catKey) {
     }
 }
 
-document.addEventListener('DOMContentLoaded', renderGuideCardsState);
+document.addEventListener('DOMContentLoaded', function () {
+    renderGuideCardsState();
+    document.querySelectorAll('.guideCmsRichContent table').forEach(function (tbl) {
+        if (tbl.parentElement && tbl.parentElement.classList.contains('guideTableWrap')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'guideTableWrap';
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('aria-label', 'Data table');
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+    });
+});
 </script>
 @endsection
 

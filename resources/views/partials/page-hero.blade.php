@@ -1,7 +1,7 @@
 @php
     $heroBgImg = page_section('hero', 'bg_image', '', $page->slug);
     if (empty($heroBgImg) || $heroBgImg === '/hero.png') {
-        $heroBgImg = '/images/hero/slide-1.jpg';
+        $heroBgImg = '/images/hero/slide-1.webp';
     }
     $heroBgUrl = (str_starts_with($heroBgImg, 'http') || str_starts_with($heroBgImg, '/')) ? $heroBgImg : asset($heroBgImg);
     $heroTitleRaw = page_section('hero', 'title', $page->title, $page->slug);

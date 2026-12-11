@@ -422,15 +422,7 @@ document.addEventListener('DOMContentLoaded', function() {
             })
             .then(res => res.json())
             .then(resData => {
-                if (btn) {
-                    btn.textContent = originalText;
-                    btn.disabled = false;
-                }
-                if (successMsg) successMsg.style.display = 'block';
-                form.reset();
-                setTimeout(() => {
-                    if (successMsg) successMsg.style.display = 'none';
-                }, 6000);
+                window.location.href = '/thank-you';
             })
             .catch(err => {
                 if (btn) {

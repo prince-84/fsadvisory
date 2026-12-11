@@ -1,5 +1,5 @@
 @php
-$dbImage = page_section('overview_location', 'image', '/images/Saima-overview.jpg');
+$dbImage = page_section('overview_location', 'image', '/images/Saima-overview.webp');
 if ($dbImage && !str_starts_with($dbImage, 'http') && !str_starts_with($dbImage, '/')) {
     $dbImage = asset($dbImage);
 }

@@ -376,7 +376,7 @@
     if (mobileToggle && mobileDrawer) {
       mobileToggle.addEventListener('click', function(e) {
         e.preventDefault();
-        mobileDrawer.classList.add('mobileDrawerOpen');
+        mobileDrawer.classList.add('mobileDrawerOpen', 'GolfHeader-module__ZF_nIG__mobileDrawerOpen');
 
         // Ensure submenus start completely closed when drawer opens (pehle jesa clean look)
         var allSubmenus = mobileDrawer.querySelectorAll('.mobileSubList, div[class*="mobileSubList"], #mobileProjectsSubmenu, #mobileCommercialSubmenu');
@@ -396,7 +396,7 @@
 
     function closeMobile() {
       if (mobileDrawer) {
-        mobileDrawer.classList.remove('mobileDrawerOpen');
+        mobileDrawer.classList.remove('mobileDrawerOpen', 'GolfHeader-module__ZF_nIG__mobileDrawerOpen');
       }
       if (mobileOverlay) mobileOverlay.style.display = 'none';
       document.body.style.overflow = '';
@@ -671,17 +671,7 @@
         })
         .then(function(res) { return res.json(); })
         .then(function(data) {
-          if (submitBtn) {
-            submitBtn.style.backgroundColor = '#2e7d32';
-            submitBtn.innerText = 'Request Sent!';
-          }
-          var successMsg = document.createElement('div');
-          successMsg.style.color = '#2e7d32';
-          successMsg.style.fontSize = '14px';
-          successMsg.style.marginTop = '10px';
-          successMsg.innerText = 'Thank you! An advisor will contact you shortly.';
-          form.appendChild(successMsg);
-          form.reset();
+          window.location.href = '/thank-you';
         })
         .catch(function(err) {
           if (submitBtn) {

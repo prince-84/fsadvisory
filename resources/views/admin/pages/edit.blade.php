@@ -832,7 +832,7 @@
                                 <div class="adm-file-row">
                                     <input type="file" name="section_files[hero][bg_image]" accept="image/*" class="adm-file-input" onchange="previewItemImage(this)">
                                 </div>
-                                <input type="text" name="sections[hero][bg_image]" value="{{ $hContent['bg_image'] ?? '' }}" class="adm-input" placeholder="Or enter image path / URL (e.g. /images/hero/slide-1.jpg)">
+                                <input type="text" name="sections[hero][bg_image]" value="{{ $hContent['bg_image'] ?? '' }}" class="adm-input" placeholder="Or enter image path / URL (e.g. /images/hero/slide-1.webp)">
                                 <div class="adm-help" style="color: #BFA16A; font-weight: 600;">✓ Hero banner image will automatically sync with the property card.</div>
                             </div>
                         </div>
@@ -1453,7 +1453,7 @@
                             <div class="adm-repeater-list" id="repeater_payments_items">
                                 @foreach(($sContent['items'] ?? []) as $idx => $pay)
                                     @php
-                                        $iconSrc = $pay['icon'] ?? '/images/payments/card.png';
+                                        $iconSrc = $pay['icon'] ?? '/images/payments/card.webp';
                                         if ($iconSrc && !str_starts_with($iconSrc, 'http') && !str_starts_with($iconSrc, '/')) {
                                             $iconSrc = asset($iconSrc);
                                         }
@@ -2717,7 +2717,7 @@
                                                 </div>
                                                 <div style="flex: 1;">
                                                     <label class="adm-label" style="font-size: 11px; margin-bottom: 2px;">Blueprint Image URL / Path</label>
-                                                    <input type="text" name="sections[floor_plans][items][{{ $fIdx }}][image]" id="input_floor_{{ $fIdx }}" value="{{ $plan['image'] ?? '' }}" class="adm-input" placeholder="/images/nawayef-park-views/asset_48.png" oninput="document.getElementById('preview_floor_{{ $fIdx }}').src = this.value">
+                                                    <input type="text" name="sections[floor_plans][items][{{ $fIdx }}][image]" id="input_floor_{{ $fIdx }}" value="{{ $plan['image'] ?? '' }}" class="adm-input" placeholder="/images/nawayef-park-views/asset_48.webp" oninput="document.getElementById('preview_floor_{{ $fIdx }}').src = this.value">
                                                     <label class="adm-label" style="font-size: 11px; margin-top: 8px; margin-bottom: 2px;">Or Upload New Blueprint Image</label>
                                                     <input type="file" name="section_files[floor_plans][items][{{ $fIdx }}][image]" class="adm-input" accept="image/*" onchange="previewUploadedImage(this, 'preview_floor_{{ $fIdx }}', 'input_floor_{{ $fIdx }}')">
                                                 </div>
@@ -3073,10 +3073,10 @@
                         </div>
                         @php
                             $payMethods = $sContent['items'] ?? [
-                                ['name' => 'Card', 'icon' => '/images/payments/card.png'],
-                                ['name' => 'Cheque', 'icon' => '/images/payments/cheque.png'],
-                                ['name' => 'Cash', 'icon' => '/images/payments/cash.png'],
-                                ['name' => 'Bitcoin', 'icon' => '/images/payments/bitcoin.png'],
+                                ['name' => 'Card', 'icon' => '/images/payments/card.webp'],
+                                ['name' => 'Cheque', 'icon' => '/images/payments/cheque.webp'],
+                                ['name' => 'Cash', 'icon' => '/images/payments/cash.webp'],
+                                ['name' => 'Bitcoin', 'icon' => '/images/payments/bitcoin.webp'],
                             ];
                         @endphp
                         <div class="adm-grid-2-col" style="margin-top: 16px;">
@@ -4668,12 +4668,12 @@
                 <div class="adm-field" style="margin-bottom:0;">
                     <label class="adm-label">Icon / Image (Change Icon / Upload)</label>
                     <div class="adm-img-box">
-                        <img src="/images/payments/card.png" class="adm-img-thumb-icon" alt="Icon">
+                        <img src="/images/payments/card.webp" class="adm-img-thumb-icon" alt="Icon">
                         <div class="adm-img-controls">
                             <div class="adm-file-row">
                                 <input type="file" name="section_files[payment_methods][items][${newId}][icon]" accept="image/*" class="adm-file-input" onchange="previewItemImage(this)">
                             </div>
-                            <input type="text" name="sections[payment_methods][items][${newId}][icon]" value="/images/payments/card.png" class="adm-input" placeholder="Or enter icon path / URL">
+                            <input type="text" name="sections[payment_methods][items][${newId}][icon]" value="/images/payments/card.webp" class="adm-input" placeholder="Or enter icon path / URL">
                         </div>
                     </div>
                 </div>
@@ -5834,7 +5834,7 @@
                     </div>
                     <div style="flex: 1;">
                         <label class="adm-label" style="font-size: 11px; margin-bottom: 2px;">Blueprint Image URL / Path</label>
-                        <input type="text" name="sections[floor_plans][items][${newIdx}][image]" id="input_floor_${newIdx}" value="" class="adm-input" placeholder="/images/nawayef-park-views/asset_48.png" oninput="document.getElementById('preview_floor_${newIdx}').src = this.value">
+                        <input type="text" name="sections[floor_plans][items][${newIdx}][image]" id="input_floor_${newIdx}" value="" class="adm-input" placeholder="/images/nawayef-park-views/asset_48.webp" oninput="document.getElementById('preview_floor_${newIdx}').src = this.value">
                         <label class="adm-label" style="font-size: 11px; margin-top: 8px; margin-bottom: 2px;">Or Upload New Blueprint Image</label>
                         <input type="file" name="section_files[floor_plans][items][${newIdx}][image]" class="adm-input" accept="image/*" onchange="previewUploadedImage(this, 'preview_floor_${newIdx}', 'input_floor_${newIdx}')">
                     </div>

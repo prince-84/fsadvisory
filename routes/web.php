@@ -555,12 +555,17 @@ Route::get('/guide/{slug}', function ($slug) {
     return view('dynamic-page', compact('page', 'allSections', 'guide'));
 })->where('slug', '^[a-zA-Z0-9_\-\/% ]+$')->name('guides.public.show');
 
+// Dedicated Thank You Page (noindex for GA4 lead conversion tracking)
+Route::get('/thank-you', function () {
+    return response()->view('thank-you')->header('X-Robots-Tag', 'noindex, nofollow');
+})->name('thank-you');
+
 // Dynamic Public Page Catch-All Route for created pages & blogs
 Route::get('/{slug}', function ($slug) {
     $cleanSlug = ltrim(urldecode($slug), '/');
 
     // Never intercept reserved routes
-    if (in_array($cleanSlug, ['admin', 'project', 'city', 'area', 'blogs', 'blog', 'guide', 'guides'], true)
+    if (in_array($cleanSlug, ['admin', 'project', 'city', 'area', 'blogs', 'blog', 'guide', 'guides', 'thank-you'], true)
         || str_starts_with($cleanSlug, 'admin/')
         || str_starts_with($cleanSlug, 'project/')
         || str_starts_with($cleanSlug, 'city/')

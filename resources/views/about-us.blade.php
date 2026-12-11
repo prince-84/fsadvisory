@@ -335,7 +335,7 @@
         submitBtn.textContent = 'SENDING...';
 
         try {
-            await fetch('/api/leads', {
+            const resp = await fetch('/api/leads', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -360,6 +360,10 @@
                 })
             });
 
+            if (resp.ok) {
+                window.location.href = '/thank-you';
+                return;
+            }
             aboutForm.style.display = 'none';
             document.getElementById('aboutPageSuccessBox').style.display = 'flex';
         } catch (err) {

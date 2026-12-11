@@ -229,6 +229,10 @@
                         body: formData
                     });
 
+                    if (resp.ok) {
+                        window.location.href = '/thank-you';
+                        return;
+                    }
                     advisorForm.style.display = 'none';
                     document.getElementById('advisorSuccessBox').style.display = 'block';
 

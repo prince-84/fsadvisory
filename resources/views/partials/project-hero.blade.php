@@ -1,7 +1,7 @@
 @php
     $heroBgImg = page_section('hero', 'bg_image', '', $page->slug);
     if (empty($heroBgImg) || $heroBgImg === '/hero.png') {
-        $heroBgImg = !empty($project?->image) ? $project->image : '/images/hero/slide-1.jpg';
+        $heroBgImg = !empty($project?->image) ? $project->image : '/images/hero/slide-1.webp';
     }
     $heroBgUrl = (str_starts_with($heroBgImg, 'http') || str_starts_with($heroBgImg, '/')) ? $heroBgImg : asset($heroBgImg);
     $heroTitleRaw = page_section('hero', 'title', $page->title, $page->slug);
@@ -522,18 +522,8 @@ async function handleHeroConsultSubmit(e) {
         });
 
         if (response.ok) {
-            form.reset();
-            if (btn) btn.style.display = 'none';
-            if (successMsg) successMsg.style.display = 'block';
-            setTimeout(() => {
-                closeHeroConsultModal();
-                if (btn) {
-                    btn.disabled = false;
-                    btn.textContent = 'REQUEST NOW';
-                    btn.style.display = 'block';
-                }
-                if (successMsg) successMsg.style.display = 'none';
-            }, 3000);
+            window.location.href = '/thank-you';
+            return;
         } else {
             alert('There was a problem submitting your request. Please try again or contact us directly on WhatsApp.');
             if (btn) {

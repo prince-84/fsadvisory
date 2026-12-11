@@ -377,7 +377,7 @@
             }
 
             try {
-                await fetch("/api/leads", {
+                const resp = await fetch("/api/leads", {
                     method: "POST",
                     headers: {
                         "Accept": "application/json",
@@ -386,6 +386,10 @@
                     body: formData
                 });
 
+                if (resp.ok) {
+                    window.location.href = "/thank-you";
+                    return;
+                }
                 regForm.style.display = "none";
                 const successBox = document.getElementById("fsMobileStickySuccessBox");
                 if (successBox) successBox.style.display = "block";
@@ -407,6 +411,79 @@
                 if (successBox) successBox.style.display = "block";
             }
         });
+    });
+
+    function initFsStackedTables() {
+        var selectors = [
+            '.devContentArea table',
+            '.saimaDynamicContent table',
+            '.saimaLongContentBody table',
+            '.saimaArticleContent table',
+            '.pageArticleSection table',
+            '.guideCmsRichContent table',
+            '.blogArticleContent table',
+            '.overviewSection table',
+            '.investmentSection table',
+            '.articleSection table'
+        ].join(', ');
+
+        document.querySelectorAll(selectors).forEach(function (tbl) {
+            if (tbl.classList.contains('fs-stacked-table') || tbl.closest('.no-stack, .adm-table-wrap')) return;
+            var hasSpan = tbl.querySelector('td[colspan], th[colspan], td[rowspan], th[rowspan]');
+            if (hasSpan) return;
+
+            var headers = [];
+            var theadRows = tbl.querySelectorAll('thead tr');
+            if (theadRows.length > 0) {
+                var lastHead = theadRows[theadRows.length - 1];
+                lastHead.querySelectorAll('th, td').forEach(function (cell) {
+                    headers.push((cell.textContent || '').replace(/\s+/g, ' ').trim());
+                });
+            } else {
+                var firstRow = tbl.querySelector('tbody tr, tr');
+                if (firstRow) {
+                    var thCells = firstRow.querySelectorAll('th');
+                    var allCells = firstRow.querySelectorAll('th, td');
+                    if (thCells.length > 0 && thCells.length === allCells.length) {
+                        allCells.forEach(function (cell) {
+                            headers.push((cell.textContent || '').replace(/\s+/g, ' ').trim());
+                        });
+                        firstRow.classList.add('fs-table-header-row');
+                    } else if (allCells.length >= 2 && tbl.querySelectorAll('tbody tr, tr').length >= 2) {
+                        allCells.forEach(function (cell) {
+                            headers.push((cell.textContent || '').replace(/\s+/g, ' ').trim());
+                        });
+                        firstRow.classList.add('fs-table-header-row');
+                    }
+                }
+            }
+
+            if (headers.length < 2) return;
+
+            tbl.querySelectorAll('tbody tr, :scope > tr').forEach(function (row) {
+                if (row.closest('thead') || row.classList.contains('fs-table-header-row')) return;
+                row.querySelectorAll('td, th').forEach(function (cell, idx) {
+                    cell.setAttribute('data-label', headers[idx] || '');
+                });
+            });
+
+            tbl.classList.add('fs-stacked-table');
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFsStackedTables);
+    } else {
+        initFsStackedTables();
+    }
+
+    document.querySelectorAll('img:not([loading])').forEach(function (img) {
+        if (!img.closest('header, .hero, .devHeroSection')) {
+            img.setAttribute('loading', 'lazy');
+        }
+        if (!img.hasAttribute('decoding')) {
+            img.setAttribute('decoding', 'async');
+        }
     });
 })();
 </script>

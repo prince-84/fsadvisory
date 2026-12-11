@@ -131,12 +131,12 @@
 <!-- Mobile Navigation Drawer -->
 <aside id="mobileDrawer" class="mobileDrawer">
     <!-- Top Header inside Drawer: Logo on Left + Close X on Right -->
-    <div class="mobileDrawerHeader" style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 10px; width: 100%; box-sizing: border-box; padding-right: 6px;">
-        <a href="/" style="display: flex; align-items: center; text-decoration: none;">
-            <img src="{{ asset('FS LOGO n FAVICON-08.svg') }}" alt="FS Real Estate Advisory" style="height: 38px; width: auto; object-fit: contain;">
+    <div class="mobileDrawerHeader" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; position: sticky; top: 0; background: #0d1527; z-index: 5; padding: 2px 14px 16px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 10px; width: 100%; max-width: 100%; box-sizing: border-box;">
+        <a href="/" style="display: flex; align-items: center; text-decoration: none; min-width: 0; flex: 1;">
+            <img src="{{ asset('FS LOGO n FAVICON-08.svg') }}" alt="FS Real Estate Advisory" style="height: 32px; width: auto; max-width: 155px; object-fit: contain; object-position: left;">
         </a>
-        <button type="button" id="mobileDrawerClose" class="mobileCloseBtn" aria-label="Close menu" style="width: 36px; height: 36px; min-width: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.15); display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.25); cursor: pointer; flex-shrink: 0; margin-right: 10px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke: #ffffff !important;">
+        <button type="button" id="mobileDrawerClose" class="mobileCloseBtn" aria-label="Close menu" style="width: 34px; height: 34px; min-width: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.15); display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255, 255, 255, 0.25); cursor: pointer; flex-shrink: 0; margin-right: 0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="stroke: #ffffff !important;">
                 <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
         </button>
@@ -365,12 +365,14 @@
     const openMenu = () => {
         mobileDrawer?.classList.add('mobileDrawerOpen');
         mobileBackdrop?.classList.add('mobileDrawerOverlayActive');
+        document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
     };
 
     const closeMenu = () => {
         mobileDrawer?.classList.remove('mobileDrawerOpen');
         mobileBackdrop?.classList.remove('mobileDrawerOverlayActive');
+        document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
     };
 
@@ -573,8 +575,11 @@
     .logoLink {
         margin-right: 14px !important;
     }
-    .logoImg {
+    .logoImg,
+    #siteHeader .logoImg,
+    header#siteHeader a.logoLink img.logoImg {
         height: 40px !important;
+        max-height: 40px !important;
     }
     .navList {
         gap: 11px !important;
@@ -611,7 +616,7 @@
 /* 1. Prevent Horizontal Scroll on Mobile under Navbar */
 html, body {
     max-width: 100% !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
 }
 
 /* 2. Desktop Safety: NEVER show mobile drawer or backdrop on screens >= 1025px */
@@ -642,7 +647,8 @@ html, body {
     height: 100vh !important;
     height: 100dvh !important;
     background: #0d1527 !important;
-    padding: 24px 20px !important;
+    padding: 20px 18px !important;
+    box-sizing: border-box !important;
     display: flex !important;
     flex-direction: column !important;
     gap: 16px !important;
@@ -704,8 +710,11 @@ html, body {
 }
 
 #mobileDrawerClose {
-    margin-right: 10px !important;
+    margin-right: 0 !important;
     flex-shrink: 0 !important;
+}
+#mobileDrawer .mobileNavList {
+    flex: 1 0 auto !important;
 }
 
 #mobileDrawerClose svg {

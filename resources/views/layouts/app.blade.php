@@ -17,7 +17,7 @@
     $pageMetaTitle = $sectionTitle ?: ($activePage?->meta_title ?: ($siteDefaultTitle ?: 'FS Real Estate Advisory | Top Real Estate Agency in Pakistan'));
     $pageMetaDesc = $sectionMetaDesc ?: ($activePage?->meta_description ?: ($siteDefaultDesc ?: 'New launch projects by Emaar, HMR, Saima, Al Ghafoor & Naya Nazimabad – check prices, floor plans & payment plans. Book now with FS Real Estate Advisory.'));
     $pageMetaKeywords = $activePage?->meta_keywords ?: ($siteDefaultKeywords ?: 'FS Real Estate Advisory, Real Estate Pakistan, Property Investment Pakistan, Luxury Apartments, Villas for Sale, Commercial Projects');
-    $pageOgImage = $sectionOgImage ?: ($activePage?->og_image ? (str_starts_with($activePage->og_image, 'http') ? $activePage->og_image : asset($activePage->og_image)) : asset('images/hero/slide-1.jpg'));
+    $pageOgImage = $sectionOgImage ?: ($activePage?->og_image ? (str_starts_with($activePage->og_image, 'http') ? $activePage->og_image : asset($activePage->og_image)) : asset('images/hero/slide-1.webp'));
     $pageCanonicalUrl = canonical_url($sectionCanonical ?: null);
 @endphp
     <title>{{ $pageMetaTitle }}</title> 
@@ -25,12 +25,15 @@
     <meta name="description" content="{{ $pageMetaDesc }}">
     <meta name="keywords" content="{{ $pageMetaKeywords }}">
     <meta name="author" content="FS Real Estate Advisory">
-    @if(is_indexing_enabled())
-    <meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
-    <meta name="googlebot" content="index, follow">
-    @else
+    @php
+        $customRobots = trim($__env->yieldContent('robots'));
+    @endphp
+    @if($customRobots === 'noindex, nofollow' || !is_indexing_enabled())
     <meta name="robots" content="noindex, nofollow">
     <meta name="googlebot" content="noindex, nofollow">
+    @else
+    <meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
+    <meta name="googlebot" content="index, follow">
     @endif
     <meta name="geo.region" content="PK">
     <meta name="geo.placename" content="Pakistan">
@@ -803,7 +806,7 @@
             submitBtn.textContent = "SUBMITTING...";
 
             try {
-                await fetch("/api/leads", {
+                const resp = await fetch("/api/leads", {
                     method: "POST",
                     headers: {
                         "Accept": "application/json",
@@ -812,6 +815,10 @@
                     body: formData
                 });
 
+                if (resp.ok) {
+                    window.location.href = "/thank-you";
+                    return;
+                }
                 modalLeadForm.style.display = "none";
                 document.getElementById("modalSuccessBox").style.display = "block";
 

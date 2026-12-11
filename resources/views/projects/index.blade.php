@@ -14,7 +14,7 @@
 
     $heroBgImage = !empty(trim($heroContent['bg_image'] ?? ''))
         ? ((str_starts_with($heroContent['bg_image'], 'http') || str_starts_with($heroContent['bg_image'], '/')) ? $heroContent['bg_image'] : asset($heroContent['bg_image']))
-        : asset('images/hero/slide-1.jpg');
+        : asset('images/hero/slide-1.webp');
 
     // 1. Short Content from CMS (content.intro is primary in CMS admin/pages/{id}/edit?tab=content)
     $contentSec = $page?->sections?->firstWhere('section_key', 'content');

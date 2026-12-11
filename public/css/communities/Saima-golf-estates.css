@@ -196,22 +196,28 @@
 }
 
 .GolfHeader-module__ZF_nIG__mobileToggle {
-  color: #fff;
+  color: #171717 !important;
   cursor: pointer;
   background: none;
   border: none;
+  padding: 6px;
   display: none;
 }
 
+.GolfHeader-module__ZF_nIG__mobileToggle svg {
+  stroke: #171717 !important;
+  color: #171717 !important;
+}
+
 .GolfHeader-module__ZF_nIG__mobileDrawerOverlay {
-  z-index: 998;
+  z-index: 10040;
   background: #0009;
   position: fixed;
   inset: 0;
 }
 
 .GolfHeader-module__ZF_nIG__mobileDrawer {
-  z-index: 999;
+  z-index: 10050;
   background: #1a1a1a;
   width: 300px;
   height: 100vh;
@@ -223,8 +229,9 @@
   overflow-y: auto;
 }
 
-.GolfHeader-module__ZF_nIG__mobileDrawerOpen {
-  right: 0;
+.GolfHeader-module__ZF_nIG__mobileDrawerOpen,
+.GolfHeader-module__ZF_nIG__mobileDrawer.mobileDrawerOpen {
+  right: 0 !important;
 }
 
 .GolfHeader-module__ZF_nIG__mobileCloseBtn {
@@ -296,7 +303,23 @@
   }
 
   .GolfHeader-module__ZF_nIG__mobileToggle {
-    display: block;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .GolfHeader-module__ZF_nIG__header {
+    padding: 12px 0 !important;
+  }
+  .GolfHeader-module__ZF_nIG__headerContainer {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .GolfHeader-module__ZF_nIG__logoImg {
+    height: 42px !important;
+    max-height: 42px !important;
   }
 }
 

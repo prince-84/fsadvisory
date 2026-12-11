@@ -927,6 +927,8 @@
 
                 const img = document.createElement('img');
                 img.src = imageUrl;
+                img.loading = 'lazy';
+                img.decoding = 'async';
                 img.style.maxWidth = '100%';
                 img.style.height = 'auto';
                 img.style.borderRadius = '8px';
@@ -947,6 +949,50 @@
             }
         }
 
+        // Shared Client-Side Image -> WebP Converter (used by Summernote + all Admin file inputs)
+        window.fsConvertImageFileToWebp = function(file, maxWidth, quality) {
+            maxWidth = maxWidth || 1920;
+            quality = quality || 0.84;
+            return new Promise(function(resolve) {
+                if (!file || !file.type || !file.type.startsWith('image/')) return resolve(file);
+                const lower = (file.name || '').toLowerCase();
+                if (file.type === 'image/webp' || file.type === 'image/svg+xml' || file.type === 'image/gif' || lower.endsWith('.webp') || lower.endsWith('.svg') || lower.endsWith('.gif')) {
+                    return resolve(file);
+                }
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const img = new Image();
+                    img.onload = function() {
+                        try {
+                            let w = img.naturalWidth || img.width;
+                            let h = img.naturalHeight || img.height;
+                            if (w > maxWidth) {
+                                h = Math.round(h * (maxWidth / w));
+                                w = maxWidth;
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = w;
+                            canvas.height = h;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, w, h);
+                            canvas.toBlob(function(blob) {
+                                if (!blob) return resolve(file);
+                                const baseName = (file.name || 'image').replace(/\.[^/.]+$/, '');
+                                const webpFile = new File([blob], baseName + '.webp', { type: 'image/webp', lastModified: Date.now() });
+                                resolve(webpFile);
+                            }, 'image/webp', quality);
+                        } catch (e) {
+                            resolve(file);
+                        }
+                    };
+                    img.onerror = function() { resolve(file); };
+                    img.src = ev.target.result;
+                };
+                reader.onerror = function() { resolve(file); };
+                reader.readAsDataURL(file);
+            });
+        };
+
         // Global Image Upload Handler for Summernote WYSIWYG
         window.uploadAndInsertSummernoteFile = function(file, $editor) {
             if (!file) return;
@@ -962,39 +1008,41 @@
             if ($target.data('uploading-image')) return;
             $target.data('uploading-image', true);
 
-            const formData = new FormData();
-            formData.append('image', file);
-            formData.append('_token', $('meta[name="csrf-token"]').attr('content') || '{{ csrf_token() }}');
-
             const origCursor = document.body.style.cursor;
             document.body.style.cursor = 'wait';
 
-            $.ajax({
-                url: '{{ route("admin.upload-content-image") }}',
-                method: 'POST',
-                data: formData,
-                contentType: false,
-                processData: false,
-                success: function(res) {
-                    document.body.style.cursor = origCursor;
-                    $target.data('uploading-image', false);
-                    if (res && res.url) {
-                        insertImageAtSavedRange($target, res.url);
+            window.fsConvertImageFileToWebp(file).then(function(webpFile) {
+                const formData = new FormData();
+                formData.append('image', webpFile || file);
+                formData.append('_token', $('meta[name="csrf-token"]').attr('content') || '{{ csrf_token() }}');
 
-                        // Keep textarea synchronized
-                        const clean = stripAutoTagAttrs($target.summernote('code'));
-                        $target.val(clean);
+                $.ajax({
+                    url: '{{ route("admin.upload-content-image") }}',
+                    method: 'POST',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function(res) {
+                        document.body.style.cursor = origCursor;
+                        $target.data('uploading-image', false);
+                        if (res && res.url) {
+                            insertImageAtSavedRange($target, res.url);
 
-                        // Clean up image dialog if any
+                            // Keep textarea synchronized
+                            const clean = stripAutoTagAttrs($target.summernote('code'));
+                            $target.val(clean);
+
+                            // Clean up image dialog if any
+                            cleanupImageModalsAndBackdrops();
+                        }
+                    },
+                    error: function(err) {
+                        document.body.style.cursor = origCursor;
+                        $target.data('uploading-image', false);
                         cleanupImageModalsAndBackdrops();
+                        alert('Image upload failed: ' + (err.responseJSON?.message || 'Please check file size and format (max 15MB).'));
                     }
-                },
-                error: function(err) {
-                    document.body.style.cursor = origCursor;
-                    $target.data('uploading-image', false);
-                    cleanupImageModalsAndBackdrops();
-                    alert('Image upload failed: ' + (err.responseJSON?.message || 'Please check file size and format (max 15MB).'));
-                }
+                });
             });
         };
 
@@ -1255,8 +1303,54 @@
             }
         });
 
+        // Global Auto-WebP Converter for ALL Admin Image File Inputs
+        window._fsPendingWebpConversions = 0;
+        document.addEventListener('change', async function(e) {
+            const input = e.target;
+            if (!input || input.tagName !== 'INPUT' || input.type !== 'file') return;
+            if (!input.files || !input.files.length) return;
+            if (input.dataset.webpDone === '1' || input.dataset.noWebp === '1') {
+                input.dataset.webpDone = '0';
+                return;
+            }
+            const inlineOnChange = input.getAttribute('onchange') || '';
+            if (inlineOnChange.includes('convertFileInputToWebp')) return;
+            if (input.id === 'summernote_global_file_picker' || input.closest('.note-modal')) return;
+
+            const files = Array.from(input.files);
+            const needsConversion = files.some(f => f.type && f.type.startsWith('image/') && !['image/webp', 'image/svg+xml', 'image/gif'].includes(f.type));
+            if (!needsConversion) return;
+
+            window._fsPendingWebpConversions++;
+            input.dataset.webpConverting = '1';
+            try {
+                const dt = new DataTransfer();
+                for (const f of files) {
+                    const converted = await window.fsConvertImageFileToWebp(f);
+                    dt.items.add(converted);
+                }
+                input.dataset.webpDone = '1';
+                input.files = dt.files;
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            } finally {
+                delete input.dataset.webpConverting;
+                window._fsPendingWebpConversions = Math.max(0, window._fsPendingWebpConversions - 1);
+            }
+        }, true);
+
         // Ensure Summernote code is cleaned and synced before any form submission
-        $('form').on('submit', function() {
+        $('form').on('submit', function(e) {
+            if (window._fsPendingWebpConversions > 0) {
+                e.preventDefault();
+                const form = this;
+                const waitTimer = setInterval(function() {
+                    if (window._fsPendingWebpConversions <= 0) {
+                        clearInterval(waitTimer);
+                        form.submit();
+                    }
+                }, 100);
+                return false;
+            }
             $('.adm-summernote, .summernote').each(function() {
                 if ($(this).data('summernote')) {
                     const clean = stripAutoTagAttrs($(this).summernote('code'));

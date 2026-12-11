@@ -14,7 +14,7 @@ if (!is_array($investmentHighlights) || empty($investmentHighlights)) {
     $investmentHighlights = $defaultInvestmentHighlights;
 }
 
-$invImage = page_section('investment', 'image', '/images/3_3.jpg');
+$invImage = page_section('investment', 'image', '/images/3_3.webp');
 if ($invImage && !str_starts_with($invImage, 'http') && !str_starts_with($invImage, '/')) {
     $invImage = asset($invImage);
 }
