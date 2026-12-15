@@ -130,7 +130,7 @@
     .guideHeroOverlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(90deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.72) 55%, rgba(15, 23, 42, 0.45) 100%);
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.08) 100%);
         z-index: 1;
     }
     .guideHeroInner {
@@ -152,7 +152,7 @@
     .guideHeroTitle {
         font-size: 46px;
         font-weight: 700;
-        color: #ffffff !important;
+        color: #BFA16A !important;
         margin: 0 0 14px 0;
         line-height: 1.15;
         letter-spacing: -0.02em;

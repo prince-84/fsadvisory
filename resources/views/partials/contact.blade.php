@@ -1,6 +1,9 @@
 <section id="contact" aria-label="Contact Us and Request Callback" class="contactSection">
     @php
-        $contactBg = page_section('contact', 'bg_image', '/images/form image.jpg');
+        $contactBg = trim((string) page_section('contact', 'bg_image', '/images/form image.webp')) ?: '/images/form image.webp';
+        if ($contactBg === '/images/form image.jpg') {
+            $contactBg = '/images/form image.webp';
+        }
         if ($contactBg && !str_starts_with($contactBg, 'http') && !str_starts_with($contactBg, '/')) {
             $contactBg = asset($contactBg);
         }
@@ -16,9 +19,9 @@
             <!-- Left: Text Info -->
             <div class="contactTextCol">
                 @php
-                    $contactPre = page_section('contact', 'pretitle', '', $page->slug ?? null);
-                    $contactHeading = page_section('contact', 'heading', page_section('contact', 'title', '', $page->slug ?? null), $page->slug ?? null);
-                    $contactSub = page_section('contact', 'subtitle', '', $page->slug ?? null);
+                    $contactPre = trim((string) page_section('contact', 'pretitle', '', $page->slug ?? null)) ?: "LET'S CONNECT";
+                    $contactHeading = trim((string) page_section('contact', 'heading', page_section('contact', 'title', '', $page->slug ?? null), $page->slug ?? null)) ?: 'Invest in Your Future';
+                    $contactSub = trim((string) page_section('contact', 'subtitle', '', $page->slug ?? null)) ?: 'Discover residential and commercial properties across Pakistan. Connect with our team to explore available properties that suit your needs.';
                 @endphp
                 @if(!empty(trim((string)$contactPre)))
                     <span class="contactPreTitle">{{ $contactPre }}</span>

@@ -143,7 +143,27 @@
         }
 
         // --- RESOLVE CONTEXTUAL LINKS (STRICTLY MATCHED BY DETAIL PAGE TYPE, LIMIT: LATEST 10) ---
-        if (request()->is('guides') || request()->is('guide')) {
+        if (request()->is('plot/*') || isset($plot)) {
+            // Plot Detail Page -> Show latest 10 published Plot detail pages in "Popular Searches"
+            $latestPlots = \App\Models\Plot::where('is_active', true)
+                ->where(function ($q) {
+                    $q->whereNull('status')->orWhere('status', '!=', 'draft');
+                })
+                ->when(isset($plot) && !empty($plot->id), fn($qq) => $qq->where('id', '!=', (int) $plot->id))
+                ->orderBy('id', 'desc')
+                ->take(10)
+                ->get();
+
+            if ($latestPlots->isNotEmpty()) {
+                $contextualHeader = 'Popular Searches';
+                foreach ($latestPlots as $lp) {
+                    $contextualLinks[] = [
+                        'label' => $lp->title,
+                        'url'   => '/plot/' . ltrim((string) $lp->slug, '/'),
+                    ];
+                }
+            }
+        } elseif (request()->is('guides') || request()->is('guide')) {
             // Guide Main Page -> Show latest 7 published guides in "Popular Searches"
             $latestGuides = \App\Models\Guide::where('is_active', true)
                 ->where(function ($q) {

@@ -7,6 +7,7 @@ use App\Models\City;
 use App\Models\Community;
 use App\Models\Guide;
 use App\Models\Page;
+use App\Models\Plot;
 use App\Models\Project;
 use App\Models\SiteSetting;
 use Illuminate\Http\Response;
@@ -141,9 +142,9 @@ class SitemapController extends Controller
             ->first();
         $blogLastmod = $this->formatDate($latestBlog?->updated_at ?? now());
 
-        // 6. Dynamic pages latest updated_at (excludes guides main page & guide detail pages)
+        // 6. Dynamic pages latest updated_at (excludes guides/plots main page & detail pages)
         $excludedSlugs = array_merge(
-            ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer', 'guides', 'developers', '/developers', 'projects', '/projects'],
+            ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer', 'guides', 'plots', 'developers', '/developers', 'projects', '/projects'],
             Page::projectSlugs(),
             City::pluck('slug')->all(),
             Community::pluck('slug')->all()
@@ -152,7 +153,8 @@ class SitemapController extends Controller
             Project::whereNotNull('page_id')->pluck('page_id')->all(),
             City::whereNotNull('page_id')->pluck('page_id')->all(),
             Community::whereNotNull('page_id')->pluck('page_id')->all(),
-            Guide::whereNotNull('page_id')->pluck('page_id')->all()
+            Guide::whereNotNull('page_id')->pluck('page_id')->all(),
+            Plot::whereNotNull('page_id')->pluck('page_id')->all()
         );
         $latestDynamicPage = Page::where('is_published', true)
             ->where(function ($q) { $q->whereNull('status')->orWhere('status', '!=', 'draft'); })
@@ -176,6 +178,13 @@ class SitemapController extends Controller
             collect([$latestGuide?->updated_at, $guidesMainPage?->updated_at])->filter()->max() ?? now()
         );
 
+        // 9. Plots (main page + detail pages) latest updated_at
+        $latestPlot = $this->publishedPlotsQuery()->orderBy('updated_at', 'desc')->first();
+        $plotsMainPage = Page::where('slug', 'plots')->first();
+        $plotLastmod = $this->formatDate(
+            collect([$latestPlot?->updated_at, $plotsMainPage?->updated_at])->filter()->max() ?? now()
+        );
+
         $sitemaps = [
             ['url' => $baseUrl . '/sitemap/page-sitemap.xml',      'lastmod' => $coreLastmod],
             ['url' => $baseUrl . '/sitemap/developer-sitemap.xml', 'lastmod' => $devLastmod],
@@ -183,6 +192,7 @@ class SitemapController extends Controller
             ['url' => $baseUrl . '/sitemap/city-sitemap.xml',      'lastmod' => $cityLastmod],
             ['url' => $baseUrl . '/sitemap/area-sitemap.xml',      'lastmod' => $areaLastmod],
             ['url' => $baseUrl . '/sitemap/guide-sitemap.xml',     'lastmod' => $guideLastmod],
+            ['url' => $baseUrl . '/sitemap/plot-sitemap.xml',      'lastmod' => $plotLastmod],
             ['url' => $baseUrl . '/sitemap/blog-sitemap.xml',      'lastmod' => $blogLastmod],
             ['url' => $baseUrl . '/sitemap/dynamic-sitemap.xml',   'lastmod' => $dynamicLastmod],
         ];
@@ -484,6 +494,77 @@ class SitemapController extends Controller
     }
 
     /**
+     * Active & published plots only (draft plots never appear in any sitemap).
+     */
+    protected function publishedPlotsQuery()
+    {
+        return Plot::where('is_active', true)
+            ->where(function ($q) {
+                $q->whereNull('status')->orWhere('status', '!=', 'draft');
+            })
+            ->where(function ($q) {
+                $q->whereNull('page_id')->orWhereHas('page', function ($p) {
+                    $p->where('is_published', true)
+                      ->where(function ($s) {
+                          $s->whereNull('status')->orWhere('status', '!=', 'draft');
+                      });
+                });
+            });
+    }
+
+    /**
+     * /sitemap/plot-sitemap.xml:
+     * Outputs the Plots main page (/plots) plus all published plot detail pages (/plot/{slug}).
+     */
+    public function plotSitemap(): Response
+    {
+        $baseUrl = $this->getBaseUrl();
+
+        $plots = $this->publishedPlotsQuery()
+            ->with('page')
+            ->orderBy('order', 'asc')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        $mainPage = Page::where('slug', 'plots')->first();
+        $mainPageVisible = !$mainPage || ($mainPage->is_published && $mainPage->status !== 'draft');
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+        if ($mainPageVisible) {
+            $mainLastmod = $this->formatDate(
+                collect([$mainPage?->updated_at, $plots->max('updated_at')])->filter()->max() ?? now()
+            );
+            $xml .= "    <url>\n";
+            $xml .= "        <loc>{$baseUrl}/plots</loc>\n";
+            $xml .= "        <lastmod>{$mainLastmod}</lastmod>\n";
+            $xml .= "        <changefreq>daily</changefreq>\n";
+            $xml .= "        <priority>0.8</priority>\n";
+            $xml .= "    </url>\n";
+        }
+
+        foreach ($plots as $plot) {
+            $cleanSlug = ltrim(preg_replace('#^plot/#', '', trim((string) $plot->slug, '/')), '/');
+            if ($cleanSlug === '') continue;
+
+            $loc = $baseUrl . '/plot/' . $cleanSlug;
+            $lastmod = $this->formatDate($plot->page?->updated_at ?? $plot->updated_at ?? now());
+
+            $xml .= "    <url>\n";
+            $xml .= "        <loc>{$loc}</loc>\n";
+            $xml .= "        <lastmod>{$lastmod}</lastmod>\n";
+            $xml .= "        <changefreq>weekly</changefreq>\n";
+            $xml .= "        <priority>0.8</priority>\n";
+            $xml .= "    </url>\n";
+        }
+
+        $xml .= '</urlset>';
+
+        return $this->xmlResponse($xml);
+    }
+
+    /**
      * /sitemap/blog-sitemap.xml:
      * Outputs all published blog posts (/blog/{slug}) with priority 0.8.
      */
@@ -539,7 +620,7 @@ class SitemapController extends Controller
     {
         $baseUrl = $this->getBaseUrl();
 
-        $coreSlugs = ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer', 'guides', 'developers', '/developers', 'projects', '/projects'];
+        $coreSlugs = ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer', 'guides', 'plots', 'developers', '/developers', 'projects', '/projects'];
         $projectSlugs = Page::projectSlugs();
         $citySlugs = City::pluck('slug')->all();
         $commSlugs = Community::pluck('slug')->all();
@@ -550,7 +631,8 @@ class SitemapController extends Controller
             Project::whereNotNull('page_id')->pluck('page_id')->all(),
             City::whereNotNull('page_id')->pluck('page_id')->all(),
             Community::whereNotNull('page_id')->pluck('page_id')->all(),
-            Guide::whereNotNull('page_id')->pluck('page_id')->all()
+            Guide::whereNotNull('page_id')->pluck('page_id')->all(),
+            Plot::whereNotNull('page_id')->pluck('page_id')->all()
         );
 
         $dynamicPages = Page::where('is_published', true)

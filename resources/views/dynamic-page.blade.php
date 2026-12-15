@@ -262,7 +262,7 @@
       .heroTitle {
         font-size: clamp(32px, 3.8vw, 46px) !important;
         font-weight: 700 !important;
-        color: #ffffff !important;
+        color: {{ isset($guide) ? '#BFA16A' : '#ffffff' }} !important;
         line-height: 1.22 !important;
         margin-bottom: 18px !important;
         letter-spacing: -0.015em !important;

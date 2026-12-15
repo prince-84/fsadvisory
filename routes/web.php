@@ -70,6 +70,10 @@ Route::get('/sitemap/guide-sitemap.xml', [SitemapController::class, 'guideSitema
 Route::get('/guide-sitemap.xml', [SitemapController::class, 'guideSitemap']);
 Route::get('/sitemap/guide-sitemap', fn () => redirect('/sitemap/guide-sitemap.xml', 301));
 
+Route::get('/sitemap/plot-sitemap.xml', [SitemapController::class, 'plotSitemap'])->name('sitemap.plot');
+Route::get('/plot-sitemap.xml', [SitemapController::class, 'plotSitemap']);
+Route::get('/sitemap/plot-sitemap', fn () => redirect('/sitemap/plot-sitemap.xml', 301));
+
 Route::get('/sitemap/blog-sitemap.xml', [SitemapController::class, 'blogSitemap'])->name('sitemap.blog');
 Route::get('/blog-sitemap.xml', [SitemapController::class, 'blogSitemap']);
 Route::get('/sitemap/blog-sitemap', fn () => redirect('/sitemap/blog-sitemap.xml', 301));
@@ -215,6 +219,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/guides/{guide}/edit', [\App\Http\Controllers\Admin\GuideController::class, 'edit'])->name('guides.edit');
             Route::put('/guides/{guide}', [\App\Http\Controllers\Admin\GuideController::class, 'update'])->name('guides.update');
             Route::delete('/guides/{guide}', [\App\Http\Controllers\Admin\GuideController::class, 'destroy'])->name('guides.destroy');
+
+            // Plot CMS
+            Route::get('/plots', [\App\Http\Controllers\Admin\PlotController::class, 'index'])->name('plots.index');
+            Route::get('/plots/create', [\App\Http\Controllers\Admin\PlotController::class, 'create'])->name('plots.create');
+            Route::post('/plots', [\App\Http\Controllers\Admin\PlotController::class, 'store'])->name('plots.store');
+            Route::get('/plots/{plot}/edit', [\App\Http\Controllers\Admin\PlotController::class, 'edit'])->name('plots.edit');
+            Route::put('/plots/{plot}', [\App\Http\Controllers\Admin\PlotController::class, 'update'])->name('plots.update');
+            Route::delete('/plots/{plot}', [\App\Http\Controllers\Admin\PlotController::class, 'destroy'])->name('plots.destroy');
             Route::patch('/blogs/{blog}/status', [AdminBlogController::class, 'updateStatus'])->name('blogs.status');
 
             // Amenities CMS
@@ -555,6 +567,52 @@ Route::get('/guide/{slug}', function ($slug) {
     return view('dynamic-page', compact('page', 'allSections', 'guide'));
 })->where('slug', '^[a-zA-Z0-9_\-\/% ]+$')->name('guides.public.show');
 
+// Public Plot Main Page (/plots & /plot)
+Route::get('/plots', function () {
+    $page = \App\Models\Page::with(['sections' => fn($q) => $q->orderBy('order')])
+        ->where('slug', 'plots')
+        ->first();
+
+    $plots = \App\Models\Plot::with(['page.sections', 'community'])
+        ->where('is_active', true)
+        ->where(function ($q) {
+            $q->whereNull('status')->orWhere('status', '!=', 'draft');
+        })
+        ->orderBy('id', 'desc')
+        ->get();
+
+    return view('plots.index', compact('page', 'plots'));
+})->name('plots.public.index');
+
+Route::get('/plot', fn() => redirect()->route('plots.public.index'));
+
+// Dedicated Plot Detail Pages (/plot/{slug})
+Route::get('/plot/{slug}', function ($slug) {
+    $cleanSlug = ltrim(urldecode($slug), '/');
+    $plot = \App\Models\Plot::with(['page.sections' => fn($q) => $q->orderBy('order')])
+        ->where('slug', $cleanSlug)
+        ->orWhere('slug', '/' . $cleanSlug)
+        ->first();
+
+    if (!$plot) {
+        if ($cleanSlug === 'detail') {
+            return view('plots.detail');
+        }
+        abort(404);
+    }
+
+    if (!$plot->is_active || $plot->status === 'draft') {
+        abort(404);
+    }
+
+    $page = $plot->page;
+    if ($page && (!$page->is_published || $page->status === 'draft')) {
+        abort(404);
+    }
+
+    return view('plots.detail', compact('plot', 'page'));
+})->where('slug', '^[a-zA-Z0-9_\-\/% ]+$')->name('plot.detail');
+
 // Dedicated Thank You Page (noindex for GA4 lead conversion tracking)
 Route::get('/thank-you', function () {
     return response()->view('thank-you')->header('X-Robots-Tag', 'noindex, nofollow');
@@ -565,7 +623,7 @@ Route::get('/{slug}', function ($slug) {
     $cleanSlug = ltrim(urldecode($slug), '/');
 
     // Never intercept reserved routes
-    if (in_array($cleanSlug, ['admin', 'project', 'city', 'area', 'blogs', 'blog', 'guide', 'guides', 'thank-you'], true)
+    if (in_array($cleanSlug, ['admin', 'project', 'city', 'area', 'blogs', 'blog', 'guide', 'guides', 'plot', 'plots', 'thank-you'], true)
         || str_starts_with($cleanSlug, 'admin/')
         || str_starts_with($cleanSlug, 'project/')
         || str_starts_with($cleanSlug, 'city/')

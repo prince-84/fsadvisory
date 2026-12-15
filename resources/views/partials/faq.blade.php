@@ -285,6 +285,18 @@ $faqUniq = 'faq_' . substr(md5($faqHeading . $pageSlug), 0, 8);
                 answer.classList.remove('faqAnswerOpen');
                 btn.setAttribute('aria-expanded', 'false');
             } else {
+                const container = item.closest('.faqList, .faqSection') || document;
+                container.querySelectorAll('.faqItem.faqItemOpen').forEach(function(other) {
+                    if (other === item) return;
+                    other.classList.remove('faqItemOpen');
+                    const otherAns = other.querySelector('.faqAnswer');
+                    if (otherAns) {
+                        otherAns.classList.remove('faqAnswerOpen');
+                        otherAns.style.removeProperty('display');
+                    }
+                    const otherBtn = other.querySelector('.faqQuestion');
+                    if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+                });
                 item.classList.add('faqItemOpen');
                 answer.classList.add('faqAnswerOpen');
                 btn.setAttribute('aria-expanded', 'true');

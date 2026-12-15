@@ -24,9 +24,11 @@ class PageController extends Controller
         $commSlugs = \App\Models\Community::pluck('slug')->all();
         $guidePageIds = \App\Models\Guide::whereNotNull('page_id')->pluck('page_id')->all();
         $guideSlugs = \App\Models\Guide::pluck('slug')->map(fn($s) => 'guide/' . ltrim($s, '/'))->all();
+        $plotPageIds = \App\Models\Plot::whereNotNull('page_id')->pluck('page_id')->all();
+        $plotSlugs = \App\Models\Plot::pluck('slug')->map(fn($s) => 'plot/' . ltrim($s, '/'))->all();
 
-        $excludedIds = array_merge($projectPageIds, $cityPageIds, $commPageIds, $guidePageIds);
-        $excludedSlugs = array_merge($projectSlugs, $citySlugs, $commSlugs, $guideSlugs, ['developers', '/developers']);
+        $excludedIds = array_merge($projectPageIds, $cityPageIds, $commPageIds, $guidePageIds, $plotPageIds);
+        $excludedSlugs = array_merge($projectSlugs, $citySlugs, $commSlugs, $guideSlugs, $plotSlugs, ['developers', '/developers']);
 
         $pages = Page::withCount('sections')
             ->orderBy('id', 'asc')
@@ -530,8 +532,9 @@ class PageController extends Controller
         $isHomePage = ($page->slug === '/' || $page->slug === 'home');
         $isProjectsMainPage = ($page->slug === 'projects');
 
-        // Guides Main Page: the card picker lists GUIDE cards (not project cards)
+        // Guides Main Page: the card picker lists GUIDE cards; Plots Main Page: lists PLOT cards
         $isGuidesMainPage = ($page->slug === 'guides');
+        $isPlotsMainPage = ($page->slug === 'plots');
         if ($isGuidesMainPage) {
             $allProjects = \App\Models\Guide::with('page.sections')
                 ->where('is_active', true)
@@ -540,11 +543,20 @@ class PageController extends Controller
                 })
                 ->orderBy('id', 'desc')
                 ->get();
+        } elseif ($isPlotsMainPage) {
+            $allProjects = \App\Models\Plot::with(['page.sections', 'community'])
+                ->where('is_active', true)
+                ->where(function ($q) {
+                    $q->whereNull('status')->orWhere('status', '!=', 'draft');
+                })
+                ->orderBy('order', 'asc')
+                ->orderBy('id', 'desc')
+                ->get();
         }
 
         $allIds = $allProjects->pluck('id')->map(fn($id) => (int) $id)->all();
 
-        if ($isHomePage || $isProjectsMainPage || $isGuidesMainPage) {
+        if ($isHomePage || $isProjectsMainPage || $isGuidesMainPage || $isPlotsMainPage) {
             if (isset($commContent['selected_ids']) || isset($commContent['project_ids']) || isset($commContent['unselected_ids'])) {
                 $rawSelected = (array) ($commContent['selected_ids'] ?? ($commContent['project_ids'] ?? []));
                 $savedSelected = array_values(array_unique(array_filter(array_map('intval', $rawSelected))));
@@ -600,6 +612,24 @@ class PageController extends Controller
      */
     private function buildCardItemsForPage(Page $page, array $selectedIds): array
     {
+        if ($page->slug === 'plots') {
+            $items = [];
+            foreach ($selectedIds as $pid) {
+                $plot = \App\Models\Plot::with(['page.sections', 'community'])->find($pid);
+                if (!$plot) {
+                    continue;
+                }
+                $items[] = [
+                    'id'       => $plot->id,
+                    'name'     => $plot->title,
+                    'location' => $plot->category ?: ($plot->location_label ?: 'Plot'),
+                    'href'     => '/plot/' . ltrim((string) $plot->slug, '/'),
+                    'image'    => $plot->image_url,
+                ];
+            }
+            return $items;
+        }
+
         if ($page->slug !== 'guides') {
             return $this->buildProjectCardItems($selectedIds);
         }
@@ -1228,6 +1258,40 @@ class PageController extends Controller
                             if (isset($existingContent['unselected_ids'])) {
                                 $currentContent['unselected_ids'] = $existingContent['unselected_ids'];
                             }
+                        }
+                    }
+                }
+
+                if ($secKey === 'plot_cards') {
+                    $currentContent['heading']  = (string) ($contentData['heading'] ?? '');
+                    $currentContent['subtitle'] = (string) ($contentData['subtitle'] ?? '');
+                    $hasPlotPicker = $request->has('plot_dual_boxes_submitted')
+                                  || isset($contentData['dual_boxes_submitted'])
+                                  || isset($contentData['selected_ids'])
+                                  || isset($contentData['unselected_ids']);
+
+                    if ($hasPlotPicker) {
+                        $rawSel   = $contentData['selected_ids'] ?? [];
+                        $rawUnsel = $contentData['unselected_ids'] ?? [];
+                        $cleanSelected   = array_values(array_filter(array_map('intval', (array) $rawSel)));
+                        $cleanUnselected = array_values(array_diff(
+                            array_values(array_filter(array_map('intval', (array) $rawUnsel))),
+                            $cleanSelected
+                        ));
+                        $currentContent['dual_boxes_submitted'] = 1;
+                        $currentContent['selected_ids']         = $cleanSelected;
+                        $currentContent['unselected_ids']       = $cleanUnselected;
+                    } else {
+                        $existingSection = $section->exists ? $section : null;
+                        $existingContent = ($existingSection && !empty($existingSection->content)) ? $existingSection->content : [];
+                        if (!empty($existingContent['dual_boxes_submitted'])) {
+                            $currentContent['dual_boxes_submitted'] = 1;
+                        }
+                        if (isset($existingContent['selected_ids'])) {
+                            $currentContent['selected_ids'] = $existingContent['selected_ids'];
+                        }
+                        if (isset($existingContent['unselected_ids'])) {
+                            $currentContent['unselected_ids'] = $existingContent['unselected_ids'];
                         }
                     }
                 }

@@ -3,9 +3,12 @@
 @php
     $isProjectEdit = request()->routeIs('admin.projects.*') || !empty($isProjectContext) || request('from') === 'project';
     $isGuideEdit = !empty($isGuideEdit) || request()->routeIs('admin.guides.*');
+    $isPlotEdit = !empty($isPlotEdit) || request()->routeIs('admin.plots.*');
     $projectObj = $linkedProject ?? ($project ?? null);
     $guideObj = $guideObj ?? null;
+    $plotObj = $plotObj ?? null;
     $isGuidesMainPage = !$isGuideEdit && (($page->slug ?? '') === 'guides');
+    $isPlotsMainPage = !$isPlotEdit && (($page->slug ?? '') === 'plots');
     if (!isset($allAmenities) || $allAmenities->isEmpty()) {
         try {
             $allAmenities = \App\Models\Amenity::where('is_active', true)->orderBy('order', 'asc')->orderBy('name', 'asc')->get();
@@ -15,7 +18,7 @@
     }
 @endphp
 
-@section('title', $isGuideEdit ? ($guideObj ? 'Manage ' . $guideObj->title : 'Add Guide') : ('Manage ' . ($isProjectEdit && $projectObj ? $projectObj->title : $page->title)))
+@section('title', $isPlotEdit ? ($plotObj ? 'Manage ' . $plotObj->title : 'Add Plot') : ($isGuideEdit ? ($guideObj ? 'Manage ' . $guideObj->title : 'Add Guide') : ('Manage ' . ($isProjectEdit && $projectObj ? $projectObj->title : $page->title))))
 
 @push('styles')
 <style>
@@ -267,14 +270,18 @@
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:14px;">
     <div>
         <h1 style="font-size:20px; font-weight:700; color:#1e293b; margin:0 0 4px 0; font-family:var(--font-display, 'Outfit', sans-serif); letter-spacing:-0.01em;">
-            @if($isGuideEdit)
+            @if($isPlotEdit)
+                {{ $plotObj ? 'Manage ' . $plotObj->title : 'Add Plot' }}
+            @elseif($isGuideEdit)
                 {{ $guideObj ? 'Manage ' . $guideObj->title : 'Add Guide' }}
             @else
                 Manage {{ $isProjectEdit && $projectObj ? $projectObj->title : $page->title }}
             @endif
         </h1>
         <div style="font-size:13px; color:#8c9ba5; font-weight:400;">
-            @if($isGuideEdit)
+            @if($isPlotEdit)
+                Home &ndash; Plot &ndash; {{ $plotObj ? 'Manage ' . $plotObj->title : 'Add Plot' }}
+            @elseif($isGuideEdit)
                 Home &ndash; Guide &ndash; {{ $guideObj ? 'Manage ' . $guideObj->title : 'Add Guide' }}
             @elseif($isProjectEdit)
                 Home &ndash; Projects &ndash; Manage {{ $projectObj ? $projectObj->title : $page->title }}
@@ -284,7 +291,12 @@
         </div>
     </div>
     <div style="display:flex; gap:10px; align-items:center;">
-        @if($isGuideEdit)
+        @if($isPlotEdit)
+            <a href="{{ route('admin.plots.index') }}" class="adm-btn" style="background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                Back to Plots
+            </a>
+        @elseif($isGuideEdit)
             <a href="{{ route('admin.guides.index') }}" class="adm-btn" style="background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
                 Back to Guides
@@ -304,12 +316,15 @@
             $rawPageSlug = trim($page->slug ?? '', '/');
             $cleanProjSlug = ltrim(preg_replace('#^project/#', '', $rawPageSlug), '/');
             $cleanGuideSlug = $guideObj ? ltrim($guideObj->slug, '/') : ltrim(preg_replace('#^guide/#', '', $rawPageSlug), '/');
-            $isProjPage = !$isGuideEdit && (($isProjectEdit ?? false) || in_array($cleanProjSlug, \App\Models\Page::projectSlugs(), true) || \App\Models\Project::where('page_id', $page->id)->exists());
-            $liveUrl = $isGuideEdit
-                ? ($cleanGuideSlug ? url('/guide/' . $cleanGuideSlug) : url('/guide/[slug]'))
-                : ($isProjPage ? url('/project/' . $cleanProjSlug) : url($page->slug === '/' ? '' : $page->slug));
+            $cleanPlotSlug = $plotObj ? ltrim($plotObj->slug, '/') : ltrim(preg_replace('#^plot/#', '', $rawPageSlug), '/');
+            $isProjPage = !$isGuideEdit && !$isPlotEdit && (($isProjectEdit ?? false) || in_array($cleanProjSlug, \App\Models\Page::projectSlugs(), true) || \App\Models\Project::where('page_id', $page->id)->exists());
+            $liveUrl = $isPlotEdit
+                ? ($cleanPlotSlug ? url('/plot/' . $cleanPlotSlug) : url('/plot/[slug]'))
+                : ($isGuideEdit
+                    ? ($cleanGuideSlug ? url('/guide/' . $cleanGuideSlug) : url('/guide/[slug]'))
+                    : ($isProjPage ? url('/project/' . $cleanProjSlug) : url($page->slug === '/' ? '' : $page->slug)));
         @endphp
-        @if(!$isGuideEdit || $guideObj)
+        @if((!$isGuideEdit || $guideObj) && (!$isPlotEdit || $plotObj))
         <a href="{{ $liveUrl }}" target="_blank" rel="noopener" class="adm-btn" style="background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             View Live Page
@@ -391,7 +406,7 @@
                     </svg>
                 </span>
                 @include('admin.partials.icon', ['name' => $iconName])
-                <span>{{ ($sec->section_key === 'about' && $isProjectEdit) ? 'Short Content' : (($isGuidesMainPage && $sec->section_key === 'communities') ? 'Guide Cards' : $sec->section_name) }}</span>
+                <span>{{ ($sec->section_key === 'about' && $isProjectEdit) ? 'Short Content' : (($isGuidesMainPage && $sec->section_key === 'communities') ? 'Guide Cards' : (($isPlotsMainPage && $sec->section_key === 'communities') ? 'Plot Cards' : $sec->section_name)) }}</span>
             </button>
         @endforeach
     </div>
@@ -407,9 +422,9 @@
 </div>
 
 <!-- Main Edit Form -->
-<form method="POST" action="{{ $isGuideEdit ? ($guideObj ? route('admin.guides.update', $guideObj) : route('admin.guides.store')) : ($isProjectEdit && $projectObj ? route('admin.projects.update', $projectObj) : route('admin.pages.update', $page)) }}" id="pageEditForm" enctype="multipart/form-data" novalidate>
+<form method="POST" action="{{ $isPlotEdit ? ($plotObj ? route('admin.plots.update', $plotObj) : route('admin.plots.store')) : ($isGuideEdit ? ($guideObj ? route('admin.guides.update', $guideObj) : route('admin.guides.store')) : ($isProjectEdit && $projectObj ? route('admin.projects.update', $projectObj) : route('admin.pages.update', $page))) }}" id="pageEditForm" enctype="multipart/form-data" novalidate>
     @csrf
-    @if(!$isGuideEdit || $guideObj)
+    @if((!$isGuideEdit || $guideObj) && (!$isPlotEdit || $plotObj))
         @method('PUT')
     @endif
     @if($isProjectEdit && $projectObj)
@@ -524,7 +539,7 @@
 
                     <div class="adm-field">
                         <label class="adm-label" for="pageSlug">Route Slug</label>
-                        <input type="text" id="pageSlug" name="slug" value="{{ old('slug', $isGuideEdit ? ($guideObj ? $guideObj->slug : ltrim(preg_replace('#^guide/#i', '', (string)$page->slug), '/')) : $page->slug) }}" required class="adm-input">
+                        <input type="text" id="pageSlug" name="slug" value="{{ old('slug', $isPlotEdit ? ($plotObj ? $plotObj->slug : ltrim(preg_replace('#^plot/#i', '', (string)$page->slug), '/')) : ($isGuideEdit ? ($guideObj ? $guideObj->slug : ltrim(preg_replace('#^guide/#i', '', (string)$page->slug), '/')) : $page->slug)) }}" required class="adm-input">
                         <div class="adm-help">URL path (e.g. <code>/</code> for homepage, <code>about-us</code>, <code>wadeem-gardens</code>).</div>
                     </div>
                 </div>
@@ -534,6 +549,7 @@
                     var slugEl = document.getElementById('pageSlug');
                     if (!titleEl || !slugEl) return;
                     var isGuide = {{ $isGuideEdit ? 'true' : 'false' }};
+                    var isPlot = {{ $isPlotEdit ? 'true' : 'false' }};
                     var manuallyEdited = slugEl.value.trim().length > 0;
                     function slugify(str) {
                         return (str || '').toString().toLowerCase().trim()
@@ -542,12 +558,13 @@
                             .replace(/^-+|-+$/g, '');
                     }
                     function syncTopUrl(val) {
-                        if (!isGuide) return;
-                        var urlEl = document.querySelector('.adm-card-head ~ *, a[href*="/guide/"]');
+                        if (!isGuide && !isPlot) return;
+                        var prefix = isPlot ? '/plot/' : '/guide/';
+                        var baseUrl = isPlot ? '{{ url('/plot') }}/' : '{{ url('/guide') }}/';
                         document.querySelectorAll('a').forEach(function (a) {
-                            if (a.textContent && a.textContent.indexOf('/guide/') !== -1) {
-                                var clean = (val || '').replace(/^\/+|guide\//gi, '').trim() || '[slug]';
-                                var newUrl = '{{ url('/guide') }}/' + clean;
+                            if (a.textContent && a.textContent.indexOf(prefix) !== -1) {
+                                var clean = (val || '').replace(/^\/+|(guide|plot)\//gi, '').trim() || '[slug]';
+                                var newUrl = baseUrl + clean;
                                 a.textContent = newUrl;
                                 if (clean !== '[slug]') a.href = newUrl;
                             }
@@ -582,7 +599,7 @@
                         </select>
                     </div>
                 </div>
-                @else
+                @elseif(!$isPlotEdit)
                 <div class="adm-form-row">
                     <div class="adm-field">
                         <label class="adm-label" for="navbarOrder">Navbar Order Position</label>
@@ -602,6 +619,74 @@
                                 <strong>Show in Commercial</strong>
                             </label>
                         </div>
+                    </div>
+                </div>
+                @endif
+
+                @if($isPlotEdit)
+                <div class="adm-form-row" style="margin-top: 16px;">
+                    <div class="adm-field">
+                        <label class="adm-label" for="plotPrice">Price</label>
+                        <input type="text" id="plotPrice" name="price" value="{{ old('price', $plotObj->price ?? '') }}" placeholder="e.g. PKR 2.85 Crore" class="adm-input">
+                    </div>
+                    <div class="adm-field">
+                        <label class="adm-label" for="plotSq">Sq</label>
+                        <input type="text" id="plotSq" name="sq" value="{{ old('sq', $plotObj->sq ?? '') }}" placeholder="e.g. 240 Sq. Yds" class="adm-input">
+                    </div>
+                </div>
+
+                <div class="adm-form-row" style="margin-top: 14px;">
+                    <div class="adm-field">
+                        <label class="adm-label" for="plotCommunity">Community</label>
+                        @php
+                            $currPlotCommId = old('community_id', $plotObj->community_id ?? null);
+                        @endphp
+                        <select id="plotCommunity" name="community_id" class="adm-select" style="width: 100%; border-radius: 8px; background: #ffffff; cursor: pointer;">
+                            <option value="">-- Select Community --</option>
+                            @foreach($communities ?? [] as $comm)
+                                <option value="{{ $comm->id }}" {{ (int)$currPlotCommId === (int)$comm->id ? 'selected' : '' }}>
+                                    {{ $comm->name }}{{ $comm->city ? ', ' . $comm->city->name : '' }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="adm-field">
+                        <label class="adm-label" for="plotCategory">Category</label>
+                        @php
+                            $currPlotCat = old('category', $plotObj->category ?? '');
+                            $plotCategories = ['Residential Plot', 'Commercial Plot', 'Corner Plot', 'Park Facing Plot', 'Main Boulevard Plot'];
+                        @endphp
+                        <select id="plotCategory" name="category" class="adm-select" style="width: 100%; border-radius: 8px; background: #ffffff; cursor: pointer;">
+                            <option value="">-- Select Category --</option>
+                            @foreach($plotCategories as $pCat)
+                                <option value="{{ $pCat }}" {{ $currPlotCat === $pCat ? 'selected' : '' }}>{{ $pCat }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+
+                <div style="margin-top: 18px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+                        <label class="adm-label" style="margin: 0;">Attributes</label>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <input type="text" id="customPlotBadgeInput" placeholder="Add attribute..." class="adm-input" style="height: 36px; width: 200px; font-size: 13px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomPlotBadge();}">
+                            <button type="button" onclick="addCustomPlotBadge()" class="adm-btn adm-btn-primary" style="height: 36px; padding: 0 14px; font-size: 12.5px;">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div id="page_selected_badges" class="badge-drag-box badge-selected-box"
+                         ondragover="handleBadgeDragOver(event)"
+                         ondragleave="handleBadgeDragLeave(event)"
+                         ondrop="handleBadgeDrop(event, 'page', 'selected')"
+                         style="min-height: 48px; background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 10px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px;">
+                    </div>
+                    <input type="hidden" name="badges" id="page_badges_input" value="{{ json_encode(old('badges', $plotObj->badges ?? [])) }}">
+
+                    <div id="page_available_badges" class="badge-drag-box badge-available-box"
+                         ondragover="handleBadgeDragOver(event)"
+                         ondragleave="handleBadgeDragLeave(event)"
+                         ondrop="handleBadgeDrop(event, 'page', 'available')"
+                         style="min-height: 48px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
                     </div>
                 </div>
                 @endif
@@ -1046,6 +1131,9 @@
                             @if($isGuidesMainPage)
                                 <h2>Guide Cards (Guides Main Page)</h2>
                                 <p>Choose which guide cards appear above the content on the Guides main page, and set the section heading.</p>
+                            @elseif($isPlotsMainPage)
+                                <h2>Plot Cards (Plots Main Page)</h2>
+                                <p>Choose which plot cards appear on the Plots main page, and set the section heading.</p>
                             @else
                                 <h2>Featured Projects (Communities Showcase)</h2>
                                 <p>Configure the section heading for property cards displayed on the home page.</p>
@@ -1065,7 +1153,7 @@
                         <!-- Select Property Cards Dual-Box Drag & Drop -->
                         <div style="display: flex; justify-content: space-between; align-items: center; margin: 24px 0 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
                             <span style="font-size: 13px; font-weight: 700; color: #BFA16A; text-transform: uppercase; letter-spacing: 0.5px;">
-                                Select {{ $isGuidesMainPage ? 'Guide' : 'Property' }} Cards (Drag &amp; Drop Between Boxes):
+                                Select {{ $isGuidesMainPage ? 'Guide' : ($isPlotsMainPage ? 'Plot' : 'Property') }} Cards (Drag &amp; Drop Between Boxes):
                             </span>
                             <span style="font-size: 12px; color: #64748b;">
                                 Drag and drop cards between boxes or click (+ Add) / (✕ Remove)
@@ -1080,9 +1168,9 @@
                                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;">
                                     <div>
                                         <strong style="font-size: 13.5px; color: #1e293b; display: flex; align-items: center; gap: 6px;">
-                                            📁 Available {{ $isGuidesMainPage ? 'Guide' : 'Property' }} Cards ( <span id="availableCount">0</span> )
+                                            📁 Available {{ $isGuidesMainPage ? 'Guide' : ($isPlotsMainPage ? 'Plot' : 'Property') }} Cards ( <span id="availableCount">0</span> )
                                         </strong>
-                                        <span style="font-size: 11.5px; color: #64748b;">{{ $isGuidesMainPage ? 'All published guide cards in your system' : 'All created property cards in your system' }}</span>
+                                        <span style="font-size: 11.5px; color: #64748b;">{{ $isGuidesMainPage ? 'All published guide cards in your system' : ($isPlotsMainPage ? 'All published plot cards in your system' : 'All created property cards in your system') }}</span>
                                     </div>
                                     <button type="button" onclick="selectAllProjects()" style="background: none; border: none; font-size: 11.5px; color: #15803d; cursor: pointer; text-decoration: underline; font-weight: 600;">+ Select All</button>
                                 </div>
@@ -1174,8 +1262,8 @@
                             <h2>{{ $sec->section_name ?: 'Content' }} Editor</h2>
                             @if($isProjectOrCommunity)
                                 <p>WYSIWYG editor for page content, headings, and descriptions.</p>
-                            @elseif($isGuidesMainPage)
-                                <p>Visual WYSIWYG editor for the Long Content (detailed body) shown on the Guides main page.</p>
+                            @elseif($isGuidesMainPage || $isPlotsMainPage || $isPlotEdit)
+                                <p>Visual WYSIWYG editor for the Long Content (detailed body).</p>
                             @else
                                 <p>Visual WYSIWYG editors for Short Content (beside appointment form) and Long Content (detailed body).</p>
                             @endif
@@ -1183,7 +1271,7 @@
                         <span class="adm-chip">content section</span>
                     </div>
                     <div class="adm-card-body">
-                        @if(!$isProjectOrCommunity && !$isGuidesMainPage)
+                        @if(!$isProjectOrCommunity && !$isGuidesMainPage && !$isPlotsMainPage && !$isPlotEdit)
                             <div class="adm-field" style="margin-bottom: 24px;">
                                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
                                     <label class="adm-label" for="content_intro_{{ $sec->id }}" style="font-weight: 700; font-size: 13px; color: #111827; margin-bottom: 0; display: block;">
@@ -1512,6 +1600,140 @@
                 </div>
             </div>
 
+        @elseif($sec->section_key === 'plot_cards')
+            <!-- PLOT CARDS TAB -->
+            <div id="tab-plot_cards" class="tab-pane {{ $currentTab === 'plot_cards' ? 'active' : '' }}">
+                <div class="adm-card">
+                    <div class="adm-card-head">
+                        <div>
+                            <h2>Plot Cards</h2>
+                        </div>
+                        <label class="adm-check">
+                            <input type="checkbox" name="section_visible[plot_cards]" value="1" {{ old('section_visible.plot_cards', $sec->is_visible ?? true) ? 'checked' : '' }}>
+                            <strong>Show on Page</strong>
+                        </label>
+                    </div>
+                    <div class="adm-card-body">
+                        <div class="adm-form-row">
+                            @php
+                                $pcSecContent = is_array($sContent ?? null) ? $sContent : [];
+                                $pcHeadingVal = array_key_exists('heading', $pcSecContent) ? (string) ($pcSecContent['heading'] ?? '') : 'Available Plots';
+                            @endphp
+                            <div class="adm-field">
+                                <label class="adm-label">Section Heading</label>
+                                <input type="text" name="sections[plot_cards][heading]" value="{{ old('sections.plot_cards.heading', $pcHeadingVal) }}" class="adm-input" placeholder="Leave blank to hide heading">
+                            </div>
+                            <div class="adm-field">
+                                <label class="adm-label">Section Subtitle</label>
+                                <input type="text" name="sections[plot_cards][subtitle]" value="{{ old('sections.plot_cards.subtitle', $pcSecContent['subtitle'] ?? '') }}" class="adm-input">
+                            </div>
+                        </div>
+
+                        @php
+                            $plotsList = $allPlots ?? \App\Models\Plot::where('is_active', true)->orderBy('order', 'asc')->orderBy('id', 'desc')->get();
+                            $hasPlotDualSubmitted = !empty($pcSecContent['dual_boxes_submitted']) || isset($pcSecContent['unselected_ids']);
+                            $rawSelectedPlotIds = old('sections.plot_cards.selected_ids', $pcSecContent['selected_ids'] ?? null);
+                            if (is_array($rawSelectedPlotIds)) {
+                                $selectedPlotIds = array_values(array_filter(array_map('intval', $rawSelectedPlotIds)));
+                            } elseif (!$hasPlotDualSubmitted) {
+                                // By default, all active plots are selected
+                                $selectedPlotIds = $plotsList->pluck('id')->map(fn($id) => (int) $id)->values()->all();
+                            } else {
+                                $selectedPlotIds = [];
+                            }
+                            if (!$hasPlotDualSubmitted && empty($selectedPlotIds) && $plotsList->isNotEmpty()) {
+                                $selectedPlotIds = $plotsList->pluck('id')->map(fn($id) => (int) $id)->values()->all();
+                            }
+                            $plotsById = $plotsList->keyBy('id');
+                        @endphp
+
+                        <!-- Select Plot Cards Dual-Box Drag & Drop -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin: 24px 0 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+                            <span style="font-size: 13px; font-weight: 700; color: #BFA16A; text-transform: uppercase; letter-spacing: 0.5px;">
+                                Select Plot Cards (Drag &amp; Drop Between Boxes):
+                            </span>
+                            <span style="font-size: 12px; color: #64748b;">
+                                Drag and drop cards between boxes or click (+ Add) / (✕ Remove)
+                            </span>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <!-- BOX 1: Available / Unselected Plot Cards -->
+                            <div style="background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 16px; display: flex; flex-direction: column;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;">
+                                    <div>
+                                        <strong style="font-size: 13.5px; color: #1e293b; display: flex; align-items: center; gap: 6px;">
+                                            📁 Available Plot Cards ( <span id="plotAvailableCount">0</span> )
+                                        </strong>
+                                        <span style="font-size: 11.5px; color: #64748b;">All created plot cards in your system</span>
+                                    </div>
+                                    <button type="button" onclick="plotSelectAllCards()" style="background: none; border: none; font-size: 11.5px; color: #15803d; cursor: pointer; text-decoration: underline; font-weight: 600;">+ Select All</button>
+                                </div>
+
+                                <div id="box1_plotAvailableCards" ondragover="plotAllowDropCard(event)" ondrop="plotDropCardToAvailable(event)" style="display: flex; flex-direction: column; gap: 8px; min-height: 320px; max-height: 520px; overflow-y: auto; padding: 4px;">
+                                    @foreach($plotsList as $pl)
+                                        @if(!in_array((int) $pl->id, $selectedPlotIds, true))
+                                            <div class="dual-plot-card" id="plot_dual_card_{{ $pl->id }}" data-id="{{ $pl->id }}" draggable="true" ondragstart="plotDragCardStart(event)" ondragend="plotDragCardEnd(event)" style="display: flex; align-items: center; gap: 10px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: all 0.15s ease;">
+                                                <span style="color: #94a3b8; font-size: 14px; cursor: grab; user-select: none;">⠿</span>
+                                                <img src="{{ $pl->image_url }}" alt="" style="width: 48px; height: 34px; object-fit: cover; border-radius: 5px; border: 1px solid #cbd5e1; flex-shrink: 0; background: #f1f5f9;">
+                                                <div style="flex: 1; min-width: 0;">
+                                                    <strong class="dual-card-title" style="display: block; font-size: 13px; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $pl->title }}</strong>
+                                                    <span style="font-size: 11px; color: #64748b;">{{ $pl->price ?: ($pl->sq ?: ($pl->location_label ?: 'Plot')) }}</span>
+                                                </div>
+                                                <button type="button" onclick="plotMoveCardToSelected({{ $pl->id }})" title="Add to page" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; border-radius: 6px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
+                                                    + Add
+                                                </button>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                </div>
+                            </div>
+
+                            <!-- BOX 2: Selected Plot Cards for This Page -->
+                            <div style="background: #ffffff; border: 1.5px solid #BFA16A; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(191, 161, 106, 0.1);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;">
+                                    <div>
+                                        <strong style="font-size: 13.5px; color: #BFA16A; display: flex; align-items: center; gap: 6px;">
+                                            ✓ Selected Cards for This Page ( <span id="plotSelectedCount">0</span> )
+                                        </strong>
+                                        <span style="font-size: 11.5px; color: #64748b;">Cards displayed on this page</span>
+                                    </div>
+                                    <button type="button" onclick="plotClearAllSelectedCards()" style="background: none; border: none; font-size: 11.5px; color: #ef4444; cursor: pointer; text-decoration: underline;">Clear All</button>
+                                </div>
+
+                                <div id="box2_plotSelectedCards" ondragover="plotAllowDropCard(event)" ondrop="plotDropCardToSelected(event)" style="display: flex; flex-direction: column; gap: 8px; min-height: 320px; max-height: 520px; overflow-y: auto; padding: 4px; border-radius: 8px;">
+                                    <div id="plotSelectedCardsEmptyState" style="text-align: center; padding: 70px 20px; border: 2px dashed #e2e8f0; border-radius: 8px; color: #94a3b8; display: none;">
+                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.8" style="margin: 0 auto 10px; display: block;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                                        <strong style="display: block; font-size: 14px; color: #475569; margin-bottom: 4px;">Drag Cards Here</strong>
+                                        <span style="font-size: 12px; color: #94a3b8;">Drag cards from the available box or click (+ Add)</span>
+                                    </div>
+
+                                    @foreach($selectedPlotIds as $pid)
+                                        @php $pl = $plotsById->get($pid); @endphp
+                                        @if($pl)
+                                            <div class="dual-plot-card" id="plot_dual_card_{{ $pl->id }}" data-id="{{ $pl->id }}" draggable="true" ondragstart="plotDragCardStart(event)" ondragend="plotDragCardEnd(event)" style="display: flex; align-items: center; gap: 10px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 9px 12px; cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: all 0.15s ease;">
+                                                <span style="color: #94a3b8; font-size: 14px; cursor: grab; user-select: none;">⠿</span>
+                                                <img src="{{ $pl->image_url }}" alt="" style="width: 48px; height: 34px; object-fit: cover; border-radius: 5px; border: 1px solid #cbd5e1; flex-shrink: 0; background: #f1f5f9;">
+                                                <div style="flex: 1; min-width: 0;">
+                                                    <strong class="dual-card-title" style="display: block; font-size: 13px; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $pl->title }}</strong>
+                                                    <span style="font-size: 11px; color: #64748b;">{{ $pl->price ?: ($pl->sq ?: ($pl->location_label ?: 'Plot')) }}</span>
+                                                </div>
+                                                <button type="button" onclick="plotMoveCardToAvailable({{ $pl->id }})" title="Remove from page" style="background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; border-radius: 6px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
+                                                    ✕ Remove
+                                                </button>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                </div>
+
+                                <div id="plotSelectedCardsInputsContainer"></div>
+                                <div id="plotUnselectedCardsInputsContainer"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         @elseif($sec->section_key === 'faq')
             <!-- FAQ TAB -->
             <div id="tab-faq" class="tab-pane {{ $currentTab === 'faq' ? 'active' : '' }}">
@@ -1576,41 +1798,56 @@
                         <span class="adm-chip">contact</span>
                     </div>
                     <div class="adm-card-body">
+                        @php
+                            $cPreVal = trim((string) ($sContent['pretitle'] ?? '')) ?: "LET'S CONNECT";
+                            $cHeadVal = trim((string) ($sContent['heading'] ?? '')) ?: 'Invest in Your Future';
+                            $cSubVal = trim((string) ($sContent['subtitle'] ?? ''));
+                            if ($cSubVal === '' && ($isPlotEdit ?? false)) {
+                                $cSubVal = 'Discover residential and commercial properties across Pakistan. Connect with our team to explore available properties that suit your needs.';
+                            }
+                            $cFSmallVal = trim((string) ($sContent['form_small'] ?? '')) ?: 'REQUEST';
+                            $cFLargeVal = trim((string) ($sContent['form_large'] ?? '')) ?: 'A CALL BACK';
+                            $cSubmitVal = trim((string) ($sContent['submit_button'] ?? '')) ?: 'REQUEST NOW';
+                            $cBgRaw = trim((string) ($sContent['bg_image'] ?? ''));
+                            if ($cBgRaw === '' && ($isPlotEdit ?? false)) {
+                                $cBgRaw = '/images/form image.webp';
+                            }
+                        @endphp
                         <div class="adm-field">
                             <label class="adm-label" for="sec_contact_pretitle">Pretitle / Eyebrow</label>
-                            <input type="text" id="sec_contact_pretitle" name="sections[contact][pretitle]" value="{{ $sContent['pretitle'] ?? "LET'S CONNECT" }}" class="adm-input">
+                            <input type="text" id="sec_contact_pretitle" name="sections[contact][pretitle]" value="{{ $cPreVal }}" class="adm-input">
                         </div>
 
                         <div class="adm-field">
                             <label class="adm-label" for="sec_contact_heading">Main Heading</label>
-                            <input type="text" id="sec_contact_heading" name="sections[contact][heading]" value="{{ $sContent['heading'] ?? 'Invest in Your Future' }}" class="adm-input" required>
+                            <input type="text" id="sec_contact_heading" name="sections[contact][heading]" value="{{ $cHeadVal }}" class="adm-input" required>
                         </div>
 
                         <div class="adm-field">
                             <label class="adm-label" for="sec_contact_subtitle">Subtitle / Description</label>
-                            <textarea id="sec_contact_subtitle" name="sections[contact][subtitle]" class="adm-textarea" rows="3">{{ $sContent['subtitle'] ?? '' }}</textarea>
+                            <textarea id="sec_contact_subtitle" name="sections[contact][subtitle]" class="adm-textarea" rows="3">{{ $cSubVal }}</textarea>
                         </div>
 
                         <div class="adm-form-row">
                             <div class="adm-field">
                                 <label class="adm-label" for="sec_contact_f_small">Form Small Title</label>
-                                <input type="text" id="sec_contact_f_small" name="sections[contact][form_small]" value="{{ $sContent['form_small'] ?? 'REQUEST' }}" class="adm-input">
+                                <input type="text" id="sec_contact_f_small" name="sections[contact][form_small]" value="{{ $cFSmallVal }}" class="adm-input">
                             </div>
                             <div class="adm-field">
                                 <label class="adm-label" for="sec_contact_f_large">Form Large Title</label>
-                                <input type="text" id="sec_contact_f_large" name="sections[contact][form_large]" value="{{ $sContent['form_large'] ?? 'A CALL BACK' }}" class="adm-input">
+                                <input type="text" id="sec_contact_f_large" name="sections[contact][form_large]" value="{{ $cFLargeVal }}" class="adm-input">
                             </div>
                         </div>
 
                         <div class="adm-field">
                             <label class="adm-label" for="sec_contact_submit">Submit Button Label</label>
-                            <input type="text" id="sec_contact_submit" name="sections[contact][submit_button]" value="{{ $sContent['submit_button'] ?? 'REQUEST NOW' }}" class="adm-input">
+                            <input type="text" id="sec_contact_submit" name="sections[contact][submit_button]" value="{{ $cSubmitVal }}" class="adm-input">
                         </div>
 
                         <div class="adm-field">
                             <label class="adm-label">Section Background Image (Upload / Change)</label>
                             @php
-                                $cBg = $sContent['bg_image'] ?? '';
+                                $cBg = $cBgRaw;
                                 if ($cBg && !str_starts_with($cBg, 'http') && !str_starts_with($cBg, '/')) {
                                     $cBg = asset($cBg);
                                 }
@@ -1621,7 +1858,7 @@
                                     <div class="adm-file-row">
                                         <input type="file" name="section_files[contact][bg_image]" accept="image/*" class="adm-file-input" onchange="previewItemImage(this)">
                                     </div>
-                                    <input type="text" name="sections[contact][bg_image]" value="{{ $sContent['bg_image'] ?? '' }}" class="adm-input" placeholder="Or enter image path">
+                                    <input type="text" name="sections[contact][bg_image]" value="{{ $cBgRaw }}" class="adm-input" placeholder="Or enter image path">
                                     <div class="adm-help">Upload a photo from your computer or enter an image path / URL.</div>
                                 </div>
                             </div>
@@ -5947,13 +6184,27 @@
         }
     }
 
-    const ALL_CARD_ATTRIBUTES = ['New', 'Offer', 'Off plan', 'Ready'];
+    const ALL_CARD_ATTRIBUTES = {!! json_encode($isPlotEdit ? ['FOR SALE', 'Plot'] : ['New', 'Offer', 'Off plan', 'Ready']) !!};
     const ATTR_STYLES = {
+        'FOR SALE': { bg: '#faf6f0', border: 'rgba(191,161,106,0.3)', text: '#BFA16A', activeBg: '#BFA16A' },
+        'Plot':     { bg: '#f1f5f9', border: '#cbd5e1', text: '#334155', activeBg: '#BFA16A' },
         'New':      { bg: '#faf6f0', border: 'rgba(191,161,106,0.3)', text: '#BFA16A', activeBg: '#BFA16A' },
         'Offer':    { bg: '#fffbeb', border: '#fde68a', text: '#92400e', activeBg: '#d97706' },
         'Off plan': { bg: '#f1f5f9', border: '#cbd5e1', text: '#334155', activeBg: '#BFA16A' },
         'Ready':    { bg: '#faf6f0', border: 'rgba(191,161,106,0.3)', text: '#BFA16A', activeBg: '#BFA16A' }
     };
+
+    function addCustomPlotBadge() {
+        const inp = document.getElementById('customPlotBadgeInput');
+        if (!inp || !window.pageBadgeManager) return;
+        const val = (inp.value || '').trim();
+        if (!val) return;
+        if (!ALL_CARD_ATTRIBUTES.includes(val)) {
+            ALL_CARD_ATTRIBUTES.push(val);
+        }
+        window.pageBadgeManager.add(val);
+        inp.value = '';
+    }
 
     class BadgeManager {
         constructor(prefix, initialSelected = []) {
@@ -6710,8 +6961,166 @@
         @endif
     }
 
+    /* ========================================================================= */
+    /* PLOT CARDS DUAL-BOX DRAG & DROP PICKER                                    */
+    /* ========================================================================= */
+    let draggedPlotCardId = null;
+
+    function plotDragCardStart(e) {
+        draggedPlotCardId = e.currentTarget.id;
+        e.dataTransfer.setData('text/plain', draggedPlotCardId);
+        e.currentTarget.style.opacity = '0.5';
+    }
+
+    function plotDragCardEnd(e) {
+        e.currentTarget.style.opacity = '1';
+        draggedPlotCardId = null;
+    }
+
+    function plotAllowDropCard(e) {
+        e.preventDefault();
+    }
+
+    function plotDropCardToSelected(e) {
+        e.preventDefault();
+        const cardId = e.dataTransfer.getData('text/plain') || draggedPlotCardId;
+        const card = cardId ? document.getElementById(cardId) : null;
+        const box2 = document.getElementById('box2_plotSelectedCards');
+        if (!card || !box2 || !card.classList.contains('dual-plot-card')) return;
+        box2.appendChild(card);
+        plotSetCardToSelectedStyle(card, card.getAttribute('data-id'));
+        plotUpdateDualBoxState();
+    }
+
+    function plotDropCardToAvailable(e) {
+        e.preventDefault();
+        const cardId = e.dataTransfer.getData('text/plain') || draggedPlotCardId;
+        const card = cardId ? document.getElementById(cardId) : null;
+        const box1 = document.getElementById('box1_plotAvailableCards');
+        if (!card || !box1 || !card.classList.contains('dual-plot-card')) return;
+        box1.appendChild(card);
+        plotSetCardToAvailableStyle(card, card.getAttribute('data-id'));
+        plotUpdateDualBoxState();
+    }
+
+    function plotMoveCardToSelected(id) {
+        const card = document.getElementById('plot_dual_card_' + id);
+        const box2 = document.getElementById('box2_plotSelectedCards');
+        if (!card || !box2) return;
+        box2.appendChild(card);
+        plotSetCardToSelectedStyle(card, id);
+        plotUpdateDualBoxState();
+    }
+
+    function plotMoveCardToAvailable(id) {
+        const card = document.getElementById('plot_dual_card_' + id);
+        const box1 = document.getElementById('box1_plotAvailableCards');
+        if (!card || !box1) return;
+        box1.appendChild(card);
+        plotSetCardToAvailableStyle(card, id);
+        plotUpdateDualBoxState();
+    }
+
+    function plotClearAllSelectedCards() {
+        const box1 = document.getElementById('box1_plotAvailableCards');
+        const box2 = document.getElementById('box2_plotSelectedCards');
+        if (!box1 || !box2) return;
+        Array.from(box2.querySelectorAll('.dual-plot-card')).forEach(card => {
+            box1.appendChild(card);
+            plotSetCardToAvailableStyle(card, card.getAttribute('data-id'));
+        });
+        plotUpdateDualBoxState();
+    }
+
+    function plotSelectAllCards() {
+        const box1 = document.getElementById('box1_plotAvailableCards');
+        const box2 = document.getElementById('box2_plotSelectedCards');
+        if (!box1 || !box2) return;
+        Array.from(box1.querySelectorAll('.dual-plot-card')).forEach(card => {
+            box2.appendChild(card);
+            plotSetCardToSelectedStyle(card, card.getAttribute('data-id'));
+        });
+        plotUpdateDualBoxState();
+    }
+
+    function plotSetCardToSelectedStyle(card, id) {
+        card.style.background = '#f0fdf4';
+        card.style.borderColor = '#86efac';
+        const btn = card.querySelector('button');
+        if (btn) {
+            btn.setAttribute('onclick', `plotMoveCardToAvailable(${id})`);
+            btn.setAttribute('title', 'Remove from page');
+            btn.style.background = '#fef2f2';
+            btn.style.borderColor = '#fecaca';
+            btn.style.color = '#dc2626';
+            btn.innerHTML = '✕ Remove';
+        }
+    }
+
+    function plotSetCardToAvailableStyle(card, id) {
+        card.style.background = '#ffffff';
+        card.style.borderColor = '#e2e8f0';
+        const btn = card.querySelector('button');
+        if (btn) {
+            btn.setAttribute('onclick', `plotMoveCardToSelected(${id})`);
+            btn.setAttribute('title', 'Add to page');
+            btn.style.background = '#f0fdf4';
+            btn.style.borderColor = '#bbf7d0';
+            btn.style.color = '#15803d';
+            btn.innerHTML = '+ Add';
+        }
+    }
+
+    function plotUpdateDualBoxState() {
+        const box1 = document.getElementById('box1_plotAvailableCards');
+        const box2 = document.getElementById('box2_plotSelectedCards');
+        if (!box1 || !box2) return;
+
+        const availCards = box1.querySelectorAll('.dual-plot-card');
+        const selCards   = box2.querySelectorAll('.dual-plot-card');
+
+        const availSpan = document.getElementById('plotAvailableCount');
+        const selSpan   = document.getElementById('plotSelectedCount');
+        const emptyState = document.getElementById('plotSelectedCardsEmptyState');
+        const selInputs  = document.getElementById('plotSelectedCardsInputsContainer');
+        const unselInputs = document.getElementById('plotUnselectedCardsInputsContainer');
+
+        if (availSpan) availSpan.textContent = availCards.length;
+        if (selSpan) selSpan.textContent = selCards.length;
+        if (emptyState) emptyState.style.display = selCards.length === 0 ? 'block' : 'none';
+
+        if (selInputs) {
+            selInputs.innerHTML = '<input type="hidden" name="plot_dual_boxes_submitted" value="1"><input type="hidden" name="sections[plot_cards][dual_boxes_submitted]" value="1">';
+            selCards.forEach(card => {
+                const id = card.getAttribute('data-id');
+                if (id) {
+                    const inp = document.createElement('input');
+                    inp.type = 'hidden';
+                    inp.name = 'sections[plot_cards][selected_ids][]';
+                    inp.value = id;
+                    selInputs.appendChild(inp);
+                }
+            });
+        }
+
+        if (unselInputs) {
+            unselInputs.innerHTML = '';
+            availCards.forEach(card => {
+                const id = card.getAttribute('data-id');
+                if (id) {
+                    const inp = document.createElement('input');
+                    inp.type = 'hidden';
+                    inp.name = 'sections[plot_cards][unselected_ids][]';
+                    inp.value = id;
+                    unselInputs.appendChild(inp);
+                }
+            });
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
         updateDualBoxState();
+        plotUpdateDualBoxState();
 
         if (document.getElementById('page_selected_badges')) {
             let initialBadges = [];
@@ -6720,6 +7129,11 @@
                 initialBadges = JSON.parse(raw);
             } catch(e) {
                 initialBadges = [];
+            }
+            if (Array.isArray(initialBadges)) {
+                initialBadges.forEach(b => {
+                    if (b && !ALL_CARD_ATTRIBUTES.includes(b)) ALL_CARD_ATTRIBUTES.push(b);
+                });
             }
             window.pageBadgeManager = new BadgeManager('page', initialBadges);
         }

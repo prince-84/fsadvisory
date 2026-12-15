@@ -300,6 +300,7 @@
                 $isAmenitiesActive = request()->routeIs('admin.amenities.*');
                 $isBlogsActive = request()->routeIs('admin.blogs.*');
                 $isGuidesActive = request()->routeIs('admin.guides.*');
+                $isPlotsActive = request()->routeIs('admin.plots.*');
             @endphp
             <a href="{{ route('admin.pages.index') }}" id="navPages" class="adm-nav-link {{ $isPagesActive ? 'is-active' : '' }}">
                 @include('admin.partials.icon', ['name' => 'file']) Pages
@@ -316,14 +317,17 @@
             <a href="{{ route('admin.developers.index') }}" id="navDevelopers" class="adm-nav-link {{ $isDevelopersActive ? 'is-active' : '' }}">
                 @include('admin.partials.icon', ['name' => 'developer']) Developer
             </a>
-            <a href="{{ route('admin.amenities.index') }}" id="navAmenities" class="adm-nav-link {{ $isAmenitiesActive ? 'is-active' : '' }}">
-                @include('admin.partials.icon', ['name' => 'amenities', 'size' => 16]) Amenities
-            </a>
             <a href="{{ route('admin.blogs.index') }}" id="navBlogs" class="adm-nav-link {{ $isBlogsActive ? 'is-active' : '' }}">
                 @include('admin.partials.icon', ['name' => 'book']) Blog
             </a>
             <a href="{{ route('admin.guides.index') }}" id="navGuides" class="adm-nav-link {{ $isGuidesActive ? 'is-active' : '' }}">
                 @include('admin.partials.icon', ['name' => 'list']) Guide
+            </a>
+            <a href="{{ route('admin.plots.index') }}" id="navPlots" class="adm-nav-link {{ $isPlotsActive ? 'is-active' : '' }}">
+                @include('admin.partials.icon', ['name' => 'map-pin']) Plot
+            </a>
+            <a href="{{ route('admin.amenities.index') }}" id="navAmenities" class="adm-nav-link {{ $isAmenitiesActive ? 'is-active' : '' }}">
+                @include('admin.partials.icon', ['name' => 'amenities', 'size' => 16]) Amenities
             </a>
         @endif
 

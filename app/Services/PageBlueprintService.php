@@ -67,6 +67,12 @@ class PageBlueprintService
                 'icon' => 'globe',
                 'default_order' => 10,
             ],
+            'plot_cards' => [
+                'name' => 'Plot Cards',
+                'description' => 'Plot listing cards grid displayed above FAQs',
+                'icon' => 'building',
+                'default_order' => 11,
+            ],
             'faq' => [
                 'name' => 'FAQ Accordion',
                 'description' => 'Interactive accordion with frequently asked questions & rich answers',
@@ -196,6 +202,12 @@ class PageBlueprintService
                 'title' => '',
                 'description' => '',
                 'items' => [],
+            ],
+
+            'plot_cards' => [
+                'heading' => 'Available Plots',
+                'subtitle' => '',
+                'selected_ids' => [],
             ],
 
             'master_plan' => [

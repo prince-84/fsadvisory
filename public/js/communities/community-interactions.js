@@ -340,8 +340,12 @@
         item.addEventListener('mouseenter', showDropdown);
         item.addEventListener('mouseleave', hideDropdown);
 
-        // Click to toggle on touch/click
+        // Click to toggle ONLY for <button> or href="#" (let <a href="/projects"> navigate!)
         btn.addEventListener('click', function(e) {
+          var href = btn.tagName === 'A' ? (btn.getAttribute('href') || '').trim() : '';
+          if (href && href !== '#') {
+            return;
+          }
           e.preventDefault();
           e.stopPropagation();
           var isOpen = dropdown.classList.contains('dropdownOpen');
@@ -565,6 +569,19 @@
         header.addEventListener('click', function(e) {
           e.preventDefault();
           var isOpen = body.style.display === 'block';
+          if (!isOpen) {
+            accordionItems.forEach(function(otherItem) {
+              if (otherItem === item || otherItem.classList.contains('faqItem') || (otherItem.id && otherItem.id.indexOf('faqItem-') === 0)) return;
+              var otherBody = otherItem.querySelector('div[class*="accordionBody"], div[class*="faqAnswer"], div[class*="content"]');
+              var otherHeader = otherItem.querySelector('button, div[class*="accordionHeader"], div[class*="faqQuestion"], div[class*="header"]');
+              if (otherBody) otherBody.style.display = 'none';
+              var otherIcon = otherHeader ? otherHeader.querySelector('svg') : null;
+              if (otherIcon) {
+                otherIcon.style.transform = 'rotate(0deg)';
+                otherIcon.style.transition = 'transform 0.3s ease';
+              }
+            });
+          }
           body.style.display = isOpen ? 'none' : 'block';
           var icon = header.querySelector('svg');
           if (icon) {
