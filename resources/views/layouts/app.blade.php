@@ -14,15 +14,19 @@
     $sectionMetaDesc = trim($__env->yieldContent('meta_description'));
     $sectionCanonical = trim($__env->yieldContent('canonical'));
     $sectionOgImage = trim($__env->yieldContent('og_image'));
-    $pageMetaTitle = $sectionTitle ?: ($activePage?->meta_title ?: ($siteDefaultTitle ?: 'FS Real Estate Advisory | Top Real Estate Agency in Pakistan'));
-    $pageMetaDesc = $sectionMetaDesc ?: ($activePage?->meta_description ?: ($siteDefaultDesc ?: 'New launch projects by Emaar, HMR, Saima, Al Ghafoor & Naya Nazimabad – check prices, floor plans & payment plans. Book now with FS Real Estate Advisory.'));
+    $pageMetaTitle = $sectionTitle !== '' ? $sectionTitle : trim((string) ($activePage?->meta_title ?? ''));
+    $pageMetaDesc = $sectionMetaDesc !== '' ? $sectionMetaDesc : trim((string) ($activePage?->meta_description ?? ''));
     $pageMetaKeywords = $activePage?->meta_keywords ?: ($siteDefaultKeywords ?: 'FS Real Estate Advisory, Real Estate Pakistan, Property Investment Pakistan, Luxury Apartments, Villas for Sale, Commercial Projects');
     $pageOgImage = $sectionOgImage ?: ($activePage?->og_image ? (str_starts_with($activePage->og_image, 'http') ? $activePage->og_image : asset($activePage->og_image)) : asset('images/hero/slide-1.webp'));
     $pageCanonicalUrl = canonical_url($sectionCanonical ?: null);
 @endphp
-    <title>{{ $pageMetaTitle }}</title> 
+    @if($pageMetaTitle !== '')
+    <title>{{ $pageMetaTitle }}</title>
+    @endif
     <link rel="canonical" href="{{ $pageCanonicalUrl }}" />
+    @if($pageMetaDesc !== '')
     <meta name="description" content="{{ $pageMetaDesc }}">
+    @endif
     <meta name="keywords" content="{{ $pageMetaKeywords }}">
     <meta name="author" content="FS Real Estate Advisory">
     @php

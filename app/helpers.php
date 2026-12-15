@@ -874,8 +874,23 @@ if (! function_exists('render_header_schemas')) {
                     if ($rawPrice === '') {
                         $rawPrice = trim((string) ($hlContent['highlight_1'] ?? ($hlContent['price'] ?? ($projModel->price ?? ''))));
                     }
-                    if ($rawPrice !== '' && preg_match('/^(?:PKR|AED|RS\.?|USD|\$)?\s*([\d,]+(?:\.\d+)?)\s*$/i', $rawPrice, $pm)) {
-                        $schemaPrice = str_replace(',', '', $pm[1]);
+                    if ($rawPrice !== '' && preg_match('/^(?:PKR|AED|RS\.?|USD|\$)?\s*([\d,]+(?:\.\d+)?)\s*(lakh|lakhs|lac|lacs|crore|crores|cr|million|m|thousand|hazar|k)?\s*$/i', $rawPrice, $pm)) {
+                        $numVal = (float) str_replace(',', '', $pm[1]);
+                        $unit = strtolower($pm[2] ?? '');
+                        $multiplier = match ($unit) {
+                            'lakh', 'lakhs', 'lac', 'lacs' => 100000,
+                            'crore', 'crores', 'cr'        => 10000000,
+                            'million', 'm'                 => 1000000,
+                            'thousand', 'hazar', 'k'       => 1000,
+                            default                        => 1,
+                        };
+                        if ($multiplier > 1) {
+                            $schemaPrice = number_format((float) round($numVal * $multiplier), 0, '.', ',');
+                        } else {
+                            $schemaPrice = fmod($numVal, 1.0) == 0.0
+                                ? number_format($numVal, 0, '.', ',')
+                                : number_format($numVal, 2, '.', ',');
+                        }
                     } else {
                         $schemaPrice = $rawPrice !== '' ? $rawPrice : 'Coming Soon';
                     }

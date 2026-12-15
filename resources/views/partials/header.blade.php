@@ -100,7 +100,7 @@
                     </li>
                 @endif
                 <li class="navItem">
-                    <a href="#faq" class="navLink" onclick="fsScrollToNavSection(event, 'faq')">FAQ</a>
+                    <a href="/plots" class="navLink {{ (request()->is('plots') || request()->is('plot*')) ? 'navLinkActive' : '' }}">PLOTS</a>
                 </li>
                 <li class="navItem">
                     <a href="/contact-us" class="navLink {{ (request()->is('contact-us*') || request()->is('contact*')) ? 'navLinkActive' : '' }}">CONTACT US</a>
@@ -237,7 +237,7 @@
         </li>
         @endif
         <li>
-            <a href="#faq" class="mobileNavLink" onclick="fsScrollToNavSection(event, 'faq')">FAQ</a>
+            <a href="/plots" class="mobileNavLink">PLOTS</a>
         </li>
         <li>
             <a href="/contact-us" class="mobileNavLink">CONTACT US</a>

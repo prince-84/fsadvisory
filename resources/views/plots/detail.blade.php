@@ -54,8 +54,12 @@
         ?: trim((string) ($bodyContent['body'] ?? ''));
 @endphp
 
-@section('title', ($page?->meta_title ?: ($plotTitle ?: ($plot->title ?? 'Plot'))) . ' | FS Real Estate Advisory')
-@section('meta_description', $page?->meta_description ?: '')
+@php
+    $seoMetaTitle = trim((string) ($page?->meta_title ?? ''));
+    $seoMetaDesc  = trim((string) ($page?->meta_description ?? ''));
+@endphp
+@section('title', $seoMetaTitle)
+@section('meta_description', $seoMetaDesc)
 
 @section('content')
 <style>
