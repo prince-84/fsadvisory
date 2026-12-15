@@ -826,10 +826,96 @@ if (! function_exists('render_header_schemas')) {
                     . "\n    </script>\n";
             }
 
+            $productSchemaString = '';
+            if ($page !== null && $blog === null) {
+                $projModel = \App\Models\Project::with('developerRel')
+                    ->where('page_id', $page->id)
+                    ->orWhere('slug', $page->slug)
+                    ->first();
+
+                if ($projModel) {
+                    $cleanProjSlug = ltrim(preg_replace('#^project/#', '', trim((string) ($projModel->slug ?: $page->slug), '/')), '/');
+                    $projUrl = 'https://fsadvisory.pk/project/' . $cleanProjSlug;
+
+                    $heroSec = $page->sections->firstWhere('section_key', 'hero');
+                    $aboutSec = $page->sections->firstWhere('section_key', 'about');
+                    $hlSec = $page->sections->firstWhere('section_key', 'highlights');
+
+                    $heroSub = trim(strip_tags((string) ($heroSec?->content['subtitle'] ?? ($heroSec?->content['tagline'] ?? ''))));
+                    $aboutDesc = trim(strip_tags((string) ($aboutSec?->content['description'] ?? ($aboutSec?->content['body'] ?? ''))));
+                    $projDesc = $heroSub ?: ($aboutDesc ?: trim(strip_tags((string) ($page->meta_description ?: ($projModel->headline ?? '')))));
+                    $projDesc = trim(preg_replace('/\s+/', ' ', $projDesc));
+
+                    $rawImg = trim((string) ($heroSec?->content['bg_image'] ?? ''));
+                    if ($rawImg === '' || $rawImg === '/hero.png') {
+                        $rawImg = trim((string) ($projModel->image ?: ($page->og_image ?? '')));
+                    }
+                    if ($rawImg === '') {
+                        $projImgUrl = 'https://fsadvisory.pk/hero.png';
+                    } elseif (str_starts_with($rawImg, 'http://') || str_starts_with($rawImg, 'https://')) {
+                        $projImgUrl = $rawImg;
+                    } else {
+                        $projImgUrl = 'https://fsadvisory.pk/' . ltrim($rawImg, '/');
+                    }
+
+                    $devName = trim((string) ($projModel->developerRel?->name ?: ($projModel->developer ?: 'FS Real Estate and Advisory')));
+
+                    $hlContent = $hlSec?->content ?? [];
+                    $rawPrice = '';
+                    foreach ((array) ($hlContent['items'] ?? []) as $hlItem) {
+                        if (!is_array($hlItem)) continue;
+                        $lbl = strtolower(trim((string) ($hlItem['label'] ?? '')));
+                        $val = trim((string) ($hlItem['value'] ?? ''));
+                        if ($val !== '' && str_contains($lbl, 'price')) {
+                            $rawPrice = $val;
+                            break;
+                        }
+                    }
+                    if ($rawPrice === '') {
+                        $rawPrice = trim((string) ($hlContent['highlight_1'] ?? ($hlContent['price'] ?? ($projModel->price ?? ''))));
+                    }
+                    if ($rawPrice !== '' && preg_match('/^(?:PKR|AED|RS\.?|USD|\$)?\s*([\d,]+(?:\.\d+)?)\s*$/i', $rawPrice, $pm)) {
+                        $schemaPrice = str_replace(',', '', $pm[1]);
+                    } else {
+                        $schemaPrice = $rawPrice !== '' ? $rawPrice : 'Coming Soon';
+                    }
+
+                    $productSchema = [
+                        '@context' => 'https://schema.org',
+                        '@type' => 'Product',
+                        'name' => trim((string) ($projModel->title ?: ($page->title ?? ''))),
+                        'description' => $projDesc,
+                        'image' => $projImgUrl,
+                        'url' => $projUrl,
+                        'brand' => [
+                            '@type' => 'Brand',
+                            'name' => $devName,
+                        ],
+                        'offers' => [
+                            '@type' => 'Offer',
+                            'priceCurrency' => 'PKR',
+                            'price' => $schemaPrice,
+                            'availability' => 'https://schema.org/InStock',
+                            'url' => $projUrl,
+                            'seller' => [
+                                '@type' => 'Organization',
+                                'name' => 'FS Real Estate and Advisory',
+                                'url' => 'https://fsadvisory.pk/',
+                            ],
+                        ],
+                    ];
+
+                    $productSchemaString = "    <!-- Project Product Schema (JSON-LD) -->\n    <script type=\"application/ld+json\">\n"
+                        . json_encode($productSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
+                        . "\n    </script>\n";
+                }
+            }
+
             return "    <!-- Organization Schema (JSON-LD) -->\n    <script type=\"application/ld+json\">\n"
                 . json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
                 . "\n    </script>\n"
-                . $faqSchemaString;
+                . $faqSchemaString
+                . $productSchemaString;
         } catch (\Throwable $e) {
             return '';
         }
