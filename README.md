@@ -7425,3 +7425,6 @@ php artisan optimize:clear
 - resources/views/partials/sidebar-form-widget.blade.php
 - resources/views/partials/article.blade.php
 - README.md
+
+## Part 192 — City Featured Community Cards Publish Badge Removal
+- Removed the automatic `Publish` status badge (`$commStatus !== 'draft' && $commStatus !== 'sold_out'`) from Featured Community cards in `resources/views/cities/show.blade.php` while preserving the `Sold out` badge for `$isSoldOut`.

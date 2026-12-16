@@ -477,11 +477,6 @@
                                                 $commStatus = $comm->status ?? '';
                                                 $isSoldOut = ($commStatus === 'sold_out');
                                             @endphp
-                                            @if($commStatus && $commStatus !== 'draft' && $commStatus !== 'sold_out')
-                                                <div class="topTags">
-                                                    <span class="badgeTag">{{ ucfirst(str_replace('_', ' ', $commStatus)) }}</span>
-                                                </div>
-                                            @endif
                                             @if($isSoldOut)
                                                 <span style="position:absolute;top:14px;right:14px;background:#ffffff;color:#dc2626;font-size:11.5px;font-weight:800;padding:5px 14px;border-radius:999px;z-index:3;border:1px solid rgba(220,38,38,0.25);box-shadow:0 2px 8px rgba(0,0,0,0.2);">Sold out</span>
                                             @endif
