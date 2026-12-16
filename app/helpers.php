@@ -874,7 +874,8 @@ if (! function_exists('render_header_schemas')) {
                     if ($rawPrice === '') {
                         $rawPrice = trim((string) ($hlContent['highlight_1'] ?? ($hlContent['price'] ?? ($projModel->price ?? ''))));
                     }
-                    if ($rawPrice !== '' && preg_match('/^(?:PKR|AED|RS\.?|USD|\$)?\s*([\d,]+(?:\.\d+)?)\s*(lakh|lakhs|lac|lacs|crore|crores|cr|million|m|thousand|hazar|k)?\s*$/i', $rawPrice, $pm)) {
+                    $schemaPrice = '0';
+                    if ($rawPrice !== '' && preg_match('/^(?:PKR|AED|RS\.?|USD|\$)?\s*([\d,]+(?:\.\d+)?)\s*(?!%)(lakh|lakhs|lac|lacs|crore|crores|cr|million|m|thousand|hazar|k)?\b/i', $rawPrice, $pm)) {
                         $numVal = (float) str_replace(',', '', $pm[1]);
                         $unit = strtolower($pm[2] ?? '');
                         $multiplier = match ($unit) {
@@ -885,15 +886,26 @@ if (! function_exists('render_header_schemas')) {
                             default                        => 1,
                         };
                         if ($multiplier > 1) {
-                            $schemaPrice = number_format((float) round($numVal * $multiplier), 0, '.', ',');
+                            $schemaPrice = (string) (int) round($numVal * $multiplier);
                         } else {
                             $schemaPrice = fmod($numVal, 1.0) == 0.0
-                                ? number_format($numVal, 0, '.', ',')
-                                : number_format($numVal, 2, '.', ',');
+                                ? (string) (int) $numVal
+                                : (string) $numVal;
                         }
-                    } else {
-                        $schemaPrice = $rawPrice !== '' ? $rawPrice : 'Coming Soon';
                     }
+
+                    $offerData = [
+                        '@type' => 'Offer',
+                        'priceCurrency' => 'PKR',
+                        'price' => $schemaPrice,
+                        'availability' => 'https://schema.org/InStock',
+                        'url' => $projUrl,
+                        'seller' => [
+                            '@type' => 'Organization',
+                            'name' => 'FS Real Estate and Advisory',
+                            'url' => 'https://fsadvisory.pk/',
+                        ],
+                    ];
 
                     $productSchema = [
                         '@context' => 'https://schema.org',
@@ -906,18 +918,7 @@ if (! function_exists('render_header_schemas')) {
                             '@type' => 'Brand',
                             'name' => $devName,
                         ],
-                        'offers' => [
-                            '@type' => 'Offer',
-                            'priceCurrency' => 'PKR',
-                            'price' => $schemaPrice,
-                            'availability' => 'https://schema.org/InStock',
-                            'url' => $projUrl,
-                            'seller' => [
-                                '@type' => 'Organization',
-                                'name' => 'FS Real Estate and Advisory',
-                                'url' => 'https://fsadvisory.pk/',
-                            ],
-                        ],
+                        'offers' => $offerData,
                     ];
 
                     $productSchemaString = "    <!-- Project Product Schema (JSON-LD) -->\n    <script type=\"application/ld+json\">\n"
@@ -934,6 +935,45 @@ if (! function_exists('render_header_schemas')) {
         } catch (\Throwable $e) {
             return '';
         }
+    }
+}
+
+if (!function_exists('clean_meta_text')) {
+    /**
+     * Decode any &amp; entities stored in DB and output plain & in meta/title tags while keeping quotes/tags escaped.
+     */
+    function clean_meta_text(?string $value): string
+    {
+        $decoded = html_entity_decode((string) ($value ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $decoded = html_entity_decode($decoded, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        return str_replace('&amp;', '&', e(trim($decoded)));
+    }
+}
+
+if (!function_exists('format_price_display')) {
+    /**
+     * Format price highlight for UI:
+     * - 0 / blank / Coming Soon / Ask for Price => "Ask for Price"
+     * - Pure digits => "PKR 2,500,000"
+     * - Text with unit (e.g. "5 Lakh", "5 Crore") => "PKR 5 Lakh", "PKR 5 Crore"
+     */
+    function format_price_display(?string $raw): string
+    {
+        $val = trim((string) $raw);
+        $lower = strtolower($val);
+        if ($val === '' || $val === '0' || in_array($lower, ['ask for price', 'coming soon', 'comming soon', 'price on call'], true)) {
+            return 'Ask for Price';
+        }
+        $noCommas = str_replace(',', '', $val);
+        if (preg_match('/^\d+$/', $noCommas)) {
+            return ((int) $noCommas === 0)
+                ? 'Ask for Price'
+                : ('PKR ' . number_format((float) $noCommas, 0, '.', ','));
+        }
+        if (preg_match('/^(PKR|AED|RS\.?|USD|\$)\b/i', $val)) {
+            return $val;
+        }
+        return 'PKR ' . $val;
     }
 }
 

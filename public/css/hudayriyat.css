@@ -2615,7 +2615,7 @@ table tbody tr:hover td,
   background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  z-index: 2500;
+  z-index: 100000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4308,4 +4308,20 @@ article a:not(.btn):not(.saimaTocLink) {
 .GolfAboutVideo-module__mC9tiq__description a:hover,
 article a:not(.btn):not(.saimaTocLink):hover {
   color: #aa8d58 !important;
+}
+
+
+/* Global Hero Section Heading Color (#BFA16A) */
+#hero h1, #hero h1 *,
+.heroTitle, .heroTitle *,
+.fsProjectHeroTitle, .fsProjectHeroTitle *,
+.fsHeroTitleDark, .fsHeroTitleGold,
+.fsListHeroTitle, .fsListingsHeroTitle,
+.projMainHeroH1, .plotHeroH1, .plotIndexHeroTitle,
+.devMainHeroH1, .devHeroH1,
+.guideHeroTitle, .blogsHeroTitle,
+.aboutHeroTitle, .contactHeroTitle,
+.legalHeroTitle, .privacyHeroTitle, .termsHeroTitle,
+.GolfHero-module__9JtUKq__title {
+  color: #BFA16A !important;
 }

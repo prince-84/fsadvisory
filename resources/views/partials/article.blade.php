@@ -1385,7 +1385,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // 4. Appointment Form AJAX Submission
     const apptForm = document.getElementById('saimaAppointmentForm');
     const successMsg = document.getElementById('saimaFormSuccess');
-    if (apptForm) {
+    if (apptForm && apptForm.dataset.fsBound !== '1') {
+        apptForm.dataset.fsBound = '1';
         apptForm.addEventListener('submit', function(e) {
             e.preventDefault();
             const btn = apptForm.querySelector('button[type="submit"]');

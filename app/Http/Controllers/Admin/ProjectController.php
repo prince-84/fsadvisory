@@ -370,10 +370,10 @@ class ProjectController extends Controller
 
         foreach ($submittedHighlights as $item) {
             $lbl = strtolower(trim($item['label'] ?? ''));
-            $val = trim($item['value'] ?? '');
-            if (!$val) continue;
+            $val = trim((string) ($item['value'] ?? ''));
+            if ($val === '') continue;
 
-            if (!$extractedPrice && (str_contains($lbl, 'price') || str_contains($lbl, 'cost'))) {
+            if (($extractedPrice === null || $extractedPrice === '') && (str_contains($lbl, 'price') || str_contains($lbl, 'cost'))) {
                 $extractedPrice = $val;
             }
             if (!$extractedDelivery && (str_contains($lbl, 'date') || str_contains($lbl, 'handover') || str_contains($lbl, 'completion'))) {

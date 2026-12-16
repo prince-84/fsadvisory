@@ -74,6 +74,10 @@ Route::get('/sitemap/plot-sitemap.xml', [SitemapController::class, 'plotSitemap'
 Route::get('/plot-sitemap.xml', [SitemapController::class, 'plotSitemap']);
 Route::get('/sitemap/plot-sitemap', fn () => redirect('/sitemap/plot-sitemap.xml', 301));
 
+Route::get('/sitemap/listing-sitemap.xml', [SitemapController::class, 'listingSitemap'])->name('sitemap.listing');
+Route::get('/listing-sitemap.xml', [SitemapController::class, 'listingSitemap']);
+Route::get('/sitemap/listing-sitemap', fn () => redirect('/sitemap/listing-sitemap.xml', 301));
+
 Route::get('/sitemap/blog-sitemap.xml', [SitemapController::class, 'blogSitemap'])->name('sitemap.blog');
 Route::get('/blog-sitemap.xml', [SitemapController::class, 'blogSitemap']);
 Route::get('/sitemap/blog-sitemap', fn () => redirect('/sitemap/blog-sitemap.xml', 301));
@@ -227,6 +231,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/plots/{plot}/edit', [\App\Http\Controllers\Admin\PlotController::class, 'edit'])->name('plots.edit');
             Route::put('/plots/{plot}', [\App\Http\Controllers\Admin\PlotController::class, 'update'])->name('plots.update');
             Route::delete('/plots/{plot}', [\App\Http\Controllers\Admin\PlotController::class, 'destroy'])->name('plots.destroy');
+
+            // Listing CMS
+            Route::get('/listings', [\App\Http\Controllers\Admin\ListingController::class, 'index'])->name('listings.index');
+            Route::get('/listings/create', [\App\Http\Controllers\Admin\ListingController::class, 'create'])->name('listings.create');
+            Route::post('/listings', [\App\Http\Controllers\Admin\ListingController::class, 'store'])->name('listings.store');
+            Route::get('/listings/{listing}/edit', [\App\Http\Controllers\Admin\ListingController::class, 'edit'])->name('listings.edit');
+            Route::put('/listings/{listing}', [\App\Http\Controllers\Admin\ListingController::class, 'update'])->name('listings.update');
+            Route::delete('/listings/{listing}', [\App\Http\Controllers\Admin\ListingController::class, 'destroy'])->name('listings.destroy');
             Route::patch('/blogs/{blog}/status', [AdminBlogController::class, 'updateStatus'])->name('blogs.status');
 
             // Amenities CMS
@@ -420,6 +432,7 @@ Route::get('/project/{slug}', function ($slug) {
 
 // Dedicated Public City Routes (/city/{slug})
 Route::get('/city', fn() => redirect('/'));
+Route::get('/city/islamabad-1', fn() => redirect('/city/islamabad', 301));
 
 Route::get('/city/{slug}', function ($slug) {
     $cleanSlug = ltrim(urldecode($slug), '/');
@@ -586,6 +599,24 @@ Route::get('/plots', function () {
 
 Route::get('/plot', fn() => redirect()->route('plots.public.index'));
 
+// Public Listings Main Page (/listings & /listing)
+Route::get('/listings', function () {
+    $page = \App\Models\Page::with(['sections' => fn($q) => $q->orderBy('order')])
+        ->where('slug', 'listings')
+        ->first();
+
+    $listings = \App\Models\Listing::with(['page.sections', 'community'])
+        ->where('is_active', true)
+        ->where(fn($q) => $q->whereNull('status')->orWhere('status', '!=', 'draft'))
+        ->orderBy('order', 'asc')
+        ->orderBy('id', 'desc')
+        ->get();
+
+    return view('listings.index', compact('page', 'listings'));
+})->name('listings.public.index');
+
+Route::get('/listing', fn() => redirect()->route('listings.public.index'));
+
 // Dedicated Plot Detail Pages (/plot/{slug})
 Route::get('/plot/{slug}', function ($slug) {
     $cleanSlug = ltrim(urldecode($slug), '/');
@@ -618,18 +649,47 @@ Route::get('/thank-you', function () {
     return response()->view('thank-you')->header('X-Robots-Tag', 'noindex, nofollow');
 })->name('thank-you');
 
+// Dynamic Public Listing Detail Page (/listing/{slug})
+Route::get('/listing/{slug}', function ($slug) {
+    $cleanSlug = ltrim(urldecode((string) $slug), '/');
+    $cleanSlug = ltrim((string) preg_replace('#^listing/#i', '', $cleanSlug), '/');
+
+    $listing = \App\Models\Listing::with(['page.sections', 'community'])
+        ->where('slug', $cleanSlug)
+        ->first();
+
+    if (!$listing) {
+        if ($cleanSlug === 'detail') {
+            return view('listings.detail');
+        }
+        abort(404);
+    }
+
+    if (!$listing->is_active || $listing->status === 'draft') {
+        abort(404);
+    }
+
+    $page = $listing->page;
+    if ($page && (!$page->is_published || $page->status === 'draft')) {
+        abort(404);
+    }
+
+    return view('listings.detail', compact('listing', 'page'));
+})->where('slug', '^[a-zA-Z0-9_\-\/% ]+$')->name('listings.detail');
+
 // Dynamic Public Page Catch-All Route for created pages & blogs
 Route::get('/{slug}', function ($slug) {
     $cleanSlug = ltrim(urldecode($slug), '/');
 
     // Never intercept reserved routes
-    if (in_array($cleanSlug, ['admin', 'project', 'city', 'area', 'blogs', 'blog', 'guide', 'guides', 'plot', 'plots', 'thank-you'], true)
+    if (in_array($cleanSlug, ['admin', 'project', 'city', 'area', 'blogs', 'blog', 'guide', 'guides', 'plot', 'plots', 'listing', 'listings', 'thank-you'], true)
         || str_starts_with($cleanSlug, 'admin/')
         || str_starts_with($cleanSlug, 'project/')
         || str_starts_with($cleanSlug, 'city/')
         || str_starts_with($cleanSlug, 'area/')
         || str_starts_with($cleanSlug, 'blog/')
-        || str_starts_with($cleanSlug, 'guide/')) {
+        || str_starts_with($cleanSlug, 'guide/')
+        || str_starts_with($cleanSlug, 'listing/')) {
         abort(404);
     }
 

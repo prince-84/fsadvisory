@@ -4,9 +4,11 @@
     $isProjectEdit = request()->routeIs('admin.projects.*') || !empty($isProjectContext) || request('from') === 'project';
     $isGuideEdit = !empty($isGuideEdit) || request()->routeIs('admin.guides.*');
     $isPlotEdit = !empty($isPlotEdit) || request()->routeIs('admin.plots.*');
+    $isListingEdit = !empty($isListingEdit) || request()->routeIs('admin.listings.*');
     $projectObj = $linkedProject ?? ($project ?? null);
     $guideObj = $guideObj ?? null;
     $plotObj = $plotObj ?? null;
+    $listingObj = $listingObj ?? null;
     $isGuidesMainPage = !$isGuideEdit && (($page->slug ?? '') === 'guides');
     $isPlotsMainPage = !$isPlotEdit && (($page->slug ?? '') === 'plots');
     if (!isset($allAmenities) || $allAmenities->isEmpty()) {
@@ -18,7 +20,7 @@
     }
 @endphp
 
-@section('title', $isPlotEdit ? ($plotObj ? 'Manage ' . $plotObj->title : 'Add Plot') : ($isGuideEdit ? ($guideObj ? 'Manage ' . $guideObj->title : 'Add Guide') : ('Manage ' . ($isProjectEdit && $projectObj ? $projectObj->title : $page->title))))
+@section('title', $isListingEdit ? ($listingObj ? 'Manage ' . $listingObj->title : 'Add Listing') : ($isPlotEdit ? ($plotObj ? 'Manage ' . $plotObj->title : 'Add Plot') : ($isGuideEdit ? ($guideObj ? 'Manage ' . $guideObj->title : 'Add Guide') : ('Manage ' . ($isProjectEdit && $projectObj ? $projectObj->title : $page->title)))))
 
 @push('styles')
 <style>
@@ -270,7 +272,9 @@
 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:14px;">
     <div>
         <h1 style="font-size:20px; font-weight:700; color:#1e293b; margin:0 0 4px 0; font-family:var(--font-display, 'Outfit', sans-serif); letter-spacing:-0.01em;">
-            @if($isPlotEdit)
+            @if($isListingEdit)
+                {{ $listingObj ? 'Manage ' . $listingObj->title : 'Add Listing' }}
+            @elseif($isPlotEdit)
                 {{ $plotObj ? 'Manage ' . $plotObj->title : 'Add Plot' }}
             @elseif($isGuideEdit)
                 {{ $guideObj ? 'Manage ' . $guideObj->title : 'Add Guide' }}
@@ -279,7 +283,9 @@
             @endif
         </h1>
         <div style="font-size:13px; color:#8c9ba5; font-weight:400;">
-            @if($isPlotEdit)
+            @if($isListingEdit)
+                Home &ndash; Listing &ndash; {{ $listingObj ? 'Manage ' . $listingObj->title : 'Add Listing' }}
+            @elseif($isPlotEdit)
                 Home &ndash; Plot &ndash; {{ $plotObj ? 'Manage ' . $plotObj->title : 'Add Plot' }}
             @elseif($isGuideEdit)
                 Home &ndash; Guide &ndash; {{ $guideObj ? 'Manage ' . $guideObj->title : 'Add Guide' }}
@@ -291,7 +297,12 @@
         </div>
     </div>
     <div style="display:flex; gap:10px; align-items:center;">
-        @if($isPlotEdit)
+        @if($isListingEdit)
+            <a href="{{ route('admin.listings.index') }}" class="adm-btn" style="background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                Back to Listings
+            </a>
+        @elseif($isPlotEdit)
             <a href="{{ route('admin.plots.index') }}" class="adm-btn" style="background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
                 Back to Plots
@@ -317,14 +328,17 @@
             $cleanProjSlug = ltrim(preg_replace('#^project/#', '', $rawPageSlug), '/');
             $cleanGuideSlug = $guideObj ? ltrim($guideObj->slug, '/') : ltrim(preg_replace('#^guide/#', '', $rawPageSlug), '/');
             $cleanPlotSlug = $plotObj ? ltrim($plotObj->slug, '/') : ltrim(preg_replace('#^plot/#', '', $rawPageSlug), '/');
-            $isProjPage = !$isGuideEdit && !$isPlotEdit && (($isProjectEdit ?? false) || in_array($cleanProjSlug, \App\Models\Page::projectSlugs(), true) || \App\Models\Project::where('page_id', $page->id)->exists());
-            $liveUrl = $isPlotEdit
-                ? ($cleanPlotSlug ? url('/plot/' . $cleanPlotSlug) : url('/plot/[slug]'))
-                : ($isGuideEdit
-                    ? ($cleanGuideSlug ? url('/guide/' . $cleanGuideSlug) : url('/guide/[slug]'))
-                    : ($isProjPage ? url('/project/' . $cleanProjSlug) : url($page->slug === '/' ? '' : $page->slug)));
+            $cleanListingSlug = $listingObj ? ltrim($listingObj->slug, '/') : ltrim(preg_replace('#^listing/#', '', $rawPageSlug), '/');
+            $isProjPage = !$isGuideEdit && !$isPlotEdit && !$isListingEdit && (($isProjectEdit ?? false) || in_array($cleanProjSlug, \App\Models\Page::projectSlugs(), true) || \App\Models\Project::where('page_id', $page->id)->exists());
+            $liveUrl = $isListingEdit
+                ? ($cleanListingSlug ? url('/listing/' . $cleanListingSlug) : url('/listing/[slug]'))
+                : ($isPlotEdit
+                    ? ($cleanPlotSlug ? url('/plot/' . $cleanPlotSlug) : url('/plot/[slug]'))
+                    : ($isGuideEdit
+                        ? ($cleanGuideSlug ? url('/guide/' . $cleanGuideSlug) : url('/guide/[slug]'))
+                        : ($isProjPage ? url('/project/' . $cleanProjSlug) : url($page->slug === '/' ? '' : $page->slug))));
         @endphp
-        @if((!$isGuideEdit || $guideObj) && (!$isPlotEdit || $plotObj))
+        @if((!$isGuideEdit || $guideObj) && (!$isPlotEdit || $plotObj) && (!$isListingEdit || $listingObj))
         <a href="{{ $liveUrl }}" target="_blank" rel="noopener" class="adm-btn" style="background:#ffffff; border:1px solid #e2e8f0; color:#475569; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; display:inline-flex; align-items:center; gap:6px; text-decoration:none;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             View Live Page
@@ -422,9 +436,9 @@
 </div>
 
 <!-- Main Edit Form -->
-<form method="POST" action="{{ $isPlotEdit ? ($plotObj ? route('admin.plots.update', $plotObj) : route('admin.plots.store')) : ($isGuideEdit ? ($guideObj ? route('admin.guides.update', $guideObj) : route('admin.guides.store')) : ($isProjectEdit && $projectObj ? route('admin.projects.update', $projectObj) : route('admin.pages.update', $page))) }}" id="pageEditForm" enctype="multipart/form-data" novalidate>
+<form method="POST" action="{{ $isListingEdit ? ($listingObj ? route('admin.listings.update', $listingObj) : route('admin.listings.store')) : ($isPlotEdit ? ($plotObj ? route('admin.plots.update', $plotObj) : route('admin.plots.store')) : ($isGuideEdit ? ($guideObj ? route('admin.guides.update', $guideObj) : route('admin.guides.store')) : ($isProjectEdit && $projectObj ? route('admin.projects.update', $projectObj) : route('admin.pages.update', $page)))) }}" id="pageEditForm" enctype="multipart/form-data" novalidate>
     @csrf
-    @if((!$isGuideEdit || $guideObj) && (!$isPlotEdit || $plotObj))
+    @if((!$isGuideEdit || $guideObj) && (!$isPlotEdit || $plotObj) && (!$isListingEdit || $listingObj))
         @method('PUT')
     @endif
     @if($isProjectEdit && $projectObj)
@@ -539,7 +553,7 @@
 
                     <div class="adm-field">
                         <label class="adm-label" for="pageSlug">Route Slug</label>
-                        <input type="text" id="pageSlug" name="slug" value="{{ old('slug', $isPlotEdit ? ($plotObj ? $plotObj->slug : ltrim(preg_replace('#^plot/#i', '', (string)$page->slug), '/')) : ($isGuideEdit ? ($guideObj ? $guideObj->slug : ltrim(preg_replace('#^guide/#i', '', (string)$page->slug), '/')) : $page->slug)) }}" required class="adm-input">
+                        <input type="text" id="pageSlug" name="slug" value="{{ old('slug', $isListingEdit ? ($listingObj ? $listingObj->slug : ltrim(preg_replace('#^listing/#i', '', (string)$page->slug), '/')) : ($isPlotEdit ? ($plotObj ? $plotObj->slug : ltrim(preg_replace('#^plot/#i', '', (string)$page->slug), '/')) : ($isGuideEdit ? ($guideObj ? $guideObj->slug : ltrim(preg_replace('#^guide/#i', '', (string)$page->slug), '/')) : $page->slug))) }}" required class="adm-input">
                         <div class="adm-help">URL path (e.g. <code>/</code> for homepage, <code>about-us</code>, <code>wadeem-gardens</code>).</div>
                     </div>
                 </div>
@@ -550,6 +564,7 @@
                     if (!titleEl || !slugEl) return;
                     var isGuide = {{ $isGuideEdit ? 'true' : 'false' }};
                     var isPlot = {{ $isPlotEdit ? 'true' : 'false' }};
+                    var isListing = {{ $isListingEdit ? 'true' : 'false' }};
                     var manuallyEdited = slugEl.value.trim().length > 0;
                     function slugify(str) {
                         return (str || '').toString().toLowerCase().trim()
@@ -558,12 +573,12 @@
                             .replace(/^-+|-+$/g, '');
                     }
                     function syncTopUrl(val) {
-                        if (!isGuide && !isPlot) return;
-                        var prefix = isPlot ? '/plot/' : '/guide/';
-                        var baseUrl = isPlot ? '{{ url('/plot') }}/' : '{{ url('/guide') }}/';
+                        if (!isGuide && !isPlot && !isListing) return;
+                        var prefix = isListing ? '/listing/' : (isPlot ? '/plot/' : '/guide/');
+                        var baseUrl = isListing ? '{{ url('/listing') }}/' : (isPlot ? '{{ url('/plot') }}/' : '{{ url('/guide') }}/');
                         document.querySelectorAll('a').forEach(function (a) {
                             if (a.textContent && a.textContent.indexOf(prefix) !== -1) {
-                                var clean = (val || '').replace(/^\/+|(guide|plot)\//gi, '').trim() || '[slug]';
+                                var clean = (val || '').replace(/^\/+|(guide|plot|listing)\//gi, '').trim() || '[slug]';
                                 var newUrl = baseUrl + clean;
                                 a.textContent = newUrl;
                                 if (clean !== '[slug]') a.href = newUrl;
@@ -599,7 +614,7 @@
                         </select>
                     </div>
                 </div>
-                @elseif(!$isPlotEdit)
+                @elseif(!$isPlotEdit && !$isListingEdit)
                 <div class="adm-form-row">
                     <div class="adm-field">
                         <label class="adm-label" for="navbarOrder">Navbar Order Position</label>
@@ -619,6 +634,33 @@
                                 <strong>Show in Commercial</strong>
                             </label>
                         </div>
+                    </div>
+                </div>
+                @endif
+
+                @if($isListingEdit)
+                <div style="margin-top: 18px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+                        <label class="adm-label" style="margin: 0;">Attributes</label>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <input type="text" id="customPlotBadgeInput" placeholder="Add attribute..." class="adm-input" style="height: 36px; width: 200px; font-size: 13px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomPlotBadge();}">
+                            <button type="button" onclick="addCustomPlotBadge()" class="adm-btn adm-btn-primary" style="height: 36px; padding: 0 14px; font-size: 12.5px;">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div id="page_selected_badges" class="badge-drag-box badge-selected-box"
+                         ondragover="handleBadgeDragOver(event)"
+                         ondragleave="handleBadgeDragLeave(event)"
+                         ondrop="handleBadgeDrop(event, 'page', 'selected')"
+                         style="min-height: 48px; background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 10px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px;">
+                    </div>
+                    <input type="hidden" name="badges" id="page_badges_input" value="{{ json_encode(old('badges', $listingObj->badges ?? [])) }}">
+
+                    <div id="page_available_badges" class="badge-drag-box badge-available-box"
+                         ondragover="handleBadgeDragOver(event)"
+                         ondragleave="handleBadgeDragLeave(event)"
+                         ondrop="handleBadgeDrop(event, 'page', 'available')"
+                         style="min-height: 48px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
                     </div>
                 </div>
                 @endif
@@ -970,7 +1012,7 @@
                 <div class="adm-card">
                     <div class="adm-card-head">
                         <div>
-                            <h2>Project Highlights</h2>
+                            <h2>{{ $isListingEdit ? 'Listing Highlights' : 'Project Highlights' }}</h2>
                             <p>Configure and reorder the key highlight cards. Drag any card up or down with the ⇅ handle.</p>
                         </div>
                         <span class="adm-chip">highlights</span>
@@ -1057,54 +1099,89 @@
                                             <input type="hidden" class="adm-hl-icon-input" name="sections[highlights][items][{{ $idx }}][icon]" value="{{ $curIcon }}">
                                             <div class="adm-grid-2-col" style="align-items: flex-end;">
                                                 <div class="adm-field">
-                                                    <label class="adm-label" style="font-size: 11px; margin-bottom: 4px; color: #BFA16A; font-weight: 700;">Choose Amenity</label>
-                                                    <div class="adm-metric-input-wrap">
-                                                        <div class="adm-metric-input-group">
-                                                            <span class="adm-metric-prefix-icon" title="Amenity Icon">
-                                                                @if(!empty($curIconSrc))
-                                                                    <img src="{{ $curIconSrc }}" alt="" style="width: 18px; height: 18px; object-fit: contain;">
-                                                                @else
-                                                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                                                @endif
-                                                            </span>
-                                                            <input type="text"
-                                                                   name="sections[highlights][items][{{ $idx }}][label]"
-                                                                   value="{{ $curLabel }}"
-                                                                   class="adm-input adm-metric-input adm-hl-label-input"
-                                                                   placeholder="-- Choose Amenity --"
-                                                                   onclick="toggleMetricDropdown(this)"
-                                                                   oninput="onAmenityMetricInputChange(this)">
-                                                            <button type="button" class="adm-metric-dropdown-btn" onclick="toggleMetricDropdown(this)" title="Choose Amenity">
-                                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                                                </svg>
-                                                            </button>
-                                                        </div>
-                                                        <div class="adm-metric-menu">
-                                                            <div class="adm-metric-menu-header">Select Amenity</div>
-                                                            @if(isset($allAmenities) && $allAmenities->isNotEmpty())
-                                                                @foreach($allAmenities as $am)
-                                                                    @php
-                                                                        $amIconSrc = !empty($am->icon) ? (str_starts_with($am->icon, 'http') ? $am->icon : asset(ltrim($am->icon, '/'))) : '';
-                                                                    @endphp
-                                                                    <div class="adm-metric-menu-item" onclick="selectAmenityMetricOption(this, '{{ addslashes($am->name) }}', '{{ addslashes($am->icon ?? '') }}')">
-                                                                        <span class="adm-metric-menu-item-icon">
-                                                                            @if(!empty($amIconSrc))
-                                                                                <img src="{{ $amIconSrc }}" alt="{{ $am->name }}" style="width: 18px; height: 18px; object-fit: contain;">
-                                                                            @else
-                                                                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                                                            @endif
-                                                                        </span>
-                                                                        <span class="adm-metric-menu-item-label">{{ $am->name }}</span>
-                                                                    </div>
-                                                                @endforeach
+                                                    @if($isListingEdit || $isProjPage || $isProjectEdit)
+                                                        @php
+                                                            $fixedHighlightOptions = $isListingEdit
+                                                                ? ['Price', 'Size', 'Bedrooms', 'Bathrooms', 'Type', 'Area', 'City', 'Status']
+                                                                : ['Developer', 'Launch Price', 'Handover Date', 'Property Type', 'Bedrooms'];
+                                                            $normalizedCurLabel = ($isListingEdit && strtolower(trim((string) $curLabel)) === 'launch price')
+                                                                ? 'Price'
+                                                                : trim((string) $curLabel);
+                                                        @endphp
+                                                        <label class="adm-label" style="font-size: 11px; margin-bottom: 4px; color: #BFA16A; font-weight: 700;">Select Highlight</label>
+                                                        <select name="sections[highlights][items][{{ $idx }}][label]"
+                                                                class="adm-select adm-hl-label-input"
+                                                                style="width: 100%; border-radius: 8px; background: #ffffff; cursor: pointer;"
+                                                                onchange="onListingHighlightLabelChange(this)">
+                                                            <option value="">-- Select Highlight --</option>
+                                                            @foreach($fixedHighlightOptions as $lhOpt)
+                                                                <option value="{{ $lhOpt }}" {{ strcasecmp($normalizedCurLabel, $lhOpt) === 0 ? 'selected' : '' }}>{{ $lhOpt }}</option>
+                                                            @endforeach
+                                                            @if($normalizedCurLabel !== '' && !collect($fixedHighlightOptions)->contains(fn($o) => strcasecmp($o, $normalizedCurLabel) === 0))
+                                                                <option value="{{ $normalizedCurLabel }}" selected>{{ $normalizedCurLabel }}</option>
                                                             @endif
+                                                        </select>
+                                                    @else
+                                                        <label class="adm-label" style="font-size: 11px; margin-bottom: 4px; color: #BFA16A; font-weight: 700;">Choose Amenity</label>
+                                                        <div class="adm-metric-input-wrap">
+                                                            <div class="adm-metric-input-group">
+                                                                <span class="adm-metric-prefix-icon" title="Amenity Icon">
+                                                                    @if(!empty($curIconSrc))
+                                                                        <img src="{{ $curIconSrc }}" alt="" style="width: 18px; height: 18px; object-fit: contain;">
+                                                                    @else
+                                                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                                                    @endif
+                                                                </span>
+                                                                <input type="text"
+                                                                       name="sections[highlights][items][{{ $idx }}][label]"
+                                                                       value="{{ $curLabel }}"
+                                                                       class="adm-input adm-metric-input adm-hl-label-input"
+                                                                       placeholder="-- Choose Amenity --"
+                                                                       onclick="toggleMetricDropdown(this)"
+                                                                       oninput="onAmenityMetricInputChange(this)">
+                                                                <button type="button" class="adm-metric-dropdown-btn" onclick="toggleMetricDropdown(this)" title="Choose Amenity">
+                                                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                                                    </svg>
+                                                                </button>
+                                                            </div>
+                                                            <div class="adm-metric-menu">
+                                                                <div class="adm-metric-menu-header">Select Amenity</div>
+                                                                @if(isset($allAmenities) && $allAmenities->isNotEmpty())
+                                                                    @foreach($allAmenities as $am)
+                                                                        @php
+                                                                            $amIconSrc = !empty($am->icon) ? (str_starts_with($am->icon, 'http') ? $am->icon : asset(ltrim($am->icon, '/'))) : '';
+                                                                        @endphp
+                                                                        <div class="adm-metric-menu-item" onclick="selectAmenityMetricOption(this, '{{ addslashes($am->name) }}', '{{ addslashes($am->icon ?? '') }}')">
+                                                                            <span class="adm-metric-menu-item-icon">
+                                                                                @if(!empty($amIconSrc))
+                                                                                    <img src="{{ $amIconSrc }}" alt="{{ $am->name }}" style="width: 18px; height: 18px; object-fit: contain;">
+                                                                                @else
+                                                                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                                                                @endif
+                                                                            </span>
+                                                                            <span class="adm-metric-menu-item-label">{{ $am->name }}</span>
+                                                                        </div>
+                                                                    @endforeach
+                                                                @endif
+                                                            </div>
                                                         </div>
-                                                    </div>
+                                                    @endif
                                                 </div>
                                                 <div class="adm-field">
                                                     <label class="adm-label">Highlight Value / Content</label>
-                                                    <input type="text" name="sections[highlights][items][{{ $idx }}][value]" value="{{ $hl['value'] ?? '' }}" class="adm-input" placeholder="e.g. Included / 500 sqm / AED 2,500,000">
+                                                    @php
+                                                        $isPriceHl = str_contains(strtolower((string) ($curLabel ?? '')), 'price');
+                                                        $hlValRaw = trim((string) ($hl['value'] ?? ''));
+                                                        if ($isPriceHl && $hlValRaw === '') {
+                                                            $hlValRaw = '0';
+                                                        }
+                                                    @endphp
+                                                    <input type="text"
+                                                           name="sections[highlights][items][{{ $idx }}][value]"
+                                                           value="{{ $hlValRaw }}"
+                                                           class="adm-input adm-hl-value-input"
+                                                           @if($isPriceHl) placeholder="e.g. 5 Lakh / 5 Crore / 2500000 (0 = Ask for Price)" @else placeholder="e.g. Included / 500 sqm / 2500000" @endif>
                                                 </div>
                                             </div>
                                         </div>
@@ -1262,7 +1339,7 @@
                             <h2>{{ $sec->section_name ?: 'Content' }} Editor</h2>
                             @if($isProjectOrCommunity)
                                 <p>WYSIWYG editor for page content, headings, and descriptions.</p>
-                            @elseif($isGuidesMainPage || $isPlotsMainPage || $isPlotEdit)
+                            @elseif($isGuidesMainPage || $isPlotsMainPage || $isPlotEdit || $isListingEdit)
                                 <p>Visual WYSIWYG editor for the Long Content (detailed body).</p>
                             @else
                                 <p>Visual WYSIWYG editors for Short Content (beside appointment form) and Long Content (detailed body).</p>
@@ -1271,7 +1348,7 @@
                         <span class="adm-chip">content section</span>
                     </div>
                     <div class="adm-card-body">
-                        @if(!$isProjectOrCommunity && !$isGuidesMainPage && !$isPlotsMainPage && !$isPlotEdit)
+                        @if(!$isProjectOrCommunity && !$isGuidesMainPage && !$isPlotsMainPage && !$isPlotEdit && !$isListingEdit)
                             <div class="adm-field" style="margin-bottom: 24px;">
                                 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
                                     <label class="adm-label" for="content_intro_{{ $sec->id }}" style="font-weight: 700; font-size: 13px; color: #111827; margin-bottom: 0; display: block;">
@@ -1728,6 +1805,141 @@
 
                                 <div id="plotSelectedCardsInputsContainer"></div>
                                 <div id="plotUnselectedCardsInputsContainer"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        @elseif($sec->section_key === 'listing_cards')
+            <!-- LISTING CARDS TAB -->
+            <div id="tab-listing_cards" class="tab-pane {{ $currentTab === 'listing_cards' ? 'active' : '' }}">
+                <div class="adm-card">
+                    <div class="adm-card-head">
+                        <div>
+                            <h2>Listing Cards</h2>
+                        </div>
+                        <label class="adm-check">
+                            <input type="checkbox" name="section_visible[listing_cards]" value="1" {{ old('section_visible.listing_cards', $sec->is_visible ?? true) ? 'checked' : '' }}>
+                            <strong>Show on Page</strong>
+                        </label>
+                    </div>
+                    <div class="adm-card-body">
+                        <div class="adm-form-row">
+                            @php
+                                $lcSecContent = is_array($sContent ?? null) ? $sContent : [];
+                                $lcHeadingVal = array_key_exists('heading', $lcSecContent) ? (string) ($lcSecContent['heading'] ?? '') : 'More Properties';
+                            @endphp
+                            <div class="adm-field">
+                                <label class="adm-label">Section Heading</label>
+                                <input type="text" name="sections[listing_cards][heading]" value="{{ old('sections.listing_cards.heading', $lcHeadingVal) }}" class="adm-input" placeholder="Leave blank to hide heading">
+                            </div>
+                            <div class="adm-field">
+                                <label class="adm-label">Section Kicker / Subtitle</label>
+                                <input type="text" name="sections[listing_cards][subtitle]" value="{{ old('sections.listing_cards.subtitle', $lcSecContent['subtitle'] ?? 'READY PROPERTIES') }}" class="adm-input">
+                            </div>
+                        </div>
+
+                        @php
+                            $listingsList = $allListings ?? \App\Models\Listing::where('is_active', true)->orderBy('order', 'asc')->orderBy('id', 'desc')->get();
+                            $hasListingDualSubmitted = !empty($lcSecContent['dual_boxes_submitted']) || isset($lcSecContent['unselected_ids']);
+                            $unselectedListingIds = array_values(array_filter(array_map('intval', (array) ($lcSecContent['unselected_ids'] ?? []))));
+                            $allListingIds = $listingsList->pluck('id')->map(fn($id) => (int) $id)->values()->all();
+                            $rawSelectedListingIds = old('sections.listing_cards.selected_ids', $lcSecContent['selected_ids'] ?? null);
+                            if (is_array($rawSelectedListingIds) && ($hasListingDualSubmitted || !empty($rawSelectedListingIds))) {
+                                $savedSel = array_values(array_diff(array_filter(array_map('intval', $rawSelectedListingIds)), $unselectedListingIds));
+                                $newlyAdded = array_values(array_diff($allListingIds, $savedSel, $unselectedListingIds));
+                                $selectedListingIds = array_values(array_unique(array_merge($savedSel, $newlyAdded)));
+                            } elseif (!$hasListingDualSubmitted) {
+                                // By default, all active listings are selected
+                                $selectedListingIds = $allListingIds;
+                            } else {
+                                $selectedListingIds = [];
+                            }
+                            $listingsById = $listingsList->keyBy('id');
+                        @endphp
+
+                        <!-- Select Listing Cards Dual-Box Drag & Drop -->
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin: 24px 0 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+                            <span style="font-size: 13px; font-weight: 700; color: #BFA16A; text-transform: uppercase; letter-spacing: 0.5px;">
+                                Select Listing Cards (Drag &amp; Drop Between Boxes):
+                            </span>
+                            <span style="font-size: 12px; color: #64748b;">
+                                By default all listings are selected; remove any you want to hide
+                            </span>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px;">
+                            <!-- BOX 1: Available / Unselected Listing Cards -->
+                            <div style="background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; min-width: 0; overflow: hidden;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0;">
+                                    <div>
+                                        <strong style="font-size: 13.5px; color: #1e293b; display: flex; align-items: center; gap: 6px;">
+                                            📁 Available Listing Cards ( <span id="listingAvailableCount">0</span> )
+                                        </strong>
+                                        <span style="font-size: 11.5px; color: #64748b;">All created listing cards in your system</span>
+                                    </div>
+                                    <button type="button" onclick="listingSelectAllCards()" style="background: none; border: none; font-size: 11.5px; color: #15803d; cursor: pointer; text-decoration: underline; font-weight: 600;">+ Select All</button>
+                                </div>
+
+                                <div id="box1_listingAvailableCards" ondragover="listingAllowDropCard(event)" ondrop="listingDropCardToAvailable(event)" style="display: flex; flex-direction: column; gap: 8px; min-height: 320px; max-height: 520px; overflow-y: auto; padding: 4px;">
+                                    @foreach($listingsList as $ls)
+                                        @if(!in_array((int) $ls->id, $selectedListingIds, true))
+                                            <div class="dual-listing-card" id="listing_dual_card_{{ $ls->id }}" data-id="{{ $ls->id }}" draggable="true" ondragstart="listingDragCardStart(event)" ondragend="listingDragCardEnd(event)" style="display: flex; align-items: center; gap: 10px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 12px; cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: all 0.15s ease;">
+                                                <span style="color: #94a3b8; font-size: 14px; cursor: grab; user-select: none;">⠿</span>
+                                                <img src="{{ $ls->image_url }}" alt="" style="width: 48px; height: 34px; object-fit: cover; border-radius: 5px; border: 1px solid #cbd5e1; flex-shrink: 0; background: #f1f5f9;">
+                                                <div style="flex: 1; min-width: 0;">
+                                                    <strong class="dual-card-title" style="display: block; font-size: 13px; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $ls->title }}</strong>
+                                                    <span style="font-size: 11px; color: #64748b; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $ls->short_description ?: ($ls->location ?: 'Listing') }}</span>
+                                                </div>
+                                                <button type="button" onclick="listingMoveCardToSelected({{ $ls->id }})" title="Add to page" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; border-radius: 6px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
+                                                    + Add
+                                                </button>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                </div>
+                            </div>
+
+                            <!-- BOX 2: Selected Listing Cards for This Page -->
+                            <div style="background: #ffffff; border: 1.5px solid #BFA16A; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; box-shadow: 0 4px 14px rgba(191, 161, 106, 0.1);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9;">
+                                    <div>
+                                        <strong style="font-size: 13.5px; color: #BFA16A; display: flex; align-items: center; gap: 6px;">
+                                            ✓ Selected Cards for This Page ( <span id="listingSelectedCount">0</span> )
+                                        </strong>
+                                        <span style="font-size: 11.5px; color: #64748b;">Cards displayed on this page</span>
+                                    </div>
+                                    <button type="button" onclick="listingClearAllSelectedCards()" style="background: none; border: none; font-size: 11.5px; color: #ef4444; cursor: pointer; text-decoration: underline;">Clear All</button>
+                                </div>
+
+                                <div id="box2_listingSelectedCards" ondragover="listingAllowDropCard(event)" ondrop="listingDropCardToSelected(event)" style="display: flex; flex-direction: column; gap: 8px; min-height: 320px; max-height: 520px; overflow-y: auto; padding: 4px; border-radius: 8px;">
+                                    <div id="listingSelectedCardsEmptyState" style="text-align: center; padding: 70px 20px; border: 2px dashed #e2e8f0; border-radius: 8px; color: #94a3b8; display: none;">
+                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.8" style="margin: 0 auto 10px; display: block;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                                        <strong style="display: block; font-size: 14px; color: #475569; margin-bottom: 4px;">Drag Cards Here</strong>
+                                        <span style="font-size: 12px; color: #94a3b8;">Drag cards from the available box or click (+ Add)</span>
+                                    </div>
+
+                                    @foreach($selectedListingIds as $lid)
+                                        @php $ls = $listingsById->get($lid); @endphp
+                                        @if($ls)
+                                            <div class="dual-listing-card" id="listing_dual_card_{{ $ls->id }}" data-id="{{ $ls->id }}" draggable="true" ondragstart="listingDragCardStart(event)" ondragend="listingDragCardEnd(event)" style="display: flex; align-items: center; gap: 10px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 9px 12px; cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: all 0.15s ease;">
+                                                <span style="color: #94a3b8; font-size: 14px; cursor: grab; user-select: none;">⠿</span>
+                                                <img src="{{ $ls->image_url }}" alt="" style="width: 48px; height: 34px; object-fit: cover; border-radius: 5px; border: 1px solid #cbd5e1; flex-shrink: 0; background: #f1f5f9;">
+                                                <div style="flex: 1; min-width: 0;">
+                                                    <strong class="dual-card-title" style="display: block; font-size: 13px; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $ls->title }}</strong>
+                                                    <span style="font-size: 11px; color: #64748b; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ $ls->short_description ?: ($ls->location ?: 'Listing') }}</span>
+                                                </div>
+                                                <button type="button" onclick="listingMoveCardToAvailable({{ $ls->id }})" title="Remove from page" style="background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; border-radius: 6px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; flex-shrink: 0;">
+                                                    ✕ Remove
+                                                </button>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                </div>
+
+                                <div id="listingSelectedCardsInputsContainer"></div>
+                                <div id="listingUnselectedCardsInputsContainer"></div>
                             </div>
                         </div>
                     </div>
@@ -2615,6 +2827,7 @@
                             <textarea name="sections[location][subtitle]" class="adm-textarea" rows="3" placeholder="Describe the location, proximity, and surroundings...">{{ old('sections.location.subtitle', $sContent['subtitle'] ?? '') }}</textarea>
                         </div>
 
+                        @if(!$isListingEdit)
                         <!-- Location Image with Live Preview and File Upload -->
                         <div class="adm-field">
                             <label class="adm-label">Location Graphic / Signboard Photo</label>
@@ -2632,6 +2845,7 @@
                                 </div>
                             </div>
                         </div>
+                        @endif
 
                         <!-- Accordion Categories & Places Repeater -->
                         @php
@@ -4689,11 +4903,30 @@
         }).join('');
     }
 
+    function syncHighlightPriceInput(card, labelText) {
+        if (!card) return;
+        const valInput = card.querySelector('.adm-hl-value-input');
+        if (!valInput) return;
+        const isPrice = (labelText || '').toLowerCase().includes('price');
+        if (isPrice) {
+            valInput.removeAttribute('inputmode');
+            valInput.removeAttribute('data-price-only');
+            valInput.removeAttribute('oninput');
+            valInput.setAttribute('placeholder', 'e.g. 5 Lakh / 5 Crore / 2500000 (0 = Ask for Price)');
+        } else {
+            valInput.removeAttribute('inputmode');
+            valInput.removeAttribute('data-price-only');
+            valInput.setAttribute('placeholder', 'e.g. Included / 500 sqm / 2500000');
+            valInput.removeAttribute('oninput');
+        }
+    }
+
     function onAmenityMetricInputChange(input) {
         updateCardHeading(input);
         const wrap = input.closest('.adm-metric-input-wrap');
         if (!wrap) return;
         const card = wrap.closest('.adm-repeater-item') || wrap.closest('.adm-card');
+        syncHighlightPriceInput(card, input.value);
         const prefixIcon = wrap.querySelector('.adm-metric-prefix-icon');
         const val = (input.value || '').toLowerCase().trim();
         const matchedAm = (window.ALL_AMENITIES || []).find(am => (am.name || '').toLowerCase().trim() === val);
@@ -4709,13 +4942,75 @@
         }
     }
 
+    function onListingHighlightLabelChange(selectEl) {
+        updateCardHeading(selectEl);
+        const card = selectEl.closest('.adm-repeater-item');
+        syncHighlightPriceInput(card, selectEl.value);
+    }
+
     function addHighlightItem() {
         const list = document.getElementById('repeater_highlights_items');
         if (!list) return;
 
+        const isListingHl = {{ $isListingEdit ? 'true' : 'false' }};
+        const isProjectHl = {{ ($isProjectEdit || $isProjPage) ? 'true' : 'false' }};
+        const isFixedHl = isListingHl || isProjectHl;
         const newId = 'new_' + Date.now();
         const currentCount = list.querySelectorAll('.adm-repeater-item').length + 1;
-        const menuItemsHtml = buildAmenitiesMenuItemsHtml('selectAmenityMetricOption');
+        const menuItemsHtml = isFixedHl ? '' : buildAmenitiesMenuItemsHtml('selectAmenityMetricOption');
+        const fixedOptsHtml = isListingHl
+            ? `
+                <option value="">-- Select Highlight --</option>
+                <option value="Price">Price</option>
+                <option value="Size">Size</option>
+                <option value="Bedrooms">Bedrooms</option>
+                <option value="Bathrooms">Bathrooms</option>
+                <option value="Type">Type</option>
+                <option value="Area">Area</option>
+                <option value="City">City</option>
+                <option value="Status">Status</option>
+            `
+            : `
+                <option value="">-- Select Highlight --</option>
+                <option value="Developer">Developer</option>
+                <option value="Launch Price">Launch Price</option>
+                <option value="Handover Date">Handover Date</option>
+                <option value="Property Type">Property Type</option>
+                <option value="Bedrooms">Bedrooms</option>
+            `;
+        const labelFieldHtml = isFixedHl
+            ? `
+                <label class="adm-label" style="font-size: 11px; margin-bottom: 4px; color: #BFA16A; font-weight: 700;">Select Highlight</label>
+                <select name="sections[highlights][items][${newId}][label]" class="adm-select adm-hl-label-input" style="width: 100%; border-radius: 8px; background: #ffffff; cursor: pointer;" onchange="onListingHighlightLabelChange(this)">
+                    ${fixedOptsHtml}
+                </select>
+            `
+            : `
+                <label class="adm-label" style="font-size: 11px; margin-bottom: 4px; color: #BFA16A; font-weight: 700;">Choose Amenity</label>
+                <div class="adm-metric-input-wrap">
+                    <div class="adm-metric-input-group">
+                        <span class="adm-metric-prefix-icon" title="Amenity Icon">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </span>
+                        <input type="text"
+                               name="sections[highlights][items][${newId}][label]"
+                               value=""
+                               class="adm-input adm-metric-input adm-hl-label-input"
+                               placeholder="-- Choose Amenity --"
+                               onclick="toggleMetricDropdown(this)"
+                               oninput="onAmenityMetricInputChange(this)">
+                        <button type="button" class="adm-metric-dropdown-btn" onclick="toggleMetricDropdown(this)" title="Choose Amenity">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="adm-metric-menu">
+                        <div class="adm-metric-menu-header">Select Amenity</div>
+                        ${menuItemsHtml}
+                    </div>
+                </div>
+            `;
 
         const card = document.createElement('div');
         card.className = 'adm-repeater-item';
@@ -4751,34 +5046,11 @@
                 
                 <div class="adm-grid-2-col" style="align-items: flex-end;">
                     <div class="adm-field">
-                        <label class="adm-label" style="font-size: 11px; margin-bottom: 4px; color: #BFA16A; font-weight: 700;">Choose Amenity</label>
-                        <div class="adm-metric-input-wrap">
-                            <div class="adm-metric-input-group">
-                                <span class="adm-metric-prefix-icon" title="Amenity Icon">
-                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                </span>
-                                <input type="text"
-                                       name="sections[highlights][items][${newId}][label]"
-                                       value=""
-                                       class="adm-input adm-metric-input adm-hl-label-input"
-                                       placeholder="-- Choose Amenity --"
-                                       onclick="toggleMetricDropdown(this)"
-                                       oninput="onAmenityMetricInputChange(this)">
-                                <button type="button" class="adm-metric-dropdown-btn" onclick="toggleMetricDropdown(this)" title="Choose Amenity">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="6 9 12 15 18 9"></polyline>
-                                    </svg>
-                                </button>
-                            </div>
-                            <div class="adm-metric-menu">
-                                <div class="adm-metric-menu-header">Select Amenity</div>
-                                ${menuItemsHtml}
-                            </div>
-                        </div>
+                        ${labelFieldHtml}
                     </div>
                     <div class="adm-field">
                         <label class="adm-label">Highlight Value / Content</label>
-                        <input type="text" name="sections[highlights][items][${newId}][value]" value="" class="adm-input" placeholder="e.g. Included / 500 sqm / AED 2,500,000">
+                        <input type="text" name="sections[highlights][items][${newId}][value]" value="" class="adm-input adm-hl-value-input" placeholder="e.g. Included / 500 sqm / 2500000">
                     </div>
                 </div>
             </div>
@@ -5933,6 +6205,7 @@
         if (input) {
             input.value = name;
             if (typeof updateCardHeading === 'function') updateCardHeading(input);
+            if (typeof syncHighlightPriceInput === 'function') syncHighlightPriceInput(card, name);
         }
 
         const itemIconBox = itemEl.querySelector('.adm-metric-menu-item-icon');
@@ -6589,7 +6862,7 @@
         },
         'highlights': {
             key: 'highlights',
-            name: 'Project Highlights',
+            name: '{{ $isListingEdit ? "Listing Highlights" : "Project Highlights" }}',
             badge: 'KEY FACTS GRID',
             image: '{{ asset("project_hightlights.png") }}',
             desc: '6 key highlight cards (Developer, Price, Handover, Type, Ownership, Payment Plan).'
@@ -7118,9 +7391,167 @@
         }
     }
 
+    /* ========================================================================= */
+    /* LISTING CARDS DUAL-BOX DRAG & DROP PICKER                                 */
+    /* ========================================================================= */
+    let draggedListingCardId = null;
+
+    function listingDragCardStart(e) {
+        draggedListingCardId = e.currentTarget.id;
+        e.dataTransfer.setData('text/plain', draggedListingCardId);
+        e.currentTarget.style.opacity = '0.5';
+    }
+
+    function listingDragCardEnd(e) {
+        e.currentTarget.style.opacity = '1';
+        draggedListingCardId = null;
+    }
+
+    function listingAllowDropCard(e) {
+        e.preventDefault();
+    }
+
+    function listingDropCardToSelected(e) {
+        e.preventDefault();
+        const cardId = e.dataTransfer.getData('text/plain') || draggedListingCardId;
+        const card = cardId ? document.getElementById(cardId) : null;
+        const box2 = document.getElementById('box2_listingSelectedCards');
+        if (!card || !box2 || !card.classList.contains('dual-listing-card')) return;
+        box2.appendChild(card);
+        listingSetCardToSelectedStyle(card, card.getAttribute('data-id'));
+        listingUpdateDualBoxState();
+    }
+
+    function listingDropCardToAvailable(e) {
+        e.preventDefault();
+        const cardId = e.dataTransfer.getData('text/plain') || draggedListingCardId;
+        const card = cardId ? document.getElementById(cardId) : null;
+        const box1 = document.getElementById('box1_listingAvailableCards');
+        if (!card || !box1 || !card.classList.contains('dual-listing-card')) return;
+        box1.appendChild(card);
+        listingSetCardToAvailableStyle(card, card.getAttribute('data-id'));
+        listingUpdateDualBoxState();
+    }
+
+    function listingMoveCardToSelected(id) {
+        const card = document.getElementById('listing_dual_card_' + id);
+        const box2 = document.getElementById('box2_listingSelectedCards');
+        if (!card || !box2) return;
+        box2.appendChild(card);
+        listingSetCardToSelectedStyle(card, id);
+        listingUpdateDualBoxState();
+    }
+
+    function listingMoveCardToAvailable(id) {
+        const card = document.getElementById('listing_dual_card_' + id);
+        const box1 = document.getElementById('box1_listingAvailableCards');
+        if (!card || !box1) return;
+        box1.appendChild(card);
+        listingSetCardToAvailableStyle(card, id);
+        listingUpdateDualBoxState();
+    }
+
+    function listingClearAllSelectedCards() {
+        const box1 = document.getElementById('box1_listingAvailableCards');
+        const box2 = document.getElementById('box2_listingSelectedCards');
+        if (!box1 || !box2) return;
+        Array.from(box2.querySelectorAll('.dual-listing-card')).forEach(card => {
+            box1.appendChild(card);
+            listingSetCardToAvailableStyle(card, card.getAttribute('data-id'));
+        });
+        listingUpdateDualBoxState();
+    }
+
+    function listingSelectAllCards() {
+        const box1 = document.getElementById('box1_listingAvailableCards');
+        const box2 = document.getElementById('box2_listingSelectedCards');
+        if (!box1 || !box2) return;
+        Array.from(box1.querySelectorAll('.dual-listing-card')).forEach(card => {
+            box2.appendChild(card);
+            listingSetCardToSelectedStyle(card, card.getAttribute('data-id'));
+        });
+        listingUpdateDualBoxState();
+    }
+
+    function listingSetCardToSelectedStyle(card, id) {
+        card.style.background = '#f0fdf4';
+        card.style.borderColor = '#86efac';
+        const btn = card.querySelector('button');
+        if (btn) {
+            btn.setAttribute('onclick', `listingMoveCardToAvailable(${id})`);
+            btn.setAttribute('title', 'Remove from page');
+            btn.style.background = '#fef2f2';
+            btn.style.borderColor = '#fecaca';
+            btn.style.color = '#dc2626';
+            btn.innerHTML = '✕ Remove';
+        }
+    }
+
+    function listingSetCardToAvailableStyle(card, id) {
+        card.style.background = '#ffffff';
+        card.style.borderColor = '#e2e8f0';
+        const btn = card.querySelector('button');
+        if (btn) {
+            btn.setAttribute('onclick', `listingMoveCardToSelected(${id})`);
+            btn.setAttribute('title', 'Add to page');
+            btn.style.background = '#f0fdf4';
+            btn.style.borderColor = '#bbf7d0';
+            btn.style.color = '#15803d';
+            btn.innerHTML = '+ Add';
+        }
+    }
+
+    function listingUpdateDualBoxState() {
+        const box1 = document.getElementById('box1_listingAvailableCards');
+        const box2 = document.getElementById('box2_listingSelectedCards');
+        if (!box1 || !box2) return;
+
+        const availCards = box1.querySelectorAll('.dual-listing-card');
+        const selCards   = box2.querySelectorAll('.dual-listing-card');
+
+        const availSpan = document.getElementById('listingAvailableCount');
+        const selSpan   = document.getElementById('listingSelectedCount');
+        const emptyState = document.getElementById('listingSelectedCardsEmptyState');
+        const selInputs  = document.getElementById('listingSelectedCardsInputsContainer');
+        const unselInputs = document.getElementById('listingUnselectedCardsInputsContainer');
+
+        if (availSpan) availSpan.textContent = availCards.length;
+        if (selSpan) selSpan.textContent = selCards.length;
+        if (emptyState) emptyState.style.display = selCards.length === 0 ? 'block' : 'none';
+
+        if (selInputs) {
+            selInputs.innerHTML = '<input type="hidden" name="listing_dual_boxes_submitted" value="1"><input type="hidden" name="sections[listing_cards][dual_boxes_submitted]" value="1">';
+            selCards.forEach(card => {
+                const id = card.getAttribute('data-id');
+                if (id) {
+                    const inp = document.createElement('input');
+                    inp.type = 'hidden';
+                    inp.name = 'sections[listing_cards][selected_ids][]';
+                    inp.value = id;
+                    selInputs.appendChild(inp);
+                }
+            });
+        }
+
+        if (unselInputs) {
+            unselInputs.innerHTML = '';
+            availCards.forEach(card => {
+                const id = card.getAttribute('data-id');
+                if (id) {
+                    const inp = document.createElement('input');
+                    inp.type = 'hidden';
+                    inp.name = 'sections[listing_cards][unselected_ids][]';
+                    inp.value = id;
+                    unselInputs.appendChild(inp);
+                }
+            });
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
         updateDualBoxState();
         plotUpdateDualBoxState();
+        listingUpdateDualBoxState();
 
         if (document.getElementById('page_selected_badges')) {
             let initialBadges = [];

@@ -4220,6 +4220,214 @@ php artisan optimize:clear
 
 
 
+## Changelog — 2026-12-16 (Part 178: Force White Text on Listing Card View Property Button)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added high-specificity `#fsListingsCardsGrid .fsListingViewBtn` + inline `style="color: #ffffff !important;"` on the `View property` button and its inner `<span>` so global link color rules never hide the button text.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 179: Flexible Price Input & Formatting with Auto PKR Prefix)
+
+### What Changed
+- **Price Formatting Helper (`app/helpers.php`)**:
+  - Added `format_price_display()`: displays `Ask for Price` for `0` / blank / `Coming Soon` / `Ask for Price`; `PKR 2,500,000` for raw numbers; and `PKR 5 Lakh` / `PKR 5 Crore` (auto-prefixing `PKR` when absent) for unit-based prices.
+  - Verified `render_header_schemas()` converts `5 lakh` -> `500000` and `5 crore` -> `50000000` in JSON-LD `offers.price`, and outputs `brand.name` from the Project's selected Developer dropdown (`developerRel->name`).
+- **CMS & Views (`app/Http/Controllers/Admin/PageController.php`, `resources/views/admin/pages/edit.blade.php`, `resources/views/partials/page-highlights.blade.php`, `resources/views/listings/detail.blade.php`, `app/Models/Listing.php`)**:
+  - Removed numeric-only stripping on highlight price inputs so values like `5 Lakh` and `5 Crore` save and display cleanly.
+
+### Files Modified
+- app/helpers.php
+- app/Http/Controllers/Admin/PageController.php
+- app/Models/Listing.php
+- resources/views/admin/pages/edit.blade.php
+- resources/views/partials/page-highlights.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
 ## Changelog — 2026-12-08 (Part 156: Remove Sidebar Scrollbar in Add Property Form on `/admin/projects`)
 
 ### What Changed
@@ -4243,6 +4451,70 @@ php artisan optimize:clear
 ### Files Modified
 - resources/views/admin/pages/edit.blade.php
 - app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
 - README.md
 
 
@@ -4280,4 +4552,2876 @@ php artisan optimize:clear
 
 ### Files Modified
 - resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 178: Force White Text on Listing Card View Property Button)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added high-specificity `#fsListingsCardsGrid .fsListingViewBtn` + inline `style="color: #ffffff !important;"` on the `View property` button and its inner `<span>` so global link color rules never hide the button text.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 179: Flexible Price Input & Formatting with Auto PKR Prefix)
+
+### What Changed
+- **Price Formatting Helper (`app/helpers.php`)**:
+  - Added `format_price_display()`: displays `Ask for Price` for `0` / blank / `Coming Soon` / `Ask for Price`; `PKR 2,500,000` for raw numbers; and `PKR 5 Lakh` / `PKR 5 Crore` (auto-prefixing `PKR` when absent) for unit-based prices.
+  - Verified `render_header_schemas()` converts `5 lakh` -> `500000` and `5 crore` -> `50000000` in JSON-LD `offers.price`, and outputs `brand.name` from the Project's selected Developer dropdown (`developerRel->name`).
+- **CMS & Views (`app/Http/Controllers/Admin/PageController.php`, `resources/views/admin/pages/edit.blade.php`, `resources/views/partials/page-highlights.blade.php`, `resources/views/listings/detail.blade.php`, `app/Models/Listing.php`)**:
+  - Removed numeric-only stripping on highlight price inputs so values like `5 Lakh` and `5 Crore` save and display cleanly.
+
+### Files Modified
+- app/helpers.php
+- app/Http/Controllers/Admin/PageController.php
+- app/Models/Listing.php
+- resources/views/admin/pages/edit.blade.php
+- resources/views/partials/page-highlights.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 161: Fix Launch Price Zero (`0`) Persistence in Project Highlights)
+
+### What Changed
+- **Highlights Zero-Value Filter Fix (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Replaced `!empty(trim((string)($item['value'] ?? '')))` with `trim((string)($item['value'] ?? '')) !== ''` in `PageController::update()` so saving a highlight with value `0` (such as **Launch Price** = `0`) is no longer dropped by PHP's `empty('0') === true` behavior.
+  - Also updated the generic repeater item sub-value check to `trim((string)$subVal) !== ''`.
+- **Project Price Extraction & Accessor (`app/Http/Controllers/Admin/ProjectController.php`, `app/Models/Project.php`)**:
+  - Replaced falsy checks (`!$val`, `!$extractedPrice`, `!empty($value)`) with explicit empty-string/null checks (`$val === ''`, `$value !== null && trim((string) $value) !== ''`) so `0` is preserved when extracting/reading highlight prices.
+- **UI vs Schema Behavior (Verified)**:
+  - Frontend highlight cards (`resources/views/partials/page-highlights.blade.php`) render `Ask for Price` when the price value is `0`.
+  - JSON-LD Product Schema (`app/helpers.php` `render_header_schemas()`) continues to output `"price": "0"` under `offers`.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- app/Http/Controllers/Admin/ProjectController.php
+- app/Models/Project.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 162: Add Static Property Listing Detail Page at `/listing/detail`)
+
+### What Changed
+- **New Route (`routes/web.php`)**:
+  - Added `GET /listing/detail` (`listings.detail`) rendering `resources/views/listings/detail.blade.php` prior to the catch-all slug route.
+- **Listing Detail View (`resources/views/listings/detail.blade.php`)**:
+  - Built a static UI listing detail page matching FS Advisory's `#BFA16A` / `#f7f5f2` theme and existing website images:
+    1. Hero Banner with Book Consultation & WhatsApp CTAs
+    2. Two-column sticky layout: Interactive Project Gallery + Listing Highlights Grid + Listing Content alongside `@include('partials.sidebar-form-widget')`
+    3. Location & Connectivity section matching project detail page styling
+    4. Ready Properties / More Properties 3-column listing cards grid
+    5. Bottom Contact section (`@include('partials.contact')`) and shared Footer via `layouts.app`.
+
+### Files Created / Modified
+- resources/views/listings/detail.blade.php (Created)
+- routes/web.php (Modified)
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 163: Full Listing CMS Module, Sidebar Entry & Dynamic Listing Detail Page)
+
+### What Changed
+- **Migration & Database (`database/migrations/2026_12_16_000002_create_listings_table.php`)**:
+  - Created `listings` table (`page_id`, `title`, `slug`, `description`, `price`, `sq`, `community_id`, `location`, `status`, `is_active`, `order`).
+  - Seeded the default `detail` listing (`/listing/detail`) with CMS sections (`hero`, `gallery`, `highlights`, `content`, `amenities`, `location`, `listing_cards`, `contact`).
+- **Model & Blueprint (`app/Models/Listing.php`, `app/Services/PageBlueprintService.php`)**:
+  - Added `Listing` model with `page()` and `community()` relationships plus `url`, `image_url`, and `short_description` accessors.
+  - Registered `listing_cards` in `PageBlueprintService::getGlobalSections()`.
+- **Admin CMS (`app/Http/Controllers/Admin/ListingController.php`, `resources/views/admin/listings/index.blade.php`, `resources/views/admin/layouts/app.blade.php`, `resources/views/admin/pages/edit.blade.php`)**:
+  - Added **Listing** link under **Plot** in the admin sidebar (`/admin/listings`).
+  - Built `/admin/listings` list view with search, Add Listing, Edit, View Live, and Delete actions.
+  - Added `$isListingEdit` and `listing_cards` dual-box drag-and-drop selector in `admin/pages/edit.blade.php` (all active listings selected by default; any card can be unselected).
+- **Dynamic Frontend (`routes/web.php`, `resources/views/listings/detail.blade.php`)**:
+  - Updated `GET /listing/{slug}` to load `Listing` + `Page` sections from DB.
+  - Removed location image from the Location section.
+  - Replaced dummy cards with dynamic CMS-selected `Listing` cards displaying **Title** and **Short Description** only.
+
+### Files Created / Modified
+- database/migrations/2026_12_16_000002_create_listings_table.php (Created)
+- app/Models/Listing.php (Created)
+- app/Http/Controllers/Admin/ListingController.php (Created)
+- resources/views/admin/listings/index.blade.php (Created)
+- app/Services/PageBlueprintService.php (Modified)
+- resources/views/admin/layouts/app.blade.php (Modified)
+- resources/views/admin/pages/edit.blade.php (Modified)
+- resources/views/listings/detail.blade.php (Modified)
+- routes/web.php (Modified)
+- README.md (Modified)
+
+
+
+## Changelog — 2026-12-16 (Part 164: Dedicated Listing Highlights Fixed Dropdown in Listing CMS)
+
+### What Changed
+- **Listing Highlights Editor (`resources/views/admin/pages/edit.blade.php`, `app/Http/Controllers/Admin/ListingController.php`)**:
+  - Renamed the `highlights` section tab and heading to **Listing Highlights** when editing/creating a Listing (`$isListingEdit`).
+  - Replaced the sidebar-linked Amenities dropdown with a standalone fixed `<select>` dropdown containing: `Price`, `Size`, `Bedrooms`, `Bathrooms`, `Type`, `Area`, `City`, and `Status`.
+  - Selecting `Price` automatically enables numeric price input (`0 = Ask for Price`), while all other options accept manual text values; updated `addHighlightItem()` JS to render the same fixed dropdown for new items.
+
+### Files Modified
+- app/Http/Controllers/Admin/ListingController.php
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 178: Force White Text on Listing Card View Property Button)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added high-specificity `#fsListingsCardsGrid .fsListingViewBtn` + inline `style="color: #ffffff !important;"` on the `View property` button and its inner `<span>` so global link color rules never hide the button text.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 179: Flexible Price Input & Formatting with Auto PKR Prefix)
+
+### What Changed
+- **Price Formatting Helper (`app/helpers.php`)**:
+  - Added `format_price_display()`: displays `Ask for Price` for `0` / blank / `Coming Soon` / `Ask for Price`; `PKR 2,500,000` for raw numbers; and `PKR 5 Lakh` / `PKR 5 Crore` (auto-prefixing `PKR` when absent) for unit-based prices.
+  - Verified `render_header_schemas()` converts `5 lakh` -> `500000` and `5 crore` -> `50000000` in JSON-LD `offers.price`, and outputs `brand.name` from the Project's selected Developer dropdown (`developerRel->name`).
+- **CMS & Views (`app/Http/Controllers/Admin/PageController.php`, `resources/views/admin/pages/edit.blade.php`, `resources/views/partials/page-highlights.blade.php`, `resources/views/listings/detail.blade.php`, `app/Models/Listing.php`)**:
+  - Removed numeric-only stripping on highlight price inputs so values like `5 Lakh` and `5 Crore` save and display cleanly.
+
+### Files Modified
+- app/helpers.php
+- app/Http/Controllers/Admin/PageController.php
+- app/Models/Listing.php
+- resources/views/admin/pages/edit.blade.php
+- resources/views/partials/page-highlights.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 165: Hide Location Image Option in Listing CMS)
+
+### What Changed
+- **Listing Location Tab (`resources/views/admin/pages/edit.blade.php`)**:
+  - Wrapped the **Location Graphic / Signboard Photo** (Image URL / Upload) block inside `@if(!$isListingEdit)` so it is hidden only when creating/editing Listings, while remaining intact for Projects and Pages.
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 178: Force White Text on Listing Card View Property Button)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added high-specificity `#fsListingsCardsGrid .fsListingViewBtn` + inline `style="color: #ffffff !important;"` on the `View property` button and its inner `<span>` so global link color rules never hide the button text.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 179: Flexible Price Input & Formatting with Auto PKR Prefix)
+
+### What Changed
+- **Price Formatting Helper (`app/helpers.php`)**:
+  - Added `format_price_display()`: displays `Ask for Price` for `0` / blank / `Coming Soon` / `Ask for Price`; `PKR 2,500,000` for raw numbers; and `PKR 5 Lakh` / `PKR 5 Crore` (auto-prefixing `PKR` when absent) for unit-based prices.
+  - Verified `render_header_schemas()` converts `5 lakh` -> `500000` and `5 crore` -> `50000000` in JSON-LD `offers.price`, and outputs `brand.name` from the Project's selected Developer dropdown (`developerRel->name`).
+- **CMS & Views (`app/Http/Controllers/Admin/PageController.php`, `resources/views/admin/pages/edit.blade.php`, `resources/views/partials/page-highlights.blade.php`, `resources/views/listings/detail.blade.php`, `app/Models/Listing.php`)**:
+  - Removed numeric-only stripping on highlight price inputs so values like `5 Lakh` and `5 Crore` save and display cleanly.
+
+### Files Modified
+- app/helpers.php
+- app/Http/Controllers/Admin/PageController.php
+- app/Models/Listing.php
+- resources/views/admin/pages/edit.blade.php
+- resources/views/partials/page-highlights.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 166: Fix Listing Cards Dual-Box Equal Width Layout in Admin Editor)
+
+### What Changed
+- **Listing Cards Dual-Box Grid (`resources/views/admin/pages/edit.blade.php`)**:
+  - Updated `#tab-listing_cards` dual-box grid to `grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)` with `min-width: 0; overflow: hidden;` on both boxes so long listing titles/descriptions truncate cleanly without squishing the left Available box.
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 178: Force White Text on Listing Card View Property Button)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added high-specificity `#fsListingsCardsGrid .fsListingViewBtn` + inline `style="color: #ffffff !important;"` on the `View property` button and its inner `<span>` so global link color rules never hide the button text.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 179: Flexible Price Input & Formatting with Auto PKR Prefix)
+
+### What Changed
+- **Price Formatting Helper (`app/helpers.php`)**:
+  - Added `format_price_display()`: displays `Ask for Price` for `0` / blank / `Coming Soon` / `Ask for Price`; `PKR 2,500,000` for raw numbers; and `PKR 5 Lakh` / `PKR 5 Crore` (auto-prefixing `PKR` when absent) for unit-based prices.
+  - Verified `render_header_schemas()` converts `5 lakh` -> `500000` and `5 crore` -> `50000000` in JSON-LD `offers.price`, and outputs `brand.name` from the Project's selected Developer dropdown (`developerRel->name`).
+- **CMS & Views (`app/Http/Controllers/Admin/PageController.php`, `resources/views/admin/pages/edit.blade.php`, `resources/views/partials/page-highlights.blade.php`, `resources/views/listings/detail.blade.php`, `app/Models/Listing.php`)**:
+  - Removed numeric-only stripping on highlight price inputs so values like `5 Lakh` and `5 Crore` save and display cleanly.
+
+### Files Modified
+- app/helpers.php
+- app/Http/Controllers/Admin/PageController.php
+- app/Models/Listing.php
+- resources/views/admin/pages/edit.blade.php
+- resources/views/partials/page-highlights.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 167: Replace Community/Location with Attributes Badges in Listing General Settings)
+
+### What Changed
+- **Migration (`database/migrations/2026_12_16_000003_add_badges_to_listings_table.php`)**:
+  - Added nullable `badges` JSON column to `listings` table.
+- **Model & Controller (`app/Models/Listing.php`, `app/Http/Controllers/Admin/ListingController.php`)**:
+  - Added `badges` to `$fillable` and `$casts` (`array`), and implemented `parseBadges()` persistence in `store()` and `update()`.
+- **Listing General Settings (`resources/views/admin/pages/edit.blade.php`)**:
+  - Removed `Community` and `Area / Location` fields from Listing General Settings and added the drag-and-drop **Attributes** (`BadgeManager`) picker matching Projects and Plots.
+
+### Files Created / Modified
+- database/migrations/2026_12_16_000003_add_badges_to_listings_table.php (Created)
+- app/Models/Listing.php (Modified)
+- app/Http/Controllers/Admin/ListingController.php (Modified)
+- resources/views/admin/pages/edit.blade.php (Modified)
+- README.md (Modified)
+
+
+
+## Changelog — 2026-12-16 (Part 168: Fix Listing Detail UI Fallbacks, Gallery `src` Key & Hero Attributes)
+
+### What Changed
+- **Listing Detail View (`resources/views/listings/detail.blade.php`, `app/Models/Listing.php`)**:
+  - Fixed empty-string fallbacks so when Hero Title, Subtitle, or Background Image are left blank in the Hero tab, the UI automatically displays the Listing's Title, Short Description, and default hero image.
+  - Added support for the CMS gallery `src` key (`$gItem['src']`) in both `listings/detail.blade.php` and `Listing::getImageUrlAttribute()` so uploaded/selected Project Gallery photos render on the listing page and cards.
+  - Rendered Listing `badges` (Attributes from General Settings) as badge pills in the Hero section.
+
+### Files Modified
+- app/Models/Listing.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 169: Remove Attributes Badges from Listing Hero Section)
+
+### What Changed
+- **Listing Detail Hero (`resources/views/listings/detail.blade.php`)**:
+  - Removed `$listing->badges` (Attributes) from the Hero section so only the Hero section's own `badge` field renders when set.
+
+### Files Modified
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 170: Remove Card Short Description from Listing General Settings)
+
+### What Changed
+- **Listing General Settings (`resources/views/admin/pages/edit.blade.php`)**:
+  - Removed the `Card Short Description` textarea from General Settings for Listings (leaving Page Name, Route Slug, and Attributes).
+- **Listing Hero Subtitle (`resources/views/listings/detail.blade.php`)**:
+  - Updated `$listingSubtitle` to read strictly from Hero section's `subtitle` field.
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 171: Fix Duplicate Gallery Image Added During Auto-WebP Conversion)
+
+### What Changed
+- **Global WebP File Input Interceptor (`resources/views/admin/layouts/app.blade.php`)**:
+  - Added `e.stopImmediatePropagation()` in the capture-phase `change` listener when an image file requires WebP conversion, preventing `handleGalleryFilesSelected()` (and other file `onchange` handlers) from firing twice — once for the original `.jpg`/`.png` and again for the converted `.webp`.
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 172: Add Public Listings Main Page at `/listings`)
+
+### What Changed
+- **Migration (`database/migrations/2026_12_16_000004_seed_listings_main_page.php`)**:
+  - Seeded the `listings` main page (`pages` + `page_sections`: `hero`, `listing_cards`, `content` with dummy Short & Long content, `faq`, and `contact`).
+- **Model (`app/Models/Listing.php`)**:
+  - Added `getCardSpecsAttribute()` to extract `Price` (`0` -> `Ask for Price`), `Size`, `Bedrooms`, `Type`, `Area`, and `City` from each listing's `highlights` section.
+- **Public View & Route (`resources/views/listings/index.blade.php`, `routes/web.php`)**:
+  - Added `GET /listings` (`listings.public.index`) and `/listing` -> `/listings` redirect.
+  - Built `/listings` page in FS Advisory's `#BFA16A` / `#f7f5f2` theme in the exact section order: Hero -> Short Content -> 3x3 Listing Cards Grid with **Show More** button -> Long Content -> FAQs -> Contact Form -> Footer.
+
+### Files Created / Modified
+- database/migrations/2026_12_16_000004_seed_listings_main_page.php (Created)
+- resources/views/listings/index.blade.php (Created)
+- app/Models/Listing.php (Modified)
+- routes/web.php (Modified)
+- README.md (Modified)
+
+
+
+## Changelog — 2026-12-16 (Part 173: Listings Main Page See More Link, Button Colors & Pages CMS Integration)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added inline **See More ↓** link at the end of Short Content that smoothly scrolls to `#listingsLongContentSection`.
+  - Standardized `View property` and `Show More` buttons to FS Advisory's `#BFA16A` normal / `#aa8d58` hover with `#ffffff !important` text.
+  - Added support for `listing_cards` `selected_ids` / `unselected_ids` filtering from Pages CMS.
+- **Pages CMS (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Excluded individual `listing/*` detail pages from the Pages index table (keeping the `listings` main page editable in Pages CMS) and passed `$allListings` to `PageController::edit()`.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 174: Add Bottom Spacing to Location Section on Listing Detail Page)
+
+### What Changed
+- **Listing Detail Location Spacing (`resources/views/listings/detail.blade.php`)**:
+  - Added `padding: 56px 0 64px 0;` to `#location` so the Location & Connectivity accordion has clean spacing above the More Properties cards section.
+
+### Files Modified
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 175: Shared Centered List Your Property Modal Across All Pages)
+
+### What Changed
+- **Shared Modal Partial (`resources/views/partials/list-property-modal.blade.php`)**:
+  - Extracted `#listPropertyModal` and its `window.openListModal` / `window.closeListModal` / lead submit handlers into a single shared partial with `z-index: 100000 !important`, `align-items: center !important; justify-content: center !important`, and `max-height: calc(100vh - 48px) !important` so it always opens centered above the sticky header.
+- **Global Integration (`layouts/app.blade.php`, `dynamic-page.blade.php`, `areas/show.blade.php`, `cities/show.blade.php`, `communities/show.blade.php`, `developers/show.blade.php`)**:
+  - Included `@include('partials.list-property-modal')` in all standalone and layout templates so the **LIST YOUR PROPERTY** button works on every page.
+- **CSS (`public/css/hudayriyat.css`, `public/css/saima.css`)**:
+  - Updated `.modalOverlay` `z-index` from `2500` to `100000` so the sticky header never overlaps the modal.
+
+### Files Created / Modified
+- resources/views/partials/list-property-modal.blade.php (Created)
+- resources/views/layouts/app.blade.php (Modified)
+- resources/views/dynamic-page.blade.php (Modified)
+- resources/views/areas/show.blade.php (Modified)
+- resources/views/cities/show.blade.php (Modified)
+- resources/views/communities/show.blade.php (Modified)
+- resources/views/developers/show.blade.php (Modified)
+- public/css/hudayriyat.css (Modified)
+- public/css/saima.css (Modified)
+- README.md (Modified)
+
+
+
+## Changelog — 2026-12-16 (Part 177: Auto-Select Newly Added Listings in Listing Cards Dual-Box Picker)
+
+### What Changed
+- **Listing Cards Tab (`resources/views/admin/pages/edit.blade.php`)**:
+  - Updated `#tab-listing_cards` so any newly created active `Listing` (not in `unselected_ids`) is automatically included in **Selected Cards for This Page** by default on both `/admin/pages/{id}/edit?tab=listing_cards` (`listings` main page) and `/admin/listings/{id}/edit?tab=listing_cards`.
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 178: Force White Text on Listing Card View Property Button)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added high-specificity `#fsListingsCardsGrid .fsListingViewBtn` + inline `style="color: #ffffff !important;"` on the `View property` button and its inner `<span>` so global link color rules never hide the button text.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 179: Flexible Price Input & Formatting with Auto PKR Prefix)
+
+### What Changed
+- **Price Formatting Helper (`app/helpers.php`)**:
+  - Added `format_price_display()`: displays `Ask for Price` for `0` / blank / `Coming Soon` / `Ask for Price`; `PKR 2,500,000` for raw numbers; and `PKR 5 Lakh` / `PKR 5 Crore` (auto-prefixing `PKR` when absent) for unit-based prices.
+  - Verified `render_header_schemas()` converts `5 lakh` -> `500000` and `5 crore` -> `50000000` in JSON-LD `offers.price`, and outputs `brand.name` from the Project's selected Developer dropdown (`developerRel->name`).
+- **CMS & Views (`app/Http/Controllers/Admin/PageController.php`, `resources/views/admin/pages/edit.blade.php`, `resources/views/partials/page-highlights.blade.php`, `resources/views/listings/detail.blade.php`, `app/Models/Listing.php`)**:
+  - Removed numeric-only stripping on highlight price inputs so values like `5 Lakh` and `5 Crore` save and display cleanly.
+
+### Files Modified
+- app/helpers.php
+- app/Http/Controllers/Admin/PageController.php
+- app/Models/Listing.php
+- resources/views/admin/pages/edit.blade.php
+- resources/views/partials/page-highlights.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 176: Remove Area Column from Admin Listings Table)
+
+### What Changed
+- **Admin Listings Table (`resources/views/admin/listings/index.blade.php`)**:
+  - Removed the `AREA` column from the `/admin/listings` table and updated empty-state `colspan` to `4`.
+
+### Files Modified
+- resources/views/admin/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 175: Shared Centered List Your Property Modal Across All Pages)
+
+### What Changed
+- **Shared Modal Partial (`resources/views/partials/list-property-modal.blade.php`)**:
+  - Extracted `#listPropertyModal` and its `window.openListModal` / `window.closeListModal` / lead submit handlers into a single shared partial with `z-index: 100000 !important`, `align-items: center !important; justify-content: center !important`, and `max-height: calc(100vh - 48px) !important` so it always opens centered above the sticky header.
+- **Global Integration (`layouts/app.blade.php`, `dynamic-page.blade.php`, `areas/show.blade.php`, `cities/show.blade.php`, `communities/show.blade.php`, `developers/show.blade.php`)**:
+  - Included `@include('partials.list-property-modal')` in all standalone and layout templates so the **LIST YOUR PROPERTY** button works on every page.
+- **CSS (`public/css/hudayriyat.css`, `public/css/saima.css`)**:
+  - Updated `.modalOverlay` `z-index` from `2500` to `100000` so the sticky header never overlaps the modal.
+
+### Files Created / Modified
+- resources/views/partials/list-property-modal.blade.php (Created)
+- resources/views/layouts/app.blade.php (Modified)
+- resources/views/dynamic-page.blade.php (Modified)
+- resources/views/areas/show.blade.php (Modified)
+- resources/views/cities/show.blade.php (Modified)
+- resources/views/communities/show.blade.php (Modified)
+- resources/views/developers/show.blade.php (Modified)
+- public/css/hudayriyat.css (Modified)
+- public/css/saima.css (Modified)
+- README.md (Modified)
+
+
+
+## Changelog — 2026-12-16 (Part 177: Auto-Select Newly Added Listings in Listing Cards Dual-Box Picker)
+
+### What Changed
+- **Listing Cards Tab (`resources/views/admin/pages/edit.blade.php`)**:
+  - Updated `#tab-listing_cards` so any newly created active `Listing` (not in `unselected_ids`) is automatically included in **Selected Cards for This Page** by default on both `/admin/pages/{id}/edit?tab=listing_cards` (`listings` main page) and `/admin/listings/{id}/edit?tab=listing_cards`.
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 178: Force White Text on Listing Card View Property Button)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added high-specificity `#fsListingsCardsGrid .fsListingViewBtn` + inline `style="color: #ffffff !important;"` on the `View property` button and its inner `<span>` so global link color rules never hide the button text.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 179: Flexible Price Input & Formatting with Auto PKR Prefix)
+
+### What Changed
+- **Price Formatting Helper (`app/helpers.php`)**:
+  - Added `format_price_display()`: displays `Ask for Price` for `0` / blank / `Coming Soon` / `Ask for Price`; `PKR 2,500,000` for raw numbers; and `PKR 5 Lakh` / `PKR 5 Crore` (auto-prefixing `PKR` when absent) for unit-based prices.
+  - Verified `render_header_schemas()` converts `5 lakh` -> `500000` and `5 crore` -> `50000000` in JSON-LD `offers.price`, and outputs `brand.name` from the Project's selected Developer dropdown (`developerRel->name`).
+- **CMS & Views (`app/Http/Controllers/Admin/PageController.php`, `resources/views/admin/pages/edit.blade.php`, `resources/views/partials/page-highlights.blade.php`, `resources/views/listings/detail.blade.php`, `app/Models/Listing.php`)**:
+  - Removed numeric-only stripping on highlight price inputs so values like `5 Lakh` and `5 Crore` save and display cleanly.
+
+### Files Modified
+- app/helpers.php
+- app/Http/Controllers/Admin/PageController.php
+- app/Models/Listing.php
+- resources/views/admin/pages/edit.blade.php
+- resources/views/partials/page-highlights.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 176: Remove Area Column from Admin Listings Table)
+
+### What Changed
+- **Admin Listings Table (`resources/views/admin/listings/index.blade.php`)**:
+  - Removed the `AREA` column from the `/admin/listings` table and updated empty-state `colspan` to `4`.
+
+### Files Modified
+- resources/views/admin/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 173: Listings Main Page See More Link, Button Colors & Pages CMS Integration)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added inline **See More ↓** link at the end of Short Content that smoothly scrolls to `#listingsLongContentSection`.
+  - Standardized `View property` and `Show More` buttons to FS Advisory's `#BFA16A` normal / `#aa8d58` hover with `#ffffff !important` text.
+  - Added support for `listing_cards` `selected_ids` / `unselected_ids` filtering from Pages CMS.
+- **Pages CMS (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Excluded individual `listing/*` detail pages from the Pages index table (keeping the `listings` main page editable in Pages CMS) and passed `$allListings` to `PageController::edit()`.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 174: Add Bottom Spacing to Location Section on Listing Detail Page)
+
+### What Changed
+- **Listing Detail Location Spacing (`resources/views/listings/detail.blade.php`)**:
+  - Added `padding: 56px 0 64px 0;` to `#location` so the Location & Connectivity accordion has clean spacing above the More Properties cards section.
+
+### Files Modified
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 175: Shared Centered List Your Property Modal Across All Pages)
+
+### What Changed
+- **Shared Modal Partial (`resources/views/partials/list-property-modal.blade.php`)**:
+  - Extracted `#listPropertyModal` and its `window.openListModal` / `window.closeListModal` / lead submit handlers into a single shared partial with `z-index: 100000 !important`, `align-items: center !important; justify-content: center !important`, and `max-height: calc(100vh - 48px) !important` so it always opens centered above the sticky header.
+- **Global Integration (`layouts/app.blade.php`, `dynamic-page.blade.php`, `areas/show.blade.php`, `cities/show.blade.php`, `communities/show.blade.php`, `developers/show.blade.php`)**:
+  - Included `@include('partials.list-property-modal')` in all standalone and layout templates so the **LIST YOUR PROPERTY** button works on every page.
+- **CSS (`public/css/hudayriyat.css`, `public/css/saima.css`)**:
+  - Updated `.modalOverlay` `z-index` from `2500` to `100000` so the sticky header never overlaps the modal.
+
+### Files Created / Modified
+- resources/views/partials/list-property-modal.blade.php (Created)
+- resources/views/layouts/app.blade.php (Modified)
+- resources/views/dynamic-page.blade.php (Modified)
+- resources/views/areas/show.blade.php (Modified)
+- resources/views/cities/show.blade.php (Modified)
+- resources/views/communities/show.blade.php (Modified)
+- resources/views/developers/show.blade.php (Modified)
+- public/css/hudayriyat.css (Modified)
+- public/css/saima.css (Modified)
+- README.md (Modified)
+
+
+
+## Changelog — 2026-12-16 (Part 177: Auto-Select Newly Added Listings in Listing Cards Dual-Box Picker)
+
+### What Changed
+- **Listing Cards Tab (`resources/views/admin/pages/edit.blade.php`)**:
+  - Updated `#tab-listing_cards` so any newly created active `Listing` (not in `unselected_ids`) is automatically included in **Selected Cards for This Page** by default on both `/admin/pages/{id}/edit?tab=listing_cards` (`listings` main page) and `/admin/listings/{id}/edit?tab=listing_cards`.
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 178: Force White Text on Listing Card View Property Button)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added high-specificity `#fsListingsCardsGrid .fsListingViewBtn` + inline `style="color: #ffffff !important;"` on the `View property` button and its inner `<span>` so global link color rules never hide the button text.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 179: Flexible Price Input & Formatting with Auto PKR Prefix)
+
+### What Changed
+- **Price Formatting Helper (`app/helpers.php`)**:
+  - Added `format_price_display()`: displays `Ask for Price` for `0` / blank / `Coming Soon` / `Ask for Price`; `PKR 2,500,000` for raw numbers; and `PKR 5 Lakh` / `PKR 5 Crore` (auto-prefixing `PKR` when absent) for unit-based prices.
+  - Verified `render_header_schemas()` converts `5 lakh` -> `500000` and `5 crore` -> `50000000` in JSON-LD `offers.price`, and outputs `brand.name` from the Project's selected Developer dropdown (`developerRel->name`).
+- **CMS & Views (`app/Http/Controllers/Admin/PageController.php`, `resources/views/admin/pages/edit.blade.php`, `resources/views/partials/page-highlights.blade.php`, `resources/views/listings/detail.blade.php`, `app/Models/Listing.php`)**:
+  - Removed numeric-only stripping on highlight price inputs so values like `5 Lakh` and `5 Crore` save and display cleanly.
+
+### Files Modified
+- app/helpers.php
+- app/Http/Controllers/Admin/PageController.php
+- app/Models/Listing.php
+- resources/views/admin/pages/edit.blade.php
+- resources/views/partials/page-highlights.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 176: Remove Area Column from Admin Listings Table)
+
+### What Changed
+- **Admin Listings Table (`resources/views/admin/listings/index.blade.php`)**:
+  - Removed the `AREA` column from the `/admin/listings` table and updated empty-state `colspan` to `4`.
+
+### Files Modified
+- resources/views/admin/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 175: Shared Centered List Your Property Modal Across All Pages)
+
+### What Changed
+- **Shared Modal Partial (`resources/views/partials/list-property-modal.blade.php`)**:
+  - Extracted `#listPropertyModal` and its `window.openListModal` / `window.closeListModal` / lead submit handlers into a single shared partial with `z-index: 100000 !important`, `align-items: center !important; justify-content: center !important`, and `max-height: calc(100vh - 48px) !important` so it always opens centered above the sticky header.
+- **Global Integration (`layouts/app.blade.php`, `dynamic-page.blade.php`, `areas/show.blade.php`, `cities/show.blade.php`, `communities/show.blade.php`, `developers/show.blade.php`)**:
+  - Included `@include('partials.list-property-modal')` in all standalone and layout templates so the **LIST YOUR PROPERTY** button works on every page.
+- **CSS (`public/css/hudayriyat.css`, `public/css/saima.css`)**:
+  - Updated `.modalOverlay` `z-index` from `2500` to `100000` so the sticky header never overlaps the modal.
+
+### Files Created / Modified
+- resources/views/partials/list-property-modal.blade.php (Created)
+- resources/views/layouts/app.blade.php (Modified)
+- resources/views/dynamic-page.blade.php (Modified)
+- resources/views/areas/show.blade.php (Modified)
+- resources/views/cities/show.blade.php (Modified)
+- resources/views/communities/show.blade.php (Modified)
+- resources/views/developers/show.blade.php (Modified)
+- public/css/hudayriyat.css (Modified)
+- public/css/saima.css (Modified)
+- README.md (Modified)
+
+
+
+## Changelog — 2026-12-16 (Part 177: Auto-Select Newly Added Listings in Listing Cards Dual-Box Picker)
+
+### What Changed
+- **Listing Cards Tab (`resources/views/admin/pages/edit.blade.php`)**:
+  - Updated `#tab-listing_cards` so any newly created active `Listing` (not in `unselected_ids`) is automatically included in **Selected Cards for This Page** by default on both `/admin/pages/{id}/edit?tab=listing_cards` (`listings` main page) and `/admin/listings/{id}/edit?tab=listing_cards`.
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 178: Force White Text on Listing Card View Property Button)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added high-specificity `#fsListingsCardsGrid .fsListingViewBtn` + inline `style="color: #ffffff !important;"` on the `View property` button and its inner `<span>` so global link color rules never hide the button text.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 179: Flexible Price Input & Formatting with Auto PKR Prefix)
+
+### What Changed
+- **Price Formatting Helper (`app/helpers.php`)**:
+  - Added `format_price_display()`: displays `Ask for Price` for `0` / blank / `Coming Soon` / `Ask for Price`; `PKR 2,500,000` for raw numbers; and `PKR 5 Lakh` / `PKR 5 Crore` (auto-prefixing `PKR` when absent) for unit-based prices.
+  - Verified `render_header_schemas()` converts `5 lakh` -> `500000` and `5 crore` -> `50000000` in JSON-LD `offers.price`, and outputs `brand.name` from the Project's selected Developer dropdown (`developerRel->name`).
+- **CMS & Views (`app/Http/Controllers/Admin/PageController.php`, `resources/views/admin/pages/edit.blade.php`, `resources/views/partials/page-highlights.blade.php`, `resources/views/listings/detail.blade.php`, `app/Models/Listing.php`)**:
+  - Removed numeric-only stripping on highlight price inputs so values like `5 Lakh` and `5 Crore` save and display cleanly.
+
+### Files Modified
+- app/helpers.php
+- app/Http/Controllers/Admin/PageController.php
+- app/Models/Listing.php
+- resources/views/admin/pages/edit.blade.php
+- resources/views/partials/page-highlights.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 180: Respect Blank Hero Badge in Listings Main Page)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Removed the fallback `'FS ADVISORY LISTINGS'` from `$listHeroBadge` so when **Badge / Pretitle** is left blank in CMS, no badge renders on `/listings`.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 181: Fix Re-Selecting Previously Unselected Listing Cards)
+
+### What Changed
+- **Listing Cards Persistence (`app/Http/Controllers/Admin/PageController.php`)**:
+  - Extended the `plot_cards` dual-box persistence handler in `PageController::update()` to also handle `listing_cards` (`listing_dual_boxes_submitted`), ensuring `unselected_ids` is properly cleared when previously removed listing cards are re-added and saved.
+
+### Files Modified
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 182: Prevent Auto-Bold Paragraph Wrapping Inside Headings in Summernote)
+
+### What Changed
+- **Summernote HTML Cleaner (`resources/views/admin/layouts/app.blade.php`, `app/Http/Controllers/Admin/PageController.php`)**:
+  - Updated `stripAutoTagAttrs()` and `PageController::update()` (`content` section `intro`, `html`, `body`, `long_content`) to automatically unwrap invalid `<h1>`–`<h6>` tags that wrap block elements like `<p>`, `<ul>`, `<ol>`, `<table>`, `<div>`, or `<blockquote>`.
+  - Added explicit `font-weight: 400` on `.note-editable p` (while keeping `strong, b` at `700`).
+
+### Files Modified
+- resources/views/admin/layouts/app.blade.php
+- app/Http/Controllers/Admin/PageController.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 183: Strict CMS Meta Title on Listings Main & Detail Pages)
+
+### What Changed
+- **Listings SEO Meta Title (`resources/views/listings/index.blade.php`, `resources/views/listings/detail.blade.php`)**:
+  - Removed hardcoded fallback titles from `@section('title', ...)` so `<title>` renders strictly from the CMS `meta_title` field and is omitted when left blank.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- resources/views/listings/detail.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 184: Disconnect Project Highlights Dropdown from Amenities on Project Detail CMS)
+
+### What Changed
+- **Project Highlights Editor (`resources/views/admin/pages/edit.blade.php`)**:
+  - Replaced the sidebar-linked Amenities dropdown on Project Detail pages (`$isProjectEdit || $isProjPage`) with a standalone fixed `<select>` dropdown containing: `Developer`, `Launch Price`, `Handover Date`, `Property Type`, and `Bedrooms` (for both existing rows and `addHighlightItem()`).
+
+### Files Modified
+- resources/views/admin/pages/edit.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 176: Remove Area Column from Admin Listings Table)
+
+### What Changed
+- **Admin Listings Table (`resources/views/admin/listings/index.blade.php`)**:
+  - Removed the `AREA` column from the `/admin/listings` table and updated empty-state `colspan` to `4`.
+
+### Files Modified
+- resources/views/admin/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 185: Add WhatsApp Button on Listing Cards)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added a **WhatsApp** button beside **View property** on every listing card that opens `wa.me/923322495575` with a pre-filled message containing the listing title and its `/listing/{slug}` URL.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 185: Add WhatsApp Button on Listing Cards)
+
+### What Changed
+- **Listings Main Page (`resources/views/listings/index.blade.php`)**:
+  - Added a **WhatsApp** button beside **View property** on every listing card that opens `wa.me/923322495575` with a pre-filled message containing the listing title and its `/listing/{slug}` URL.
+
+### Files Modified
+- resources/views/listings/index.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 186: Hide Highlight Icons on Project Detail Pages)
+
+### What Changed
+- **Project Highlights Frontend (`resources/views/partials/page-highlights.blade.php`)**:
+  - Disabled `Amenity` icon lookup and hid `.fsHighlightIconBox` on Project detail pages (`!empty($project) || request()->is('project/*')`) so Project Highlights cards display clean label + value matching the disconnected CMS dropdown.
+
+### Files Modified
+- resources/views/partials/page-highlights.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 187: Replace Contact Us with Listings in Global Navbar)
+
+### What Changed
+- **Global Header & Mobile Drawer (`resources/views/partials/header.blade.php`)**:
+  - Replaced `CONTACT US` (`/contact-us`) with `LISTINGS` (`/listings`, active on `listings*` / `listing*`) in both desktop navigation and mobile drawer.
+
+### Files Modified
+- resources/views/partials/header.blade.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 188: Add Listings Main & Detail Pages to XML Sitemap)
+
+### What Changed
+- **Sitemap Controller & Routes (`app/Http/Controllers/SitemapController.php`, `routes/web.php`)**:
+  - Added `/sitemap/listing-sitemap.xml` (`/listing-sitemap.xml`, `sitemap.listing`) to the sitemap index (`index()`).
+  - Implemented `listingSitemap()` and `publishedListingsQuery()` to output `/listings` and all active published `/listing/{slug}` detail pages, while excluding listing pages from `dynamicSitemap()`.
+
+### Files Modified
+- app/Http/Controllers/SitemapController.php
+- routes/web.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 189: 301 Redirect `/city/islamabad-1` to `/city/islamabad`)
+
+### What Changed
+- **City Redirect (`routes/web.php`)**:
+  - Added a permanent `301` redirect from `/city/islamabad-1` to `/city/islamabad`.
+
+### Files Modified
+- routes/web.php
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 190: Global Golden Hero Section Heading Color Across All Pages)
+
+### What Changed
+- **Global Hero Heading Color (`resources/views/layouts/app.blade.php`, `public/css/hudayriyat.css`, `public/css/saima.css`)**:
+  - Unified all hero `h1` selectors (`#hero h1`, `.heroTitle`, `.fsProjectHeroTitle`, `.fsListHeroTitle`, `.fsListingsHeroTitle`, `.projMainHeroH1`, `.plotHeroH1`, `.plotIndexHeroTitle`, `.devMainHeroH1`, `.devHeroH1`, `.guideHeroTitle`, `.blogsHeroTitle`, `.aboutHeroTitle`, `.contactHeroTitle`, `.legalHeroTitle`) to `#BFA16A !important` across every page on the website.
+
+### Files Modified
+- resources/views/layouts/app.blade.php
+- public/css/hudayriyat.css
+- public/css/saima.css
+- README.md
+
+
+
+## Changelog — 2026-12-16 (Part 191: Self-Contained Lead Submission in Sidebar Form Widget)
+
+### What Changed
+- **Sidebar Form Widget (`resources/views/partials/sidebar-form-widget.blade.php`, `resources/views/partials/article.blade.php`)**:
+  - Added `#saimaAppointmentForm` AJAX `/api/leads` submit handler and `setupPhoneSelector` initialization directly inside `sidebar-form-widget.blade.php` (guarded by `dataset.fsBound = '1'` to prevent duplicate submissions when `article.blade.php` is also present).
+  - Ensures Listing Detail pages (`/listing/{slug}`) and any page using `sidebar-form-widget` submit sidebar leads to `/api/leads` and redirect to `/thank-you`.
+
+### Files Modified
+- resources/views/partials/sidebar-form-widget.blade.php
+- resources/views/partials/article.blade.php
 - README.md

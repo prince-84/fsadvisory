@@ -26,9 +26,11 @@ class PageController extends Controller
         $guideSlugs = \App\Models\Guide::pluck('slug')->map(fn($s) => 'guide/' . ltrim($s, '/'))->all();
         $plotPageIds = \App\Models\Plot::whereNotNull('page_id')->pluck('page_id')->all();
         $plotSlugs = \App\Models\Plot::pluck('slug')->map(fn($s) => 'plot/' . ltrim($s, '/'))->all();
+        $listingPageIds = \App\Models\Listing::whereNotNull('page_id')->pluck('page_id')->all();
+        $listingSlugs = \App\Models\Listing::pluck('slug')->map(fn($s) => 'listing/' . ltrim($s, '/'))->all();
 
-        $excludedIds = array_merge($projectPageIds, $cityPageIds, $commPageIds, $guidePageIds, $plotPageIds);
-        $excludedSlugs = array_merge($projectSlugs, $citySlugs, $commSlugs, $guideSlugs, $plotSlugs, ['developers', '/developers']);
+        $excludedIds = array_merge($projectPageIds, $cityPageIds, $commPageIds, $guidePageIds, $plotPageIds, $listingPageIds);
+        $excludedSlugs = array_merge($projectSlugs, $citySlugs, $commSlugs, $guideSlugs, $plotSlugs, $listingSlugs, ['developers', '/developers']);
 
         $pages = Page::withCount('sections')
             ->orderBy('id', 'asc')
@@ -598,7 +600,16 @@ class PageController extends Controller
             ->orderBy('name', 'asc')
             ->get();
 
-        return view('admin.pages.edit', compact('page', 'projectPages', 'linkedProject', 'projectSlugs', 'allProjects', 'selectedProjectIds', 'communities', 'developers'));
+        $allListings = \App\Models\Listing::with(['page.sections', 'community'])
+            ->where('is_active', true)
+            ->where(function ($q) {
+                $q->whereNull('status')->orWhere('status', '!=', 'draft');
+            })
+            ->orderBy('order', 'asc')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view('admin.pages.edit', compact('page', 'projectPages', 'linkedProject', 'projectSlugs', 'allProjects', 'allListings', 'selectedProjectIds', 'communities', 'developers'));
     }
 
     /**
@@ -825,6 +836,18 @@ class PageController extends Controller
                     unset($contentData['content']);
                 }
 
+                if ($secKey === 'content') {
+                    foreach (['intro', 'html', 'body', 'long_content'] as $htmlField) {
+                        if (isset($contentData[$htmlField]) && is_string($contentData[$htmlField])) {
+                            $contentData[$htmlField] = preg_replace(
+                                '#<(h[1-6])\b[^>]*>\s*(<(?:p|ul|ol|table|div|blockquote)\b[\s\S]*?</(?:p|ul|ol|table|div|blockquote)>)\s*</\1>#i',
+                                '$2',
+                                $contentData[$htmlField]
+                            );
+                        }
+                    }
+                }
+
                 // Merge or update content array
                 $currentContent = $section->content ?? [];
 
@@ -860,8 +883,14 @@ class PageController extends Controller
                                     $rItem['icon'] = '/uploads/pages/' . $safeName;
                                 }
                             }
-                            if ($secKey === 'highlights' && empty(trim((string)($rItem['label'] ?? '')))) {
-                                $rItem['icon'] = '';
+                            if ($secKey === 'highlights') {
+                                $hlLbl = strtolower(trim((string) ($rItem['label'] ?? '')));
+                                if (empty($hlLbl)) {
+                                    $rItem['icon'] = '';
+                                } elseif (str_contains($hlLbl, 'price')) {
+                                    $rawPriceVal = trim((string) ($rItem['value'] ?? ''));
+                                    $rItem['value'] = ($rawPriceVal === '') ? '0' : $rawPriceVal;
+                                }
                             }
                             if ($secKey === 'amenities' && empty(trim((string)($rItem['name'] ?? '')))) {
                                 $rItem['icon'] = '';
@@ -875,10 +904,10 @@ class PageController extends Controller
                             return !empty(trim((string)($item['name'] ?? '')));
                         }
                         if ($secKey === 'highlights') {
-                            return !empty(trim((string)($item['label'] ?? ''))) && !empty(trim((string)($item['value'] ?? '')));
+                            return trim((string)($item['label'] ?? '')) !== '' && trim((string)($item['value'] ?? '')) !== '';
                         }
                         foreach ($item as $subVal) {
-                            if (!empty(trim((string)$subVal))) return true;
+                            if (trim((string)$subVal) !== '') return true;
                         }
                         return false;
                     }));
@@ -1262,15 +1291,16 @@ class PageController extends Controller
                     }
                 }
 
-                if ($secKey === 'plot_cards') {
+                if (in_array($secKey, ['plot_cards', 'listing_cards'], true)) {
                     $currentContent['heading']  = (string) ($contentData['heading'] ?? '');
                     $currentContent['subtitle'] = (string) ($contentData['subtitle'] ?? '');
-                    $hasPlotPicker = $request->has('plot_dual_boxes_submitted')
+                    $hasCardPicker = $request->has('plot_dual_boxes_submitted')
+                                  || $request->has('listing_dual_boxes_submitted')
                                   || isset($contentData['dual_boxes_submitted'])
                                   || isset($contentData['selected_ids'])
                                   || isset($contentData['unselected_ids']);
 
-                    if ($hasPlotPicker) {
+                    if ($hasCardPicker) {
                         $rawSel   = $contentData['selected_ids'] ?? [];
                         $rawUnsel = $contentData['unselected_ids'] ?? [];
                         $cleanSelected   = array_values(array_filter(array_map('intval', (array) $rawSel)));

@@ -149,5 +149,70 @@ function fsScrollToSidebarForm() {
         }, 400);
     }
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof window.setupPhoneSelector === 'function') {
+        window.setupPhoneSelector('sidebarCountryBtn', 'sidebarCountryDropdown', 'sidebarFlagSlot', 'saimaPhoneInput');
+    }
+
+    const apptForm = document.getElementById('saimaAppointmentForm');
+    const successMsg = document.getElementById('saimaFormSuccess');
+    if (!apptForm || apptForm.dataset.fsBound === '1') return;
+    apptForm.dataset.fsBound = '1';
+
+    apptForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const btn = apptForm.querySelector('button[type="submit"]');
+        const originalText = btn ? btn.textContent : 'SUBMIT';
+        if (btn) {
+            btn.textContent = 'SUBMITTING...';
+            btn.disabled = true;
+        }
+
+        const formData = {
+            name: apptForm.querySelector('input[name="name"]')?.value || '',
+            phone: apptForm.querySelector('input[name="phone"]')?.value || '',
+            email: apptForm.querySelector('input[name="email"]')?.value || '',
+            key_requirement: apptForm.querySelector('textarea[name="comment"]')?.value || '',
+            comment: apptForm.querySelector('textarea[name="comment"]')?.value || '',
+            source: 'Website',
+            sub_source: 'fsadvisory.pk',
+            page_url: window.location.href,
+            campaign_url: window.location.href,
+            utm_campaign: new URLSearchParams(window.location.search).get('utm_campaign') || '',
+            project: @json($sbPageTitle),
+            developer: @json($project?->developerRel?->name ?? ($project?->developer ?? 'FS Real Estate and Advisory')),
+            community: @json($sbAreaName),
+            property_type: 'Residential',
+            activity_description: 'Book an Appointment Sidebar Request'
+        };
+
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+
+        fetch('/api/leads', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': csrfToken
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(res => res.json())
+        .then(() => {
+            window.location.href = '/thank-you';
+        })
+        .catch(() => {
+            if (btn) {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+            if (successMsg) {
+                successMsg.style.display = 'block';
+            }
+            apptForm.reset();
+        });
+    });
+});
 </script>
 

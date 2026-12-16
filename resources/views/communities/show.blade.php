@@ -12,11 +12,11 @@
         $pageKeywords = $pageMeta?->meta_keywords ?: ($community->name . ', real estate, properties');
         $ogImg = $community->image ? (str_starts_with($community->image, 'http') ? $community->image : asset(ltrim($community->image, '/'))) : asset('images/hero/slide-1.webp');
     @endphp
-    <title>{{ $pageTitle }}</title>
+    <title>{!! clean_meta_text($pageTitle) !!}</title>
     <link rel="canonical" href="{{ canonical_url() }}" />
 
     @if($pageDesc)
-        <meta name="description" content="{{ $pageDesc }}">
+        <meta name="description" content="{!! clean_meta_text($pageDesc) !!}">
     @endif
     @if($pageKeywords)
         <meta name="keywords" content="{{ $pageKeywords }}">
@@ -543,6 +543,7 @@
             wrap.appendChild(tbl);
         });
     </script>
+    @include('partials.list-property-modal')
     @include('partials.mobile-sticky-bar')
 </body>
 </html>

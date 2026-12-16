@@ -126,9 +126,10 @@
     <div class="fsHighlightsGrid GolfHighlights-module__mmSHGq__highlightsGrid">
         @foreach($commHighlights as $hItem)
             @php
+                $isProjectHlView = !empty($project) || request()->is('project/*');
                 $hLabel = $hItem['label'] ?? '';
-                $hIcon = $hItem['icon'] ?? '';
-                if (!empty($hIcon) || !empty($hLabel)) {
+                $hIcon = $isProjectHlView ? '' : ($hItem['icon'] ?? '');
+                if (!$isProjectHlView && (!empty($hIcon) || !empty($hLabel))) {
                     $matchedAmenity = \App\Models\Amenity::where('is_active', true)
                         ->where(function($q) use ($hIcon, $hLabel) {
                             if (!empty($hIcon)) $q->where('icon', $hIcon);
@@ -143,7 +144,7 @@
                 $imgSrc = $isImgFile ? (str_starts_with($hIcon, 'http') ? $hIcon : asset(ltrim($hIcon, '/'))) : '';
             @endphp
             <div class="fsHighlightCard GolfHighlights-module__mmSHGq__highlightCard">
-                @if(!empty($hIcon))
+                @if(!$isProjectHlView && !empty($hIcon))
                     <div class="fsHighlightIconBox GolfHighlights-module__mmSHGq__iconWrapper">
                         @if($isImgFile)
                             <img src="{{ $imgSrc }}" alt="{{ $hLabel }}" loading="lazy">
@@ -154,9 +155,17 @@
                         @endif
                     </div>
                 @endif
+                @php
+                    $rawHlVal = trim((string) ($hItem['value'] ?? ''));
+                    if (str_contains(strtolower((string) $hLabel), 'price')) {
+                        $displayHlVal = format_price_display($rawHlVal);
+                    } else {
+                        $displayHlVal = $rawHlVal;
+                    }
+                @endphp
                 <div class="fsHighlightInfo GolfHighlights-module__mmSHGq__highlightInfo">
                     <span class="fsHighlightLabel GolfHighlights-module__mmSHGq__highlightLabel">{{ $hLabel }}</span>
-                    <span class="fsHighlightValue GolfHighlights-module__mmSHGq__highlightValue" title="{{ $hItem['value'] ?? '' }}">{{ $hItem['value'] ?? '' }}</span>
+                    <span class="fsHighlightValue GolfHighlights-module__mmSHGq__highlightValue" title="{{ $displayHlVal }}">{{ $displayHlVal }}</span>
                 </div>
             </div>
         @endforeach

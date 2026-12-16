@@ -8,13 +8,13 @@
         $devCustomMetaTitle = $developer->meta_title ?: ($developer->page?->meta_title ?? null);
         $devMetaTitle = $devCustomMetaTitle ?: (($developer->h1 ?: $developer->name) . ' | FS Real Estate Advisory');
     @endphp
-    <title>{{ $devMetaTitle }}</title>
+    <title>{!! clean_meta_text($devMetaTitle) !!}</title>
     <link rel="canonical" href="{{ canonical_url() }}" />
 
     @if($developer->meta_description)
-        <meta name="description" content="{{ $developer->meta_description }}">
+        <meta name="description" content="{!! clean_meta_text($developer->meta_description) !!}">
     @else
-        <meta name="description" content="{{ \Illuminate\Support\Str::limit(strip_tags($developer->short_content ?: $developer->tagline), 160) }}">
+        <meta name="description" content="{!! clean_meta_text(\Illuminate\Support\Str::limit(strip_tags($developer->short_content ?: $developer->tagline), 160)) !!}">
     @endif
     @if($developer->meta_keywords)
         <meta name="keywords" content="{{ $developer->meta_keywords }}">
@@ -737,6 +737,7 @@
             wrap.appendChild(tbl);
         });
     </script>
+    @include('partials.list-property-modal')
     @include('partials.mobile-sticky-bar')
 </body>
 </html>

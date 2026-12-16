@@ -178,6 +178,10 @@
         }
         .note-editable p {
             margin-bottom: 0.75em;
+            font-weight: 400;
+        }
+        .note-editable strong, .note-editable b {
+            font-weight: 700;
         }
 
         /* Image 1 Exact Site Settings Styling */
@@ -301,6 +305,7 @@
                 $isBlogsActive = request()->routeIs('admin.blogs.*');
                 $isGuidesActive = request()->routeIs('admin.guides.*');
                 $isPlotsActive = request()->routeIs('admin.plots.*');
+                $isListingsActive = request()->routeIs('admin.listings.*');
             @endphp
             <a href="{{ route('admin.pages.index') }}" id="navPages" class="adm-nav-link {{ $isPagesActive ? 'is-active' : '' }}">
                 @include('admin.partials.icon', ['name' => 'file']) Pages
@@ -325,6 +330,9 @@
             </a>
             <a href="{{ route('admin.plots.index') }}" id="navPlots" class="adm-nav-link {{ $isPlotsActive ? 'is-active' : '' }}">
                 @include('admin.partials.icon', ['name' => 'map-pin']) Plot
+            </a>
+            <a href="{{ route('admin.listings.index') }}" id="navListings" class="adm-nav-link {{ $isListingsActive ? 'is-active' : '' }}">
+                @include('admin.partials.icon', ['name' => 'building']) Listing
             </a>
             <a href="{{ route('admin.amenities.index') }}" id="navAmenities" class="adm-nav-link {{ $isAmenitiesActive ? 'is-active' : '' }}">
                 @include('admin.partials.icon', ['name' => 'amenities', 'size' => 16]) Amenities
@@ -850,6 +858,7 @@
         function stripAutoTagAttrs(html) {
             if (!html || typeof html !== 'string') return html;
             return html
+                .replace(/<(h[1-6])\b[^>]*>\s*(<(?:p|ul|ol|table|div|blockquote)\b[\s\S]*?<\/(?:p|ul|ol|table|div|blockquote)>)\s*<\/\1>/gi, '$2')
                 .replace(/<table\s+class=["'](?:table\s+table-bordered|table-bordered\s+table|table|table-bordered)["']/gi, '<table')
                 .replace(/<(h[1-6])\s+id=["'][^"']*["']/gi, '<$1')
                 .replace(/\s+(?:id|class)=["']\s*["']/gi, '');
@@ -1325,6 +1334,7 @@
             const needsConversion = files.some(f => f.type && f.type.startsWith('image/') && !['image/webp', 'image/svg+xml', 'image/gif'].includes(f.type));
             if (!needsConversion) return;
 
+            e.stopImmediatePropagation();
             window._fsPendingWebpConversions++;
             input.dataset.webpConverting = '1';
             try {

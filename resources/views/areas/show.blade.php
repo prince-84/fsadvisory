@@ -8,7 +8,7 @@
         $customMetaTitle = $community->meta_title ?: ($community->page?->meta_title ?? null);
         $areaMetaTitle = $customMetaTitle ?: (($community->h1 ?: $community->name) . ' | FS Real Estate Advisory');
     @endphp
-    <title>{{ $areaMetaTitle }}</title>
+    <title>{!! clean_meta_text($areaMetaTitle) !!}</title>
     <link rel="canonical" href="{{ canonical_url() }}" />
 
     @php
@@ -27,9 +27,9 @@
     @endphp
 
     @if($commMetaDesc)
-        <meta name="description" content="{{ $commMetaDesc }}">
+        <meta name="description" content="{!! clean_meta_text($commMetaDesc) !!}">
     @else
-        <meta name="description" content="{{ \Illuminate\Support\Str::limit(strip_tags($community->short_content ?: $community->tagline ?? ''), 160) }}">
+        <meta name="description" content="{!! clean_meta_text(\Illuminate\Support\Str::limit(strip_tags($community->short_content ?: $community->tagline ?? ''), 160)) !!}">
     @endif
     @if($commMetaKw)
         <meta name="keywords" content="{{ $commMetaKw }}">
@@ -351,6 +351,7 @@
             wrap.appendChild(tbl);
         });
     </script>
+    @include('partials.list-property-modal')
     @include('partials.mobile-sticky-bar')
 </body>
 </html>

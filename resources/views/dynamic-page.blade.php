@@ -27,9 +27,13 @@
         }
     }
 @endphp
-    <title>{{ $dpTitle }}</title>
+    @if($dpTitle !== '')
+    <title>{!! clean_meta_text($dpTitle) !!}</title>
+    @endif
     <link rel="canonical" href="{{ $dpCanonical }}" />
-    <meta name="description" content="{{ $dpDesc }}">
+    @if($dpDesc !== '')
+    <meta name="description" content="{!! clean_meta_text($dpDesc) !!}">
+    @endif
     
 @if(($page ?? null)?->meta_keywords)
     <meta name="keywords" content="{{ $page->meta_keywords }}">
@@ -993,94 +997,7 @@ html, body { overflow-x: clip !important; max-width: 100%; }
     <!-- Universal International Phone Selector (218 Countries Worldwide & Dynamic Validation) -->
     <script src="{{ asset('js/universal-phone-selector.js') }}"></script>
 
-    <!-- List Your Property Modal -->
-    <div id="listPropertyModal" class="modalOverlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 100000; align-items: center; justify-content: center; padding: 20px;">
-        <div class="modalContent" style="background: #fff; width: 100%; max-width: 580px; border-radius: 12px; padding: 32px 28px; position: relative; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3);">
-            <div class="modalHeader" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid #f0ebe4;">
-                <h2 class="modalTitle" style="margin: 0; font-size: 22px; font-weight: 700; color: #BFA16A;">LIST YOUR PROPERTY</h2>
-                <button type="button" id="modalCloseBtn" onclick="window.closeListModal()" aria-label="Close modal" style="background: none; border: none; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center;">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
-            </div>
-
-            <form id="modalLeadForm" style="display: grid; gap: 16px;">
-                <div>
-                    <label style="display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px;">Name *</label>
-                    <input type="text" name="name" required placeholder="Your Name" style="width: 100%; padding: 11px 14px; border: 1px solid #dcdcdc; border-radius: 4px; font-size: 14px; box-sizing: border-box;">
-                </div>
-                <div>
-                    <label style="display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px;">Email *</label>
-                    <input type="email" name="email" required placeholder="your.email@example.com" style="width: 100%; padding: 11px 14px; border: 1px solid #dcdcdc; border-radius: 4px; font-size: 14px; box-sizing: border-box;">
-                </div>
-                <div>
-                    <label style="display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px;">Phone *</label>
-                    <input type="tel" name="phone" required placeholder="+92 300 1234567" style="width: 100%; padding: 11px 14px; border: 1px solid #dcdcdc; border-radius: 4px; font-size: 14px; box-sizing: border-box;">
-                </div>
-                <div>
-                    <label style="display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px;">Property Details</label>
-                    <textarea name="comment" rows="3" placeholder="Tell us about the property (bedrooms, plot size, location, expected price)..." style="width: 100%; padding: 11px 14px; border: 1px solid #dcdcdc; border-radius: 4px; font-size: 14px; box-sizing: border-box;"></textarea>
-                </div>
-                <div>
-                    <button type="submit" style="width: 100%; padding: 14px; background: #BFA16A; color: #fff; font-weight: 700; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; letter-spacing: 0.5px; transition: background 0.2s ease;">SUBMIT PROPERTY</button>
-                </div>
-            </form>
-            <div id="modalSuccessBox" style="display: none; padding: 18px; background: rgba(191, 161, 106, 0.12); border: 1px solid #BFA16A; border-radius: 6px; color: #222; text-align: center; font-weight: 600; font-size: 14px;">
-                Thank you! Your property listing inquiry has been received. Our advisory team will reach out shortly.
-            </div>
-        </div>
-    </div>
-    <script>
-    window.openListModal = function() {
-        const listModal = document.getElementById("listPropertyModal");
-        if (listModal) {
-            listModal.style.display = "flex";
-            document.body.style.overflow = "hidden";
-        }
-    };
-    window.closeListModal = function() {
-        const listModal = document.getElementById("listPropertyModal");
-        if (listModal) {
-            listModal.style.display = "none";
-            document.body.style.overflow = "";
-        }
-    };
-    document.getElementById("modalLeadForm")?.addEventListener("submit", async function(e) {
-        e.preventDefault();
-        const f = this;
-        const submitBtn = f.querySelector("button[type='submit']");
-        submitBtn.disabled = true;
-        submitBtn.textContent = "SUBMITTING...";
-        const formData = new FormData(f);
-        formData.append("source", "Website");
-        formData.append("sub_source", "Project Page Modal");
-        formData.append("form_identifier", "project_list_modal");
-        formData.append("activity_description", "List Your Property Modal Submission");
-        try {
-            const resp = await fetch("/api/leads", {
-                method: "POST",
-                body: formData,
-                headers: { "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") || "" }
-            });
-            if (resp.ok) {
-                window.location.href = "/thank-you";
-                return;
-            }
-        } catch(err){}
-        f.style.display = "none";
-        document.getElementById("modalSuccessBox").style.display = "block";
-        setTimeout(() => {
-            window.closeListModal();
-            f.reset();
-            f.style.display = "grid";
-            document.getElementById("modalSuccessBox").style.display = "none";
-            submitBtn.disabled = false;
-            submitBtn.textContent = "SUBMIT PROPERTY";
-        }, 3000);
-    });
-    </script>
+    @include('partials.list-property-modal')
     <script>
     document.querySelectorAll('.saimaDynamicContent table, .saimaLongContentBody table, .saimaArticleContent table, .pageArticleSection table').forEach(function (tbl) {
         if (tbl.parentElement && tbl.parentElement.classList.contains('fsTableWrap')) return;

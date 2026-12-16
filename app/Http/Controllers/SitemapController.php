@@ -6,6 +6,7 @@ use App\Models\Blog;
 use App\Models\City;
 use App\Models\Community;
 use App\Models\Guide;
+use App\Models\Listing;
 use App\Models\Page;
 use App\Models\Plot;
 use App\Models\Project;
@@ -154,7 +155,8 @@ class SitemapController extends Controller
             City::whereNotNull('page_id')->pluck('page_id')->all(),
             Community::whereNotNull('page_id')->pluck('page_id')->all(),
             Guide::whereNotNull('page_id')->pluck('page_id')->all(),
-            Plot::whereNotNull('page_id')->pluck('page_id')->all()
+            Plot::whereNotNull('page_id')->pluck('page_id')->all(),
+            Listing::whereNotNull('page_id')->pluck('page_id')->all()
         );
         $latestDynamicPage = Page::where('is_published', true)
             ->where(function ($q) { $q->whereNull('status')->orWhere('status', '!=', 'draft'); })
@@ -185,6 +187,13 @@ class SitemapController extends Controller
             collect([$latestPlot?->updated_at, $plotsMainPage?->updated_at])->filter()->max() ?? now()
         );
 
+        // 10. Listings (main page + detail pages) latest updated_at
+        $latestListing = $this->publishedListingsQuery()->orderBy('updated_at', 'desc')->first();
+        $listingsMainPage = Page::where('slug', 'listings')->first();
+        $listingLastmod = $this->formatDate(
+            collect([$latestListing?->updated_at, $listingsMainPage?->updated_at])->filter()->max() ?? now()
+        );
+
         $sitemaps = [
             ['url' => $baseUrl . '/sitemap/page-sitemap.xml',      'lastmod' => $coreLastmod],
             ['url' => $baseUrl . '/sitemap/developer-sitemap.xml', 'lastmod' => $devLastmod],
@@ -193,6 +202,7 @@ class SitemapController extends Controller
             ['url' => $baseUrl . '/sitemap/area-sitemap.xml',      'lastmod' => $areaLastmod],
             ['url' => $baseUrl . '/sitemap/guide-sitemap.xml',     'lastmod' => $guideLastmod],
             ['url' => $baseUrl . '/sitemap/plot-sitemap.xml',      'lastmod' => $plotLastmod],
+            ['url' => $baseUrl . '/sitemap/listing-sitemap.xml',   'lastmod' => $listingLastmod],
             ['url' => $baseUrl . '/sitemap/blog-sitemap.xml',      'lastmod' => $blogLastmod],
             ['url' => $baseUrl . '/sitemap/dynamic-sitemap.xml',   'lastmod' => $dynamicLastmod],
         ];
@@ -565,6 +575,77 @@ class SitemapController extends Controller
     }
 
     /**
+     * Active & published listings only (draft listings never appear in any sitemap).
+     */
+    protected function publishedListingsQuery()
+    {
+        return Listing::where('is_active', true)
+            ->where(function ($q) {
+                $q->whereNull('status')->orWhere('status', '!=', 'draft');
+            })
+            ->where(function ($q) {
+                $q->whereNull('page_id')->orWhereHas('page', function ($p) {
+                    $p->where('is_published', true)
+                      ->where(function ($s) {
+                          $s->whereNull('status')->orWhere('status', '!=', 'draft');
+                      });
+                });
+            });
+    }
+
+    /**
+     * /sitemap/listing-sitemap.xml:
+     * Outputs the Listings main page (/listings) plus all published listing detail pages (/listing/{slug}).
+     */
+    public function listingSitemap(): Response
+    {
+        $baseUrl = $this->getBaseUrl();
+
+        $listings = $this->publishedListingsQuery()
+            ->with('page')
+            ->orderBy('order', 'asc')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        $mainPage = Page::where('slug', 'listings')->first();
+        $mainPageVisible = !$mainPage || ($mainPage->is_published && $mainPage->status !== 'draft');
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+        if ($mainPageVisible) {
+            $mainLastmod = $this->formatDate(
+                collect([$mainPage?->updated_at, $listings->max('updated_at')])->filter()->max() ?? now()
+            );
+            $xml .= "    <url>\n";
+            $xml .= "        <loc>{$baseUrl}/listings</loc>\n";
+            $xml .= "        <lastmod>{$mainLastmod}</lastmod>\n";
+            $xml .= "        <changefreq>daily</changefreq>\n";
+            $xml .= "        <priority>0.8</priority>\n";
+            $xml .= "    </url>\n";
+        }
+
+        foreach ($listings as $listing) {
+            $cleanSlug = ltrim(preg_replace('#^listing/#', '', trim((string) $listing->slug, '/')), '/');
+            if ($cleanSlug === '') continue;
+
+            $loc = $baseUrl . '/listing/' . $cleanSlug;
+            $lastmod = $this->formatDate($listing->page?->updated_at ?? $listing->updated_at ?? now());
+
+            $xml .= "    <url>\n";
+            $xml .= "        <loc>{$loc}</loc>\n";
+            $xml .= "        <lastmod>{$lastmod}</lastmod>\n";
+            $xml .= "        <changefreq>weekly</changefreq>\n";
+            $xml .= "        <priority>0.8</priority>\n";
+            $xml .= "    </url>\n";
+        }
+
+        $xml .= '</urlset>';
+
+        return $this->xmlResponse($xml);
+    }
+
+    /**
      * /sitemap/blog-sitemap.xml:
      * Outputs all published blog posts (/blog/{slug}) with priority 0.8.
      */
@@ -620,7 +701,7 @@ class SitemapController extends Controller
     {
         $baseUrl = $this->getBaseUrl();
 
-        $coreSlugs = ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer', 'guides', 'plots', 'developers', '/developers', 'projects', '/projects'];
+        $coreSlugs = ['', '/', 'home', 'about-us', 'contact-us', 'privacy-policy', 'terms-and-conditions', 'disclaimer', 'guides', 'plots', 'listings', 'developers', '/developers', 'projects', '/projects'];
         $projectSlugs = Page::projectSlugs();
         $citySlugs = City::pluck('slug')->all();
         $commSlugs = Community::pluck('slug')->all();
@@ -632,7 +713,8 @@ class SitemapController extends Controller
             City::whereNotNull('page_id')->pluck('page_id')->all(),
             Community::whereNotNull('page_id')->pluck('page_id')->all(),
             Guide::whereNotNull('page_id')->pluck('page_id')->all(),
-            Plot::whereNotNull('page_id')->pluck('page_id')->all()
+            Plot::whereNotNull('page_id')->pluck('page_id')->all(),
+            Listing::whereNotNull('page_id')->pluck('page_id')->all()
         );
 
         $dynamicPages = Page::where('is_published', true)

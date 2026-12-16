@@ -73,6 +73,12 @@ class PageBlueprintService
                 'icon' => 'building',
                 'default_order' => 11,
             ],
+            'listing_cards' => [
+                'name' => 'Listing Cards',
+                'description' => 'Listing cards grid displayed above Contact section',
+                'icon' => 'building',
+                'default_order' => 11,
+            ],
             'faq' => [
                 'name' => 'FAQ Accordion',
                 'description' => 'Interactive accordion with frequently asked questions & rich answers',

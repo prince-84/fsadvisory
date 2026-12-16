@@ -147,8 +147,8 @@ class Project extends Model implements Auditable
 
         foreach ($items as $item) {
             $label = strtolower(trim($item['label'] ?? ''));
-            $val = trim($item['value'] ?? '');
-            if (!$val) continue;
+            $val = trim((string) ($item['value'] ?? ''));
+            if ($val === '') continue;
 
             foreach ($aliases as $alias) {
                 if (str_contains($label, strtolower($alias))) {
@@ -162,7 +162,7 @@ class Project extends Model implements Auditable
 
     public function getPriceAttribute($value): ?string
     {
-        if (!empty($value)) return $value;
+        if ($value !== null && trim((string) $value) !== '') return $value;
         return $this->getHighlightValue(['price', 'launch price', 'cost']);
     }
 
