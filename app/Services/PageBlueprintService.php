@@ -25,6 +25,12 @@ class PageBlueprintService
                 'icon' => 'trend',
                 'default_order' => 2,
             ],
+            'watch_stories' => [
+                'name' => 'Watch / Instagram Stories',
+                'description' => 'Circular Instagram reel / video story thumbnails with links and short captions',
+                'icon' => 'spark',
+                'default_order' => 3,
+            ],
             'about' => [
                 'name' => 'About Community',
                 'description' => 'Rich editorial narrative, story paragraphs, video player & highlight specifications',

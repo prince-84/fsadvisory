@@ -7527,3 +7527,14 @@ php artisan optimize:clear
 
 ## Part 216 — Remove "All Projects" Link from Home Featured Projects Section
 - Removed the `All Projects →` text link above the project cards in `resources/views/partials/communities.blade.php`.
+
+## Part 215 — Rename Apartments Category to Residential
+- Renamed `Apartments` category option to `Residential` in `resources/views/admin/pages/edit.blade.php` (Project & Listing General Settings) and `resources/views/partials/home-listings.blade.php`.
+
+## Part 216 — Remove "All Projects" Link from Home Featured Projects Section
+- Removed the `All Projects →` text link above the project cards in `resources/views/partials/communities.blade.php`.
+
+## Part 217 — Home Page Watch / Instagram Stories Section (CMS & UI)
+- Added migration `database/migrations/2026_12_17_000003_seed_home_watch_stories_section.php` seeding `watch_stories` in `page_sections` for the Home page (`/`) immediately below `highlights`.
+- Registered `watch_stories` in `app/Services/PageBlueprintService.php` and added the CMS repeater editor in `resources/views/admin/pages/edit.blade.php` (supporting image upload, Instagram/video URL, and title/short caption per item).
+- Created `resources/views/partials/home-watch-stories.blade.php` and included it below `partials.highlights` in `resources/views/home.blade.php` to display circular `#BFA16A` story thumbnails with Instagram link & caption.

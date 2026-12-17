@@ -387,6 +387,7 @@
                 $iconName = match($sec->section_key) {
                     'hero'              => 'spark',
                     'highlights'        => 'trend',
+                    'watch_stories'     => 'spark',
                     'communities'       => 'grid',
                     'overview', 'content' => 'edit',
                     'investment'        => 'shield',
@@ -1224,6 +1225,110 @@
                             <div class="adm-repeater-actions">
                                 <button type="button" class="adm-btn adm-btn-ghost" onclick="addHighlightItem()">
                                     @include('admin.partials.icon', ['name' => 'plus']) Add Another Highlight
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        @elseif($sec->section_key === 'watch_stories')
+            <!-- WATCH / INSTAGRAM STORIES TAB -->
+            <div id="tab-watch_stories" class="tab-pane {{ $currentTab === 'watch_stories' ? 'active' : '' }}">
+                <div class="adm-card">
+                    <div class="adm-card-head">
+                        <div>
+                            <h2>Watch / Instagram Stories</h2>
+                            <p>Circular story thumbnails with Instagram/video links and short captions shown below Project Highlights.</p>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <label class="adm-toggle-wrap" title="Show or hide this section on the live page">
+                                <span style="font-size:12px; font-weight:600; color:#64748b;">Visible on site</span>
+                                <input type="hidden" name="section_visible[watch_stories]" value="0">
+                                <input type="checkbox" name="section_visible[watch_stories]" value="1" class="adm-toggle-input" {{ ($sec->is_visible ?? true) ? 'checked' : '' }}>
+                                <span class="adm-toggle-slider"></span>
+                            </label>
+                            <span class="adm-chip" style="font-size:11px; font-weight:600; background:#f1f5f9; color:#64748b; padding:3px 8px; border-radius:6px; text-transform:uppercase;">watch_stories</span>
+                        </div>
+                    </div>
+                    <div class="adm-card-body">
+                        <input type="hidden" name="sections[watch_stories][_has_items]" value="1">
+                        <div class="adm-grid-2-col" style="margin-bottom: 18px;">
+                            <div class="adm-field">
+                                <label class="adm-label">Section Heading</label>
+                                <input type="text" name="sections[watch_stories][heading]" value="{{ $sContent['heading'] ?? 'Watch' }}" class="adm-input" placeholder="e.g. Watch">
+                            </div>
+                            <div class="adm-field">
+                                <label class="adm-label">Section Subtitle</label>
+                                <input type="text" name="sections[watch_stories][subtitle]" value="{{ $sContent['subtitle'] ?? '60-second answers from our team' }}" class="adm-input" placeholder="e.g. 60-second answers from our team">
+                            </div>
+                            <div class="adm-field">
+                                <label class="adm-label">Right Link Label (Optional)</label>
+                                <input type="text" name="sections[watch_stories][all_label]" value="{{ $sContent['all_label'] ?? 'All videos' }}" class="adm-input" placeholder="e.g. All videos">
+                            </div>
+                            <div class="adm-field">
+                                <label class="adm-label">Right Link URL (Optional)</label>
+                                <input type="url" name="sections[watch_stories][all_url]" value="{{ $sContent['all_url'] ?? '' }}" class="adm-input" placeholder="https://www.instagram.com/...">
+                            </div>
+                        </div>
+
+                        <div style="border-top: 1px dashed #cbd5e1; padding-top: 18px;">
+                            <label class="adm-label" style="margin-bottom: 10px; display: block;">Instagram / Story Items</label>
+                            <div id="repeater_watch_stories_items" class="adm-repeater-list">
+                                @php $watchItemsList = is_array($sContent['items'] ?? null) ? $sContent['items'] : []; @endphp
+                                @foreach($watchItemsList as $wIdx => $wItem)
+                                    @php
+                                        $wImgPath = trim((string) ($wItem['image'] ?? ''));
+                                        $wPreview = $wImgPath !== ''
+                                            ? ((str_starts_with($wImgPath, 'http') || str_starts_with($wImgPath, '/')) ? $wImgPath : asset($wImgPath))
+                                            : '';
+                                    @endphp
+                                    <div class="adm-repeater-card" draggable="true">
+                                        <div class="adm-repeater-head">
+                                            <div class="adm-repeater-title-wrap">
+                                                <span class="adm-drag-handle" title="Drag to reorder">
+                                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                                                </span>
+                                                <span class="adm-repeater-num">#{{ $wIdx + 1 }}</span>
+                                                <span class="adm-repeater-label">{{ $wItem['title'] ?? 'Story Item' }}</span>
+                                            </div>
+                                            <div class="adm-repeater-actions-head">
+                                                <button type="button" class="adm-btn-collapse" onclick="toggleCardCollapse(this)" title="Toggle Collapse">
+                                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                                                </button>
+                                                <button type="button" class="adm-btn-item-delete" onclick="removeRepeaterCard(this, 'watch_stories')">
+                                                    @include('admin.partials.icon', ['name' => 'trash']) Delete
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="adm-repeater-body">
+                                            <div class="adm-grid-2-col" style="margin-bottom: 12px;">
+                                                <div class="adm-field" style="margin-bottom:0;">
+                                                    <label class="adm-label">Title / Short Para</label>
+                                                    <input type="text" name="sections[watch_stories][items][{{ $wIdx }}][title]" value="{{ $wItem['title'] ?? '' }}" class="adm-input" placeholder="e.g. Buying property in Karachi..." oninput="updateCardHeading(this)">
+                                                </div>
+                                                <div class="adm-field" style="margin-bottom:0;">
+                                                    <label class="adm-label">Instagram / Video Link</label>
+                                                    <input type="url" name="sections[watch_stories][items][{{ $wIdx }}][url]" value="{{ $wItem['url'] ?? '' }}" class="adm-input" placeholder="https://www.instagram.com/reel/...">
+                                                </div>
+                                            </div>
+                                            <div class="adm-field" style="margin-bottom:0;">
+                                                <label class="adm-label">Thumbnail Image</label>
+                                                <input type="hidden" name="sections[watch_stories][items][{{ $wIdx }}][image]" value="{{ $wImgPath }}">
+                                                <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                                                    @if($wPreview !== '')
+                                                        <img src="{{ $wPreview }}" alt="" style="width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid #BFA16A;">
+                                                    @endif
+                                                    <input type="file" name="section_files[watch_stories][items][{{ $wIdx }}][image]" accept="image/*" class="adm-input" style="max-width:340px; padding:7px;">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                            <div class="adm-repeater-actions">
+                                <button type="button" class="adm-btn adm-btn-ghost" onclick="addWatchStoryCard()">
+                                    @include('admin.partials.icon', ['name' => 'plus']) Add Story / Reel
                                 </button>
                             </div>
                         </div>
@@ -5163,6 +5268,69 @@
         }, 50);
 
         renumberRepeaterCards('locations');
+    }
+
+    function addWatchStoryCard() {
+        const list = document.getElementById('repeater_watch_stories_items');
+        if (!list) return;
+        const newId = Date.now() + '_' + Math.floor(Math.random() * 1000);
+        const count = list.querySelectorAll('.adm-repeater-card').length + 1;
+
+        const card = document.createElement('div');
+        card.className = 'adm-repeater-card';
+        card.draggable = true;
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(10px)';
+        card.innerHTML = `
+            <div class="adm-repeater-head">
+                <div class="adm-repeater-title-wrap">
+                    <span class="adm-drag-handle" title="Drag to reorder">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                    </span>
+                    <span class="adm-repeater-num">#${count}</span>
+                    <span class="adm-repeater-label">New Story / Reel</span>
+                </div>
+                <div class="adm-repeater-actions-head">
+                    <button type="button" class="adm-btn-collapse" onclick="toggleCardCollapse(this)" title="Toggle Collapse">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <button type="button" class="adm-btn-item-delete" onclick="removeRepeaterCard(this, 'watch_stories')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        Delete
+                    </button>
+                </div>
+            </div>
+            <div class="adm-repeater-body">
+                <div class="adm-grid-2-col" style="margin-bottom: 12px;">
+                    <div class="adm-field" style="margin-bottom:0;">
+                        <label class="adm-label">Title / Short Para</label>
+                        <input type="text" name="sections[watch_stories][items][${newId}][title]" value="" class="adm-input" placeholder="e.g. Buying property in Karachi..." oninput="updateCardHeading(this)">
+                    </div>
+                    <div class="adm-field" style="margin-bottom:0;">
+                        <label class="adm-label">Instagram / Video Link</label>
+                        <input type="url" name="sections[watch_stories][items][${newId}][url]" value="" class="adm-input" placeholder="https://www.instagram.com/reel/...">
+                    </div>
+                </div>
+                <div class="adm-field" style="margin-bottom:0;">
+                    <label class="adm-label">Thumbnail Image</label>
+                    <input type="hidden" name="sections[watch_stories][items][${newId}][image]" value="">
+                    <input type="file" name="section_files[watch_stories][items][${newId}][image]" accept="image/*" class="adm-input" style="max-width:340px; padding:7px;">
+                </div>
+            </div>
+        `;
+
+        list.appendChild(card);
+        setupDraggableItem(card);
+
+        setTimeout(() => {
+            card.style.opacity = '1';
+            card.style.transform = 'none';
+            const input = card.querySelector('input');
+            if (input) input.focus();
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 50);
+
+        renumberRepeaterCards('watch_stories');
     }
 
     function addPaymentMethod() {
