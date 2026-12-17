@@ -7517,3 +7517,7 @@ php artisan optimize:clear
 
 ## Part 213 — Home Featured Projects Heading Color (Black + Golden Karachi)
 - Updated `resources/views/partials/communities.blade.php` so the heading text ("Featured projects in") renders in black (`#111827 !important`) while *Karachi* remains italicized in `#BFA16A !important`.
+
+## Part 214 — Centered Home Headings (Black + Golden Karachi) & Project Category Filter Removal
+- Centered all Home section headings (`Featured Projects in Karachi`, `Featured Developers in Karachi`, `Buy with clear prices and checked papers`, and `Featured Properties in Karachi`) with `#111827` black text and `#BFA16A` golden italicized *Karachi*.
+- Removed the category filter buttons from `resources/views/partials/communities.blade.php` (Project cards section) while keeping the right-aligned `All Projects →` link.

@@ -31,7 +31,7 @@
         .homePartners .hpHead h2 {
             font-size: clamp(26px, 3.2vw, 34px);
             font-weight: 800;
-            color: #BFA16A;
+            color: #111827 !important;
             margin: 0 0 8px 0;
             display: inline-flex;
             align-items: center;
@@ -227,7 +227,7 @@
 
     <div class="hpWrap">
         <div class="hpHead">
-            <h2>Featured Developers</h2>
+            <h2>Featured Developers in <em style="font-style: italic; color: #BFA16A !important;">Karachi</em></h2>
             <p class="hpSub">Discover properties from Pakistan's most trusted and prestigious developers</p>
         </div>
 

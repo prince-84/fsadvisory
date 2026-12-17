@@ -46,19 +46,12 @@ $hasDbProjects = $dbProjects->isNotEmpty();
 
 <section id="communities" aria-label="Featured Residential Projects and Communities" class="communitiesSection">
     <div class="container">
-        <!-- Section Header + Right-Aligned Category Filter Buttons -->
-        <div class="section-header" style="padding-bottom: 24px;">
+        <!-- Section Header (Centered) + All Projects Link -->
+        <div class="section-header" style="padding-bottom: 18px;">
             <h2 style="color: #111827 !important;">{!! preg_replace('/\bKarachi\.?/i', '<em style="font-style: italic; color: #BFA16A !important;">$0</em>', e($dbHeading)) !!}</h2>
         </div>
 
         <div class="projCatFilterWrap">
-            <div class="projCatFilterBar" id="projCatFilterBar">
-                <button type="button" class="projCatBtn is-active" data-cat="all">All</button>
-                <button type="button" class="projCatBtn" data-cat="apartments">Apartments</button>
-                <button type="button" class="projCatBtn" data-cat="villas">Villas</button>
-                <button type="button" class="projCatBtn" data-cat="bungalows">Bungalows</button>
-                <button type="button" class="projCatBtn" data-cat="plots">Plots</button>
-            </div>
             <div class="projCatAllLinkWrap">
                 <a href="{{ url('/projects') }}" class="projCatAllLink">All Projects &rarr;</a>
             </div>
@@ -119,11 +112,6 @@ $hasDbProjects = $dbProjects->isNotEmpty();
                     </div>
                 @endforeach
             @endif
-        </div>
-
-        <!-- Empty Category State -->
-        <div id="projCatEmptyMsg" style="display: none; text-align: center; padding: 36px 20px; color: #64748b; font-size: 15px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; margin-top: 12px;">
-            No projects found in this category yet.
         </div>
 
         <!-- Show More Button (Visible when more than 6 projects exist) -->
@@ -270,39 +258,8 @@ $hasDbProjects = $dbProjects->isNotEmpty();
 
 .projCatFilterWrap {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    margin-bottom: 24px;
-}
-
-.projCatFilterBar {
-    display: flex;
     justify-content: flex-end;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.projCatBtn {
-    background: #ffffff !important;
-    color: #374151 !important;
-    border: 1.5px solid #e2e8f0 !important;
-    border-radius: 999px !important;
-    padding: 8px 18px !important;
-    font-size: 13.5px !important;
-    font-weight: 600 !important;
-    cursor: pointer;
-    box-shadow: none !important;
-    transition: all 0.2s ease;
-}
-
-.projCatBtn:hover,
-.projCatBtn.is-active {
-    background: #BFA16A !important;
-    border-color: #BFA16A !important;
-    color: #ffffff !important;
-    box-shadow: 0 4px 12px rgba(191, 161, 106, 0.28) !important;
+    margin-bottom: 18px;
 }
 
 .projCatAllLinkWrap {
@@ -324,86 +281,39 @@ $hasDbProjects = $dbProjects->isNotEmpty();
     color: #BFA16A !important;
     text-decoration: underline !important;
 }
-
-@media (max-width: 640px) {
-    .projCatFilterWrap {
-        align-items: center;
-    }
-    .projCatFilterBar {
-        justify-content: center;
-        gap: 8px;
-    }
-    .projCatBtn {
-        padding: 7px 14px !important;
-        font-size: 12.5px !important;
-    }
-}
 </style>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const showMoreBtn = document.getElementById('showMoreProjectsBtn');
     const container = document.getElementById('showMoreProjectsContainer');
-    const grid = document.getElementById('communitiesGrid');
-    const filterBtns = document.querySelectorAll('#projCatFilterBar .projCatBtn');
-    const emptyMsg = document.getElementById('projCatEmptyMsg');
-    const allCards = grid ? Array.from(grid.querySelectorAll('.cardCustom')) : [];
-    let activeCat = 'all';
-    let revealedAllModeCount = 6;
+    if (!showMoreBtn) return;
 
-    function applyProjectFilter() {
-        let shown = 0;
-        let totalMatching = 0;
-
-        allCards.forEach(function (card) {
-            const cardCat = (card.getAttribute('data-category') || '').toLowerCase();
-            const matches = activeCat === 'all' || cardCat === activeCat;
-
-            if (!matches) {
-                card.classList.add('community-card-hidden');
-                card.style.display = 'none';
-                return;
-            }
-
-            totalMatching++;
-            if (activeCat === 'all' && shown >= revealedAllModeCount) {
-                card.classList.add('community-card-hidden');
-                card.style.display = 'none';
-            } else {
-                card.classList.remove('community-card-hidden');
-                card.style.display = 'block';
-                shown++;
-            }
-        });
-
-        if (emptyMsg) {
-            emptyMsg.style.display = totalMatching === 0 ? 'block' : 'none';
+    showMoreBtn.addEventListener('click', function () {
+        const hiddenCards = Array.from(document.querySelectorAll('.cardCustom.community-card-hidden'));
+        if (hiddenCards.length === 0) {
+            if (container) container.style.display = 'none';
+            return;
         }
 
-        if (container) {
-            if (activeCat === 'all' && totalMatching > revealedAllModeCount) {
-                container.style.display = 'flex';
-                container.style.opacity = '1';
-            } else {
-                container.style.display = 'none';
+        const batchSize = 6;
+        const nextBatch = hiddenCards.slice(0, batchSize);
+
+        nextBatch.forEach(function (card) {
+            card.classList.remove('community-card-hidden');
+            card.style.display = 'block';
+            card.classList.add('card-just-revealed');
+        });
+
+        if (hiddenCards.length <= batchSize) {
+            if (container) {
+                container.style.transition = 'opacity 0.3s ease';
+                container.style.opacity = '0';
+                setTimeout(function () {
+                    container.style.display = 'none';
+                }, 300);
             }
         }
-    }
-
-    filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            filterBtns.forEach(function (b) { b.classList.remove('is-active'); });
-            btn.classList.add('is-active');
-            activeCat = (btn.getAttribute('data-cat') || 'all').toLowerCase();
-            applyProjectFilter();
-        });
     });
-
-    if (showMoreBtn) {
-        showMoreBtn.addEventListener('click', function () {
-            revealedAllModeCount += 6;
-            applyProjectFilter();
-        });
-    }
 });
 </script>

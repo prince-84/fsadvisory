@@ -15,20 +15,32 @@
             padding: 64px 0 60px;
             border-top: 1px solid #f1f5f9;
         }
+        .homeListingsSection .hlHeaderCentered {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .homeListingsSection h2.hlHeading {
+            font-size: clamp(26px, 3.2vw, 34px);
+            font-weight: 800;
+            color: #111827 !important;
+            margin: 0;
+            line-height: 1.2;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .homeListingsSection h2.hlHeading::before,
+        .homeListingsSection h2.hlHeading::after {
+            content: "";
+            width: 38px;
+            height: 2px;
+            background: #BFA16A;
+        }
         .homeListingsSection .hlTopRow {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 28px;
-        }
-        .homeListingsSection h2.hlHeading {
-            font-size: clamp(24px, 3vw, 34px);
-            font-weight: 800;
-            color: #BFA16A !important;
-            margin: 0;
-            line-height: 1.2;
+            justify-content: flex-end;
+            margin-bottom: 24px;
         }
         .homeListingsSection .hlCatWrap {
             display: flex;
@@ -254,15 +266,18 @@
             .homeListingsSection {
                 padding: 46px 0 42px;
             }
+            .homeListingsSection h2.hlHeading::before,
+            .homeListingsSection h2.hlHeading::after {
+                width: 22px;
+            }
             .homeListingsSection .hlTopRow {
-                flex-direction: column;
-                align-items: flex-start;
+                justify-content: center;
             }
             .homeListingsSection .hlCatWrap {
-                align-items: flex-start;
+                align-items: center;
             }
             .homeListingsSection .hlCatBar {
-                justify-content: flex-start;
+                justify-content: center;
                 gap: 8px;
             }
             .homeListingsSection .hlCatBtn {
@@ -276,8 +291,10 @@
     </style>
 
     <div class="container">
+        <div class="hlHeaderCentered">
+            <h2 class="hlHeading">Featured Properties in <em style="font-style: italic; color: #BFA16A !important;">Karachi</em></h2>
+        </div>
         <div class="hlTopRow">
-            <h2 class="hlHeading">Featured Properties</h2>
             <div class="hlCatWrap">
                 <div class="hlCatBar" id="hlCatBar">
                     <button type="button" class="hlCatBtn is-active" data-cat="all">All</button>

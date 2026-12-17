@@ -15,6 +15,7 @@
             padding: 0 24px;
         }
         .homeWhySection .hwHead {
+            text-align: center;
             margin-bottom: 34px;
         }
         .homeWhySection h2.hwTitle {
