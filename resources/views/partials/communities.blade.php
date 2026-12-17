@@ -51,7 +51,7 @@ $hasDbProjects = $dbProjects->isNotEmpty();
             <h2>{!! preg_replace('/\bKarachi\.?/i', '<em style="font-style: italic;">$0</em>', e($dbHeading)) !!}</h2>
         </div>
 
-        <!-- Communities Grid (3 Columns x 3 Rows = 9 Cards Initially) -->
+        <!-- Communities Grid (3 Columns x 2 Rows = 6 Cards Initially) -->
         <div class="communitiesGrid" id="communitiesGrid">
             @if($hasDbProjects)
                 @foreach($dbProjects as $index => $item)
@@ -59,7 +59,7 @@ $hasDbProjects = $dbProjects->isNotEmpty();
                         $targetUrl = $item->url;
                         $imgSrc = $item->image_url;
                         $isSoldOut = ($item->status === 'sold_out') || ($item->page?->status === 'sold_out');
-                        $isHidden = $index >= 9;
+                        $isHidden = $index >= 6;
 
                         $rawSlug = $item->slug ?: ($item->page?->slug ?? '');
                         $cleanSlug = ltrim(preg_replace('#^project/#', '', ltrim($rawSlug, '/')), '/');
@@ -107,8 +107,8 @@ $hasDbProjects = $dbProjects->isNotEmpty();
             @endif
         </div>
 
-        <!-- Show More Button (Visible when more than 9 projects exist) -->
-        @if($hasDbProjects && $dbProjects->count() > 9)
+        <!-- Show More Button (Visible when more than 6 projects exist) -->
+        @if($hasDbProjects && $dbProjects->count() > 6)
             <div class="showMoreProjectsContainer" id="showMoreProjectsContainer">
                 <button type="button" id="showMoreProjectsBtn" class="showMoreProjectsBtn" aria-label="Show More Projects">
                     <span>Show More</span>
@@ -263,8 +263,8 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        // Show next 9 cards (3 rows of 3 columns)
-        const batchSize = 9;
+        // Show next 6 cards (2 rows of 3 columns)
+        const batchSize = 6;
         const nextBatch = hiddenCards.slice(0, batchSize);
 
         nextBatch.forEach(function (card) {

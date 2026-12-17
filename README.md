@@ -7477,3 +7477,12 @@ php artisan optimize:clear
 
 ## Part 206 — Home Page Short & Long Content Container Width Alignment
 - Aligned `resources/views/partials/home-short-content.blade.php` and `resources/views/partials/island-overview.blade.php` (`.overviewSection .blogContainer`) to use the full `.container` width (`max-width: 1400px`) instead of narrower centered `1140px`/`1200px` boxes so they match the rest of the Home page sections.
+
+## Part 205 — Home Why-Us Full Heading Golden Color
+- Updated `h2.hwTitle` color in `resources/views/partials/home-why-us.blade.php` to `#BFA16A !important` so the entire heading renders in gold while keeping the 4 card titles dark `#111827`.
+
+## Part 206 — Home Page Short & Long Content Container Width Alignment
+- Aligned `resources/views/partials/home-short-content.blade.php` and `resources/views/partials/island-overview.blade.php` (`.overviewSection .blogContainer`) to use the full `.container` width (`max-width: 1400px`) instead of narrower centered `1140px`/`1200px` boxes so they match the rest of the Home page sections.
+
+## Part 207 — Home Page Project Cards Initial Display (2 Rows / 6 Cards)
+- Updated `resources/views/partials/communities.blade.php` to display 6 project cards initially (2 rows of 3 columns instead of 3 rows / 9 cards) and reveal 6 cards per click on **Show More**.
