@@ -7454,3 +7454,7 @@ php artisan optimize:clear
 - Added `<link rel="preload" as="image" fetchpriority="high">` for the hero image in `resources/views/layouts/app.blade.php`, `defer` on `universal-phone-selector.js`, `{ passive: true }` on the global scroll listener, and `content-visibility: auto` containment on below-the-fold sections.
 - Applied `fetchpriority="high" decoding="async"` to active hero LCP images and `loading="lazy" fetchpriority="low" decoding="async"` to hidden hero slides and hidden country dropdown flag icons (`hero.blade.php`, `page-hero.blade.php`).
 - Added `loading="lazy" decoding="async"` to below-the-fold images in `communities.blade.php`, `overview-location.blade.php`, `investment-potential.blade.php`, `home-partners.blade.php`, `page-communities.blade.php`, `contact.blade.php`, and `footer.blade.php`.
+
+## Part 200 — Home Page Static 4-Step Advisory Section
+- Created `resources/views/partials/home-why-us.blade.php` with two-tone Playfair Display heading ("Buy with clear prices *and checked papers*") and 4 numbered `#BFA16A` gold cards matching FS Advisory's theme (no eyebrow label).
+- Included `partials.home-why-us` in `resources/views/home.blade.php` immediately below `partials.home-partners` (Featured Developers).
