@@ -191,9 +191,9 @@
         }
         .homeWatchSection .hwCaption {
             font-size: 12.5px;
-            font-weight: 500;
-            color: #1f2937 !important;
-            line-height: 1.35;
+            font-weight: 600;
+            color: #111827 !important;
+            line-height: 1.38;
             display: -webkit-box;
             -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
@@ -298,7 +298,7 @@
         }
         .hwModalFrameBox {
             width: 100%;
-            height: min(540px, 66vh);
+            height: min(500px, 62vh);
             border-radius: 20px;
             overflow: hidden;
             background: #0b0d13;
@@ -315,11 +315,11 @@
             background: #0b0d13;
             object-fit: cover;
         }
-        /* Crop Instagram embed white header & bottom likes/comments bar cleanly */
+        /* Crop Instagram embed white header & bottom "View more on Instagram" + likes/comments bar */
         .hwModalFrameBox iframe.hwIgCroppedFrame {
             width: 100%;
-            height: calc(100% + 225px);
-            margin-top: -58px;
+            height: calc(100% + 320px);
+            margin-top: -62px;
             border: 0;
             display: block;
             background: #0b0d13;
@@ -332,11 +332,13 @@
         }
         .hwModalCaption {
             color: #ffffff;
-            font-size: 14.5px;
+            font-size: 15px;
             font-weight: 600;
             text-align: center;
-            margin: 14px 0 12px;
-            line-height: 1.4;
+            margin: 14px 0 14px;
+            line-height: 1.45;
+            max-width: 420px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
         }
         .hwModalActions {
             display: flex;
