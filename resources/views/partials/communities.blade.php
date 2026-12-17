@@ -51,12 +51,17 @@ $hasDbProjects = $dbProjects->isNotEmpty();
             <h2>{!! preg_replace('/\bKarachi\.?/i', '<em style="font-style: italic;">$0</em>', e($dbHeading)) !!}</h2>
         </div>
 
-        <div class="projCatFilterBar" id="projCatFilterBar">
-            <button type="button" class="projCatBtn is-active" data-cat="all">All Projects</button>
-            <button type="button" class="projCatBtn" data-cat="apartments">Apartments</button>
-            <button type="button" class="projCatBtn" data-cat="villas">Villas</button>
-            <button type="button" class="projCatBtn" data-cat="bungalows">Bungalows</button>
-            <button type="button" class="projCatBtn" data-cat="plots">Plots</button>
+        <div class="projCatFilterWrap">
+            <div class="projCatFilterBar" id="projCatFilterBar">
+                <button type="button" class="projCatBtn is-active" data-cat="all">All</button>
+                <button type="button" class="projCatBtn" data-cat="apartments">Apartments</button>
+                <button type="button" class="projCatBtn" data-cat="villas">Villas</button>
+                <button type="button" class="projCatBtn" data-cat="bungalows">Bungalows</button>
+                <button type="button" class="projCatBtn" data-cat="plots">Plots</button>
+            </div>
+            <div class="projCatAllLinkWrap">
+                <a href="{{ url('/projects') }}" class="projCatAllLink">All Projects &rarr;</a>
+            </div>
         </div>
 
         <!-- Communities Grid (3 Columns x 2 Rows = 6 Cards Initially) -->
@@ -263,47 +268,74 @@ $hasDbProjects = $dbProjects->isNotEmpty();
     animation: fadeInProjectCard 0.45s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
 }
 
+.projCatFilterWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
 .projCatFilterBar {
     display: flex;
     justify-content: flex-end;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 24px;
 }
 
 .projCatBtn {
-    background: #ffffff;
-    color: #374151;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 999px;
-    padding: 8px 18px;
-    font-size: 13.5px;
-    font-weight: 600;
+    background: #ffffff !important;
+    color: #374151 !important;
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 999px !important;
+    padding: 8px 18px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
     cursor: pointer;
+    box-shadow: none !important;
     transition: all 0.2s ease;
 }
 
-.projCatBtn:hover {
-    border-color: #BFA16A;
-    color: #BFA16A;
+.projCatBtn:hover,
+.projCatBtn.is-active {
+    background: #BFA16A !important;
+    border-color: #BFA16A !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(191, 161, 106, 0.28) !important;
 }
 
-.projCatBtn.is-active {
-    background: #BFA16A;
-    border-color: #BFA16A;
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(191, 161, 106, 0.28);
+.projCatAllLinkWrap {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.projCatAllLink {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #374151 !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+}
+
+.projCatAllLink:hover,
+.projCatAllLink:active,
+.projCatAllLink:focus {
+    color: #BFA16A !important;
+    text-decoration: underline !important;
 }
 
 @media (max-width: 640px) {
+    .projCatFilterWrap {
+        align-items: center;
+    }
     .projCatFilterBar {
         justify-content: center;
         gap: 8px;
     }
     .projCatBtn {
-        padding: 7px 14px;
-        font-size: 12.5px;
+        padding: 7px 14px !important;
+        font-size: 12.5px !important;
     }
 }
 </style>

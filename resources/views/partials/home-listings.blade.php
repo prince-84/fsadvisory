@@ -30,6 +30,12 @@
             margin: 0;
             line-height: 1.2;
         }
+        .homeListingsSection .hlCatWrap {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
         .homeListingsSection .hlCatBar {
             display: flex;
             align-items: center;
@@ -38,25 +44,36 @@
             gap: 10px;
         }
         .homeListingsSection .hlCatBtn {
-            background: #ffffff;
-            color: #374151;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 999px;
-            padding: 8px 18px;
-            font-size: 13.5px;
-            font-weight: 600;
+            background: #ffffff !important;
+            color: #374151 !important;
+            border: 1.5px solid #e2e8f0 !important;
+            border-radius: 999px !important;
+            padding: 8px 18px !important;
+            font-size: 13.5px !important;
+            font-weight: 600 !important;
             cursor: pointer;
+            box-shadow: none !important;
             transition: all 0.2s ease;
         }
-        .homeListingsSection .hlCatBtn:hover {
-            border-color: #BFA16A;
-            color: #BFA16A;
-        }
+        .homeListingsSection .hlCatBtn:hover,
         .homeListingsSection .hlCatBtn.is-active {
-            background: #BFA16A;
-            border-color: #BFA16A;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(191, 161, 106, 0.28);
+            background: #BFA16A !important;
+            border-color: #BFA16A !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(191, 161, 106, 0.28) !important;
+        }
+        .homeListingsSection .hlAllLink {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #374151 !important;
+            text-decoration: none !important;
+            transition: color 0.2s ease;
+        }
+        .homeListingsSection .hlAllLink:hover,
+        .homeListingsSection .hlAllLink:active,
+        .homeListingsSection .hlAllLink:focus {
+            color: #BFA16A !important;
+            text-decoration: underline !important;
         }
         .homeListingsSection .hlGrid {
             display: grid;
@@ -241,13 +258,16 @@
                 flex-direction: column;
                 align-items: flex-start;
             }
+            .homeListingsSection .hlCatWrap {
+                align-items: flex-start;
+            }
             .homeListingsSection .hlCatBar {
                 justify-content: flex-start;
                 gap: 8px;
             }
             .homeListingsSection .hlCatBtn {
-                padding: 7px 14px;
-                font-size: 12.5px;
+                padding: 7px 14px !important;
+                font-size: 12.5px !important;
             }
             .homeListingsSection .hlGrid {
                 grid-template-columns: 1fr;
@@ -258,12 +278,15 @@
     <div class="container">
         <div class="hlTopRow">
             <h2 class="hlHeading">Featured Properties</h2>
-            <div class="hlCatBar" id="hlCatBar">
-                <button type="button" class="hlCatBtn is-active" data-cat="all">All Properties</button>
-                <button type="button" class="hlCatBtn" data-cat="apartments">Apartments</button>
-                <button type="button" class="hlCatBtn" data-cat="villas">Villas</button>
-                <button type="button" class="hlCatBtn" data-cat="bungalows">Bungalows</button>
-                <button type="button" class="hlCatBtn" data-cat="plots">Plots</button>
+            <div class="hlCatWrap">
+                <div class="hlCatBar" id="hlCatBar">
+                    <button type="button" class="hlCatBtn is-active" data-cat="all">All</button>
+                    <button type="button" class="hlCatBtn" data-cat="apartments">Apartments</button>
+                    <button type="button" class="hlCatBtn" data-cat="villas">Villas</button>
+                    <button type="button" class="hlCatBtn" data-cat="bungalows">Bungalows</button>
+                    <button type="button" class="hlCatBtn" data-cat="plots">Plots</button>
+                </div>
+                <a href="{{ url('/' . ltrim(\App\Models\Page::listingsMainSlug(), '/')) }}" class="hlAllLink">All Properties &rarr;</a>
             </div>
         </div>
 

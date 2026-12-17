@@ -7497,3 +7497,7 @@ php artisan optimize:clear
 - Updated `app/Models/Project.php`, `app/Models/Listing.php`, `app/Http/Controllers/Admin/PageController.php`, `app/Http/Controllers/Admin/ListingController.php`, and `resources/views/admin/pages/edit.blade.php` with a **Category** dropdown (`Apartments`, `Villas`, `Bungalows`, `Plots`) in General Settings for both Projects and Listings.
 - Added right-aligned category filter buttons (`All Projects`, `Apartments`, `Villas`, `Bungalows`, `Plots`) above Project cards in `resources/views/partials/communities.blade.php`.
 - Created `resources/views/partials/home-listings.blade.php` (matching Listings card UI with right-aligned `All Properties`, `Apartments`, `Villas`, `Bungalows`, `Plots` filter buttons) and included it right above Long Content in `resources/views/home.blade.php`.
+
+## Part 210 — Category Filter Button Hover/Active Colors & All Projects / All Properties Links
+- Updated `.projCatBtn` (`partials/communities.blade.php`) and `.hlCatBtn` (`partials/home-listings.blade.php`) with `!important` overrides so buttons stay white by default and turn `#BFA16A` gold only on hover or active/click.
+- Added right-aligned **All Projects →** (`/projects`) and **All Properties →** (`/{listingsMainSlug}`) links directly below the category filter buttons with `#BFA16A` gold hover/active states.
