@@ -519,6 +519,42 @@
             <h2 class="fsListingsHeading">{{ $cardsHeading }}</h2>
         @endif
 
+        <style>
+            .fsListingsCatBar {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 24px;
+            }
+            .fsListingsCatBar .hlCatBtn {
+                background: #ffffff !important;
+                color: #374151 !important;
+                border: 1.5px solid #e2e8f0 !important;
+                border-radius: 999px !important;
+                padding: 8px 18px !important;
+                font-size: 13.5px !important;
+                font-weight: 600 !important;
+                cursor: pointer;
+                box-shadow: none !important;
+                transition: all 0.2s ease;
+            }
+            .fsListingsCatBar .hlCatBtn:hover,
+            .fsListingsCatBar .hlCatBtn.is-active {
+                background: #BFA16A !important;
+                border-color: #BFA16A !important;
+                color: #ffffff !important;
+                box-shadow: 0 4px 12px rgba(191, 161, 106, 0.28) !important;
+            }
+        </style>
+        <div class="fsListingsCatBar" id="fsListingsCatBar">
+            <button type="button" class="hlCatBtn is-active" data-cat="all">All</button>
+            <button type="button" class="hlCatBtn" data-cat="residential">Residential</button>
+            <button type="button" class="hlCatBtn" data-cat="villas">Villas</button>
+            <button type="button" class="hlCatBtn" data-cat="bungalows">Bungalows</button>
+            <button type="button" class="hlCatBtn" data-cat="plots">Plots</button>
+        </div>
+
         <div class="fsListingsGrid" id="fsListingsCardsGrid">
             @foreach($displayListings as $lIdx => $item)
                 @php
@@ -531,8 +567,9 @@
                     $cardBadges = is_array($item->badges) && !empty($item->badges)
                         ? array_values(array_filter(array_map('trim', $item->badges)))
                         : ['FOR SALE'];
+                    $itemCat = strtolower(trim((string) ($item->category ?? '')));
                 @endphp
-                <article class="fsListingCatalogCard {{ $lIdx >= 9 ? 'is-hidden-card' : '' }}">
+                <article class="fsListingCatalogCard {{ $lIdx >= 9 ? 'is-hidden-card' : '' }}" data-category="{{ $itemCat }}">
                     <a href="{{ $item->url }}" class="fsListingCardImgBox">
                         <div class="fsListingCardBadges">
                             @foreach(array_slice($cardBadges, 0, 2) as $cBadge)
@@ -589,6 +626,10 @@
             @endforeach
         </div>
 
+        <div id="fsListingsCatEmptyMsg" style="display: none; text-align: center; padding: 36px 20px; color: #64748b; font-size: 15px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; margin-top: 12px;">
+            No properties found in this category yet.
+        </div>
+
         @if($displayListings->count() > 9)
             <div class="fsListingsShowMoreWrap" id="fsListingsShowMoreWrap">
                 <button type="button" class="fsListingsShowMoreBtn" onclick="showMoreListingsCards()">
@@ -622,17 +663,57 @@
 @endif
 
 <script>
-    function showMoreListingsCards() {
-        var hiddenCards = document.querySelectorAll('#fsListingsCardsGrid .fsListingCatalogCard.is-hidden-card');
-        var batchSize = 9;
-        for (var i = 0; i < Math.min(batchSize, hiddenCards.length); i++) {
-            hiddenCards[i].classList.remove('is-hidden-card');
+    (function () {
+        var grid = document.getElementById('fsListingsCardsGrid');
+        var btns = document.querySelectorAll('#fsListingsCatBar .hlCatBtn');
+        var wrap = document.getElementById('fsListingsShowMoreWrap');
+        var emptyMsg = document.getElementById('fsListingsCatEmptyMsg');
+        var cards = grid ? Array.from(grid.querySelectorAll('.fsListingCatalogCard')) : [];
+        var activeCat = 'all';
+        var limit = 9;
+
+        function applyListingsFilter() {
+            var shown = 0;
+            var totalMatch = 0;
+
+            cards.forEach(function (card) {
+                var cCat = (card.getAttribute('data-category') || '').toLowerCase();
+                var ok = activeCat === 'all' || cCat === activeCat;
+                if (!ok) {
+                    card.classList.add('is-hidden-card');
+                    return;
+                }
+                totalMatch++;
+                if (activeCat === 'all' && shown >= limit) {
+                    card.classList.add('is-hidden-card');
+                } else {
+                    card.classList.remove('is-hidden-card');
+                    shown++;
+                }
+            });
+
+            if (emptyMsg) {
+                emptyMsg.style.display = totalMatch === 0 ? 'block' : 'none';
+            }
+            if (wrap) {
+                wrap.style.display = (activeCat === 'all' && totalMatch > limit) ? 'block' : 'none';
+            }
         }
-        if (document.querySelectorAll('#fsListingsCardsGrid .fsListingCatalogCard.is-hidden-card').length === 0) {
-            var wrap = document.getElementById('fsListingsShowMoreWrap');
-            if (wrap) wrap.style.display = 'none';
-        }
-    }
+
+        btns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                btns.forEach(function (b) { b.classList.remove('is-active'); });
+                btn.classList.add('is-active');
+                activeCat = (btn.getAttribute('data-cat') || 'all').toLowerCase();
+                applyListingsFilter();
+            });
+        });
+
+        window.showMoreListingsCards = function () {
+            limit += 9;
+            applyListingsFilter();
+        };
+    })();
 </script>
 @endsection
 
