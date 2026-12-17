@@ -7433,3 +7433,6 @@ php artisan optimize:clear
 - Added `Page::listingsMainPage()` and `Page::listingsMainSlug()` in `app/Models/Page.php` to locate the Listings main page even when its slug is changed in CMS Pages.
 - Updated `routes/web.php` to remove hardcoded `/listings`, `/listing`, and `/listing/{slug}` routes and route `/{listingsMainSlug}` and `/{listingsMainSlug}/{slug}` dynamically (returning 404 on old/hardcoded `/listings` and `/listing/{slug}` URLs when changed).
 - Updated `app/Models/Listing.php` (`getUrlAttribute`), `app/Http/Controllers/SitemapController.php` (`sitemapIndex`, `listingSitemap`, `dynamicSitemap`), `resources/views/partials/header.blade.php`, `resources/views/listings/index.blade.php`, `resources/views/admin/listings/index.blade.php`, and `resources/views/admin/pages/edit.blade.php` to follow `Page::listingsMainSlug()` automatically.
+
+## Part 194 — Area Slug 301 Redirect
+- Added 301 redirect in `routes/web.php`: `/area/north-nazimabad-1` -> `/area/north-nazimabad`.

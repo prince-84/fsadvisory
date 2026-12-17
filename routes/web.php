@@ -490,6 +490,7 @@ Route::get('/city/{slug}', function ($slug) {
 
 // Dedicated Public Community / Area Routes (/area/{slug})
 Route::get('/area', fn() => redirect('/#communities'));
+Route::get('/area/north-nazimabad-1', fn() => redirect('/area/north-nazimabad', 301));
 
 Route::get('/area/{slug}', function ($slug) {
     $cleanSlug = ltrim(urldecode($slug), '/');
