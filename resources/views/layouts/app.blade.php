@@ -172,7 +172,7 @@
     }
 
     /* Requirement 1: All Buttons across Website -> background: #BFA16A */
-    button:not(#navProjectsBtn):not(#navCommercialBtn):not(#navDevelopersBtn):not(#mobileProjectsToggle):not(#mobileCommercialToggle):not(#mobileDevelopersToggle):not(.mobileToggle):not(.mobileCloseBtn):not(.countryTriggerBtn):not(.faqQuestion):not([class*="faq"]):not(.modalCloseBtn):not(.guideFilterPill):not(.guideTopicAction):not(.plotFilterPill):not(.plotTopicAction),
+    button:not(#navProjectsBtn):not(#navCommercialBtn):not(#navDevelopersBtn):not(#mobileProjectsToggle):not(#mobileCommercialToggle):not(#mobileDevelopersToggle):not(.mobileToggle):not(.mobileCloseBtn):not(.countryTriggerBtn):not(.faqQuestion):not([class*="faq"]):not(.modalCloseBtn):not(.guideFilterPill):not(.guideTopicAction):not(.plotFilterPill):not(.plotTopicAction):not(.projCatBtn):not(.hlCatBtn):not(.hpNavBtn):not(.hpDot),
     button[type="submit"],
     input[type="submit"],
     a.btn-get-started,
@@ -211,7 +211,7 @@
     }
 
     /* All Buttons Hover State */
-    button:not(#navProjectsBtn):not(#navCommercialBtn):not(#navDevelopersBtn):not(#mobileProjectsToggle):not(#mobileCommercialToggle):not(#mobileDevelopersToggle):not(.mobileToggle):not(.mobileCloseBtn):not(.countryTriggerBtn):not(.faqQuestion):not([class*="faq"]):not(.modalCloseBtn):not(.guideFilterPill):not(.guideTopicAction):not(.plotFilterPill):not(.plotTopicAction):hover,
+    button:not(#navProjectsBtn):not(#navCommercialBtn):not(#navDevelopersBtn):not(#mobileProjectsToggle):not(#mobileCommercialToggle):not(#mobileDevelopersToggle):not(.mobileToggle):not(.mobileCloseBtn):not(.countryTriggerBtn):not(.faqQuestion):not([class*="faq"]):not(.modalCloseBtn):not(.guideFilterPill):not(.guideTopicAction):not(.plotFilterPill):not(.plotTopicAction):not(.projCatBtn):not(.hlCatBtn):not(.hpNavBtn):not(.hpDot):hover,
     button[type="submit"]:hover,
     input[type="submit"]:hover,
     a.btn-get-started:hover,
