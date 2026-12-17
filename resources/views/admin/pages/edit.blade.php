@@ -645,7 +645,7 @@
                         <label class="adm-label" for="listingCategory">Category</label>
                         @php
                             $currListingCat = old('category', $listingObj->category ?? '');
-                            $propertyCategories = ['Apartments', 'Villas', 'Bungalows', 'Plots'];
+                            $propertyCategories = ['Residential', 'Villas', 'Bungalows', 'Plots'];
                         @endphp
                         <select id="listingCategory" name="category" class="adm-select" style="width: 100%; border-radius: 8px; background: #ffffff; cursor: pointer;">
                             <option value="">-- Select Category --</option>
@@ -816,7 +816,7 @@
                                 <label class="adm-label" for="projectCategory">Category <span style="font-weight: 400; color: #64748b; font-size: 12px;">(Filter Category)</span></label>
                                 @php
                                     $currProjCat = old('category', $linkedProject->category ?? '');
-                                    $projCategoryOpts = ['Apartments', 'Villas', 'Bungalows', 'Plots'];
+                                    $projCategoryOpts = ['Residential', 'Villas', 'Bungalows', 'Plots'];
                                 @endphp
                                 <select id="projectCategory" name="category" class="adm-select" style="width: 100%; border-radius: 8px; background: #ffffff; cursor: pointer;">
                                     <option value="">-- Select Category --</option>

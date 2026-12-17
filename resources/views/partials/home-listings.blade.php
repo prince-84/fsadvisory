@@ -298,7 +298,7 @@
             <div class="hlCatWrap">
                 <div class="hlCatBar" id="hlCatBar">
                     <button type="button" class="hlCatBtn is-active" data-cat="all">All</button>
-                    <button type="button" class="hlCatBtn" data-cat="apartments">Apartments</button>
+                    <button type="button" class="hlCatBtn" data-cat="residential">Residential</button>
                     <button type="button" class="hlCatBtn" data-cat="villas">Villas</button>
                     <button type="button" class="hlCatBtn" data-cat="bungalows">Bungalows</button>
                     <button type="button" class="hlCatBtn" data-cat="plots">Plots</button>
