@@ -570,8 +570,7 @@
                         </div>
 
                         @php
-                            $cardSlug = ltrim((string) $item->slug, '/');
-                            $cardPublicUrl = 'https://fsadvisory.pk/listing/' . $cardSlug;
+                            $cardPublicUrl = $item->url;
                             $cardWaMsg = "Hello FS Advisory, I am interested in {$item->title}. Please share details.\n{$cardPublicUrl}";
                             $cardWaUrl = 'https://wa.me/923322495575?text=' . rawurlencode($cardWaMsg);
                         @endphp
@@ -613,7 +612,7 @@
 
 {{-- 5. FAQs --}}
 @if($faqVisible)
-    @include('partials.faq', ['page' => $page, 'slug' => 'listings'])
+    @include('partials.faq', ['page' => $page, 'slug' => ltrim((string) ($page?->slug ?? \App\Models\Page::listingsMainSlug()), '/')])
 @endif
 
 {{-- 6. Contact Form --}}

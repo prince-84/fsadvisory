@@ -150,14 +150,15 @@ class SitemapController extends Controller
             City::pluck('slug')->all(),
             Community::pluck('slug')->all()
         );
-        $excludedPageIds = array_merge(
+        $excludedPageIds = array_values(array_filter(array_merge(
             Project::whereNotNull('page_id')->pluck('page_id')->all(),
             City::whereNotNull('page_id')->pluck('page_id')->all(),
             Community::whereNotNull('page_id')->pluck('page_id')->all(),
             Guide::whereNotNull('page_id')->pluck('page_id')->all(),
             Plot::whereNotNull('page_id')->pluck('page_id')->all(),
-            Listing::whereNotNull('page_id')->pluck('page_id')->all()
-        );
+            Listing::whereNotNull('page_id')->pluck('page_id')->all(),
+            [Page::listingsMainPage()?->id]
+        )));
         $latestDynamicPage = Page::where('is_published', true)
             ->where(function ($q) { $q->whereNull('status')->orWhere('status', '!=', 'draft'); })
             ->whereNotIn('slug', $excludedSlugs)
@@ -189,7 +190,7 @@ class SitemapController extends Controller
 
         // 10. Listings (main page + detail pages) latest updated_at
         $latestListing = $this->publishedListingsQuery()->orderBy('updated_at', 'desc')->first();
-        $listingsMainPage = Page::where('slug', 'listings')->first();
+        $listingsMainPage = Page::listingsMainPage();
         $listingLastmod = $this->formatDate(
             collect([$latestListing?->updated_at, $listingsMainPage?->updated_at])->filter()->max() ?? now()
         );
@@ -607,7 +608,11 @@ class SitemapController extends Controller
             ->orderBy('id', 'desc')
             ->get();
 
-        $mainPage = Page::where('slug', 'listings')->first();
+        $mainPage = Page::listingsMainPage();
+        $mainSlug = $mainPage ? ltrim((string) $mainPage->slug, '/') : 'listings';
+        if ($mainSlug === '') {
+            $mainSlug = 'listings';
+        }
         $mainPageVisible = !$mainPage || ($mainPage->is_published && $mainPage->status !== 'draft');
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
@@ -618,7 +623,7 @@ class SitemapController extends Controller
                 collect([$mainPage?->updated_at, $listings->max('updated_at')])->filter()->max() ?? now()
             );
             $xml .= "    <url>\n";
-            $xml .= "        <loc>{$baseUrl}/listings</loc>\n";
+            $xml .= "        <loc>{$baseUrl}/{$mainSlug}</loc>\n";
             $xml .= "        <lastmod>{$mainLastmod}</lastmod>\n";
             $xml .= "        <changefreq>daily</changefreq>\n";
             $xml .= "        <priority>0.8</priority>\n";
@@ -629,7 +634,7 @@ class SitemapController extends Controller
             $cleanSlug = ltrim(preg_replace('#^listing/#', '', trim((string) $listing->slug, '/')), '/');
             if ($cleanSlug === '') continue;
 
-            $loc = $baseUrl . '/listing/' . $cleanSlug;
+            $loc = $baseUrl . '/' . $mainSlug . '/' . $cleanSlug;
             $lastmod = $this->formatDate($listing->page?->updated_at ?? $listing->updated_at ?? now());
 
             $xml .= "    <url>\n";
@@ -708,14 +713,15 @@ class SitemapController extends Controller
 
         $excludedSlugs = array_merge($coreSlugs, $projectSlugs, $citySlugs, $commSlugs);
 
-        $excludedPageIds = array_merge(
+        $excludedPageIds = array_values(array_filter(array_merge(
             Project::whereNotNull('page_id')->pluck('page_id')->all(),
             City::whereNotNull('page_id')->pluck('page_id')->all(),
             Community::whereNotNull('page_id')->pluck('page_id')->all(),
             Guide::whereNotNull('page_id')->pluck('page_id')->all(),
             Plot::whereNotNull('page_id')->pluck('page_id')->all(),
-            Listing::whereNotNull('page_id')->pluck('page_id')->all()
-        );
+            Listing::whereNotNull('page_id')->pluck('page_id')->all(),
+            [Page::listingsMainPage()?->id]
+        )));
 
         $dynamicPages = Page::where('is_published', true)
             ->where(function ($q) {

@@ -39,7 +39,8 @@ class Listing extends Model
 
     public function getUrlAttribute(): string
     {
-        return url('/listing/' . ltrim((string) $this->slug, '/'));
+        $prefix = ltrim(Page::listingsMainSlug(), '/');
+        return url('/' . $prefix . '/' . ltrim((string) $this->slug, '/'));
     }
 
     public function getImageUrlAttribute(): string

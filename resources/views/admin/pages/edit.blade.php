@@ -328,10 +328,11 @@
             $cleanProjSlug = ltrim(preg_replace('#^project/#', '', $rawPageSlug), '/');
             $cleanGuideSlug = $guideObj ? ltrim($guideObj->slug, '/') : ltrim(preg_replace('#^guide/#', '', $rawPageSlug), '/');
             $cleanPlotSlug = $plotObj ? ltrim($plotObj->slug, '/') : ltrim(preg_replace('#^plot/#', '', $rawPageSlug), '/');
+            $listingsMainSlug = ltrim(\App\Models\Page::listingsMainSlug(), '/');
             $cleanListingSlug = $listingObj ? ltrim($listingObj->slug, '/') : ltrim(preg_replace('#^listing/#', '', $rawPageSlug), '/');
             $isProjPage = !$isGuideEdit && !$isPlotEdit && !$isListingEdit && (($isProjectEdit ?? false) || in_array($cleanProjSlug, \App\Models\Page::projectSlugs(), true) || \App\Models\Project::where('page_id', $page->id)->exists());
             $liveUrl = $isListingEdit
-                ? ($cleanListingSlug ? url('/listing/' . $cleanListingSlug) : url('/listing/[slug]'))
+                ? ($cleanListingSlug ? url('/' . $listingsMainSlug . '/' . $cleanListingSlug) : url('/' . $listingsMainSlug . '/[slug]'))
                 : ($isPlotEdit
                     ? ($cleanPlotSlug ? url('/plot/' . $cleanPlotSlug) : url('/plot/[slug]'))
                     : ($isGuideEdit
@@ -574,8 +575,8 @@
                     }
                     function syncTopUrl(val) {
                         if (!isGuide && !isPlot && !isListing) return;
-                        var prefix = isListing ? '/listing/' : (isPlot ? '/plot/' : '/guide/');
-                        var baseUrl = isListing ? '{{ url('/listing') }}/' : (isPlot ? '{{ url('/plot') }}/' : '{{ url('/guide') }}/');
+                        var prefix = isListing ? '/{{ $listingsMainSlug }}/' : (isPlot ? '/plot/' : '/guide/');
+                        var baseUrl = isListing ? '{{ url('/' . $listingsMainSlug) }}/' : (isPlot ? '{{ url('/plot') }}/' : '{{ url('/guide') }}/');
                         document.querySelectorAll('a').forEach(function (a) {
                             if (a.textContent && a.textContent.indexOf(prefix) !== -1) {
                                 var clean = (val || '').replace(/^\/+|(guide|plot|listing)\//gi, '').trim() || '[slug]';

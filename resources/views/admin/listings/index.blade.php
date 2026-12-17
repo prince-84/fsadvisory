@@ -60,7 +60,7 @@
                                     </a>
                                     <span style="font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:5px; background:#faf6f0; color:#BFA16A; border:1px solid rgba(191,161,106,0.3); text-transform:uppercase;">LISTING</span>
                                 </div>
-                                <div style="font-size:12px; color:#94a3b8; margin-top:2px; font-family:Consolas, Monaco, monospace;">/listing/{{ ltrim($listing->slug, '/') }}</div>
+                                <div style="font-size:12px; color:#94a3b8; margin-top:2px; font-family:Consolas, Monaco, monospace;">/{{ ltrim(\App\Models\Page::listingsMainSlug(), '/') }}/{{ ltrim($listing->slug, '/') }}</div>
                             </td>
                             <td style="padding:14px 12px;">
                                 @if(($listing->status ?? 'publish') !== 'draft')
@@ -78,7 +78,7 @@
                                     <a href="{{ route('admin.listings.edit', $listing) }}" title="Edit Listing" style="width:32px; height:32px; border-radius:8px; border:1px solid #e2e8f0; background:#ffffff; color:#475569; display:inline-flex; align-items:center; justify-content:center; text-decoration:none;">
                                         @include('admin.partials.icon', ['name' => 'edit', 'size' => 15])
                                     </a>
-                                    <a href="{{ url('/listing/' . ltrim($listing->slug, '/')) }}" target="_blank" title="View Live Page" style="width:32px; height:32px; border-radius:8px; border:1px solid #e2e8f0; background:#ffffff; color:#475569; display:inline-flex; align-items:center; justify-content:center; text-decoration:none;">
+                                    <a href="{{ $listing->url }}" target="_blank" title="View Live Page" style="width:32px; height:32px; border-radius:8px; border:1px solid #e2e8f0; background:#ffffff; color:#475569; display:inline-flex; align-items:center; justify-content:center; text-decoration:none;">
                                         @include('admin.partials.icon', ['name' => 'eye', 'size' => 15])
                                     </a>
                                     <form method="POST" action="{{ route('admin.listings.destroy', $listing) }}" onsubmit="return confirm('Delete this listing?');" style="display:inline;">

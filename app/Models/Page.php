@@ -47,6 +47,43 @@ class Page extends Model implements Auditable
         }
     }
 
+    /**
+     * Locate the Listings main page even if its slug has been changed in CMS.
+     */
+    public static function listingsMainPage(): ?self
+    {
+        try {
+            $listingPageIds = Listing::whereNotNull('page_id')->pluck('page_id')->all();
+            $query = static::with(['sections' => fn($q) => $q->orderBy('order')])
+                ->whereHas('sections', fn($q) => $q->where('section_key', 'listing_cards'));
+
+            if (!empty($listingPageIds)) {
+                $query->whereNotIn('id', $listingPageIds);
+            }
+
+            $page = $query->orderBy('id', 'asc')->first();
+            if ($page) {
+                return $page;
+            }
+
+            return static::with(['sections' => fn($q) => $q->orderBy('order')])
+                ->where('slug', 'listings')
+                ->first();
+        } catch (\Throwable $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Current slug of the Listings main page (without leading slash).
+     */
+    public static function listingsMainSlug(): string
+    {
+        $page = static::listingsMainPage();
+        $slug = $page ? ltrim((string) $page->slug, '/') : 'listings';
+        return $slug !== '' ? $slug : 'listings';
+    }
+
     public function sections()
     {
         return $this->hasMany(PageSection::class)->orderBy('order', 'asc');

@@ -7428,3 +7428,8 @@ php artisan optimize:clear
 
 ## Part 192 — City Featured Community Cards Publish Badge Removal
 - Removed the automatic `Publish` status badge (`$commStatus !== 'draft' && $commStatus !== 'sold_out'`) from Featured Community cards in `resources/views/cities/show.blade.php` while preserving the `Sold out` badge for `$isSoldOut`.
+
+## Part 193 — Dynamic Listings Main Page Slug Routing & Sitemap Sync
+- Added `Page::listingsMainPage()` and `Page::listingsMainSlug()` in `app/Models/Page.php` to locate the Listings main page even when its slug is changed in CMS Pages.
+- Updated `routes/web.php` to remove hardcoded `/listings`, `/listing`, and `/listing/{slug}` routes and route `/{listingsMainSlug}` and `/{listingsMainSlug}/{slug}` dynamically (returning 404 on old/hardcoded `/listings` and `/listing/{slug}` URLs when changed).
+- Updated `app/Models/Listing.php` (`getUrlAttribute`), `app/Http/Controllers/SitemapController.php` (`sitemapIndex`, `listingSitemap`, `dynamicSitemap`), `resources/views/partials/header.blade.php`, `resources/views/listings/index.blade.php`, `resources/views/admin/listings/index.blade.php`, and `resources/views/admin/pages/edit.blade.php` to follow `Page::listingsMainSlug()` automatically.

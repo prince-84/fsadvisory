@@ -102,8 +102,11 @@
                 <li class="navItem">
                     <a href="/plots" class="navLink {{ (request()->is('plots') || request()->is('plot*')) ? 'navLinkActive' : '' }}">PLOTS</a>
                 </li>
+                @php
+                    $listingsNavSlug = ltrim(\App\Models\Page::listingsMainSlug(), '/');
+                @endphp
                 <li class="navItem">
-                    <a href="/listings" class="navLink {{ (request()->is('listings*') || request()->is('listing*')) ? 'navLinkActive' : '' }}">LISTINGS</a>
+                    <a href="/{{ $listingsNavSlug }}" class="navLink {{ (request()->is($listingsNavSlug) || request()->is($listingsNavSlug . '/*')) ? 'navLinkActive' : '' }}">LISTINGS</a>
                 </li>
                 @if(!$isProjectDetailPage)
                 <!-- LIST YOUR PROPERTY Button right beside Contact Us (Hidden on Project Detail Pages) -->
@@ -240,7 +243,7 @@
             <a href="/plots" class="mobileNavLink">PLOTS</a>
         </li>
         <li>
-            <a href="/listings" class="mobileNavLink">LISTINGS</a>
+            <a href="/{{ $listingsNavSlug }}" class="mobileNavLink">LISTINGS</a>
         </li>
         @if(!$isProjectDetailPage)
         <li style="margin-top: 14px;">

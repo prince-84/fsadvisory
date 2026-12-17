@@ -599,24 +599,6 @@ Route::get('/plots', function () {
 
 Route::get('/plot', fn() => redirect()->route('plots.public.index'));
 
-// Public Listings Main Page (/listings & /listing)
-Route::get('/listings', function () {
-    $page = \App\Models\Page::with(['sections' => fn($q) => $q->orderBy('order')])
-        ->where('slug', 'listings')
-        ->first();
-
-    $listings = \App\Models\Listing::with(['page.sections', 'community'])
-        ->where('is_active', true)
-        ->where(fn($q) => $q->whereNull('status')->orWhere('status', '!=', 'draft'))
-        ->orderBy('order', 'asc')
-        ->orderBy('id', 'desc')
-        ->get();
-
-    return view('listings.index', compact('page', 'listings'));
-})->name('listings.public.index');
-
-Route::get('/listing', fn() => redirect()->route('listings.public.index'));
-
 // Dedicated Plot Detail Pages (/plot/{slug})
 Route::get('/plot/{slug}', function ($slug) {
     $cleanSlug = ltrim(urldecode($slug), '/');
@@ -649,37 +631,62 @@ Route::get('/thank-you', function () {
     return response()->view('thank-you')->header('X-Robots-Tag', 'noindex, nofollow');
 })->name('thank-you');
 
-// Dynamic Public Listing Detail Page (/listing/{slug})
-Route::get('/listing/{slug}', function ($slug) {
-    $cleanSlug = ltrim(urldecode((string) $slug), '/');
-    $cleanSlug = ltrim((string) preg_replace('#^listing/#i', '', $cleanSlug), '/');
-
-    $listing = \App\Models\Listing::with(['page.sections', 'community'])
-        ->where('slug', $cleanSlug)
-        ->first();
-
-    if (!$listing) {
-        if ($cleanSlug === 'detail') {
-            return view('listings.detail');
-        }
-        abort(404);
-    }
-
-    if (!$listing->is_active || $listing->status === 'draft') {
-        abort(404);
-    }
-
-    $page = $listing->page;
-    if ($page && (!$page->is_published || $page->status === 'draft')) {
-        abort(404);
-    }
-
-    return view('listings.detail', compact('listing', 'page'));
-})->where('slug', '^[a-zA-Z0-9_\-\/% ]+$')->name('listings.detail');
-
 // Dynamic Public Page Catch-All Route for created pages & blogs
 Route::get('/{slug}', function ($slug) {
     $cleanSlug = ltrim(urldecode($slug), '/');
+
+    // Dynamic Listings Main Page & Detail Pages (follows Listings main page slug in CMS)
+    $listingsMainPage = \App\Models\Page::listingsMainPage();
+    $listingsMainSlug = $listingsMainPage ? ltrim((string) $listingsMainPage->slug, '/') : 'listings';
+
+    if ($listingsMainSlug !== '' && $cleanSlug === $listingsMainSlug) {
+        if ($listingsMainPage && (!$listingsMainPage->is_published || $listingsMainPage->status === 'draft')) {
+            abort(404);
+        }
+
+        $page = $listingsMainPage;
+        $listings = \App\Models\Listing::with(['page.sections', 'community'])
+            ->where('is_active', true)
+            ->where(fn($q) => $q->whereNull('status')->orWhere('status', '!=', 'draft'))
+            ->orderBy('order', 'asc')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view('listings.index', compact('page', 'listings'));
+    }
+
+    if ($listingsMainSlug !== '' && str_starts_with($cleanSlug, $listingsMainSlug . '/')) {
+        if ($listingsMainPage && (!$listingsMainPage->is_published || $listingsMainPage->status === 'draft')) {
+            abort(404);
+        }
+
+        $detailSlug = ltrim(substr($cleanSlug, strlen($listingsMainSlug) + 1), '/');
+        if ($detailSlug === '') {
+            abort(404);
+        }
+
+        $listing = \App\Models\Listing::with(['page.sections', 'community'])
+            ->where('slug', $detailSlug)
+            ->first();
+
+        if (!$listing) {
+            if ($detailSlug === 'detail') {
+                return view('listings.detail');
+            }
+            abort(404);
+        }
+
+        if (!$listing->is_active || $listing->status === 'draft') {
+            abort(404);
+        }
+
+        $page = $listing->page;
+        if ($page && (!$page->is_published || $page->status === 'draft')) {
+            abort(404);
+        }
+
+        return view('listings.detail', compact('listing', 'page'));
+    }
 
     // Never intercept reserved routes
     if (in_array($cleanSlug, ['admin', 'project', 'city', 'area', 'blogs', 'blog', 'guide', 'guides', 'plot', 'plots', 'listing', 'listings', 'thank-you'], true)
