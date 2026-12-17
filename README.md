@@ -7446,3 +7446,6 @@ php artisan optimize:clear
 ## Part 197 — Home Page Dynamic Featured Developers Slider
 - Replaced static partner logos in `resources/views/partials/home-partners.blade.php` with a dynamic horizontal auto-advancing **Featured Developers** slider pulling active, published `App\Models\Developer` records.
 - Styled cards with circular developer logos, developer name, short description/tagline (no star rating), and full-width `#BFA16A` gold `View Projects` CTA linking to `/developer/{slug}`, plus prev/next arrows and pagination dots.
+
+## Part 198 — Home Page Featured Developers Section Placement
+- Moved `@include('partials.home-partners')` in `resources/views/home.blade.php` to appear immediately below the project cards (`partials.communities`) section instead of below blogs/FAQ.

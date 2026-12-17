@@ -27,6 +27,7 @@
                 @break
             @case('communities')
                 @include('partials.communities')
+                @include('partials.home-partners')
                 @break
             @case('overview')
             @case('content')
@@ -41,7 +42,6 @@
             @case('faq')
                 @include('partials.faq')
                 @include('partials.home-blogs')
-                @include('partials.home-partners')
                 @break
             @case('contact')
                 @include('partials.home-cta-banner')
@@ -55,12 +55,12 @@
     @include('partials.hero')
     @include('partials.highlights')
     @include('partials.communities')
+    @include('partials.home-partners')
     @include('partials.island-overview')
     @include('partials.investment-potential')
     @include('partials.overview-location')
     @include('partials.faq')
     @include('partials.home-blogs')
-    @include('partials.home-partners')
     @include('partials.home-cta-banner')
     @include('partials.home-contact-options')
     @include('partials.contact')
