@@ -163,6 +163,27 @@
                     ];
                 }
             }
+        } elseif (isset($listing) || request()->is(ltrim(\App\Models\Page::listingsMainSlug(), '/') . '/*')) {
+            // Listing Detail Page -> Show latest 10 OTHER published Listing detail pages
+            $listingsPrefix = ltrim(\App\Models\Page::listingsMainSlug(), '/');
+            $latestListings = \App\Models\Listing::where('is_active', true)
+                ->where(function ($q) {
+                    $q->whereNull('status')->orWhere('status', '!=', 'draft');
+                })
+                ->when(isset($listing) && !empty($listing->id), fn($qq) => $qq->where('id', '!=', (int) $listing->id))
+                ->orderBy('id', 'desc')
+                ->take(10)
+                ->get();
+
+            if ($latestListings->isNotEmpty()) {
+                $contextualHeader = 'Related Pages';
+                foreach ($latestListings as $ll) {
+                    $contextualLinks[] = [
+                        'label' => $ll->title,
+                        'url'   => '/' . $listingsPrefix . '/' . ltrim((string) $ll->slug, '/'),
+                    ];
+                }
+            }
         } elseif (request()->is('guides') || request()->is('guide')) {
             // Guide Main Page -> Show latest 7 published guides in "Popular Searches"
             $latestGuides = \App\Models\Guide::where('is_active', true)

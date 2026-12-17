@@ -7561,3 +7561,7 @@ php artisan optimize:clear
 
 ## Part 224 — Watch Stories Modal Centered Buttons & Pure White Caption
 - Updated `p#hwModalCaption.hwModalCaption` (`color: #ffffff !important; text-align: center !important;`) and `.hwModalActions` (`justify-content: center !important;`) in `resources/views/partials/home-watch-stories.blade.php`.
+
+## Part 225 — Listing Detail Page Self-Exclusion in More Properties & Footer Related Pages
+- Updated `resources/views/listings/detail.blade.php` to exclude the current listing (`id != $listing->id`) from the **More Properties** cards section.
+- Added a dedicated Listing Detail branch in `resources/views/partials/footer.blade.php` so the footer's **Related Pages** lists up to 10 other published listings (excluding the current listing) using the dynamic `Page::listingsMainSlug()` prefix.

@@ -90,6 +90,7 @@
     $allActiveListings = \App\Models\Listing::with(['page.sections', 'community'])
         ->where('is_active', true)
         ->where(fn($q) => $q->whereNull('status')->orWhere('status', '!=', 'draft'))
+        ->when(!empty($listing?->id), fn($q) => $q->where('id', '!=', (int) $listing->id))
         ->orderBy('order', 'asc')
         ->orderBy('id', 'desc')
         ->get();
