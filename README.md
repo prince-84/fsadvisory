@@ -7568,3 +7568,6 @@ php artisan optimize:clear
 
 ## Part 226 — Listings Main Page Category Filter Pills
 - Added category filter pills (`All`, `Residential`, `Villas`, `Bungalows`, `Plots`) above the listing cards grid in `resources/views/listings/index.blade.php` matching the Plots main page filter bar.
+
+## Part 227 — Fix Watch Stories Delete Button in CMS
+- Changed `adm-repeater-card` / `adm-repeater-num` to `adm-repeater-item` / `adm-repeater-badge` in `resources/views/admin/pages/edit.blade.php` (`watch_stories` repeater) so `removeRepeaterCard(this, 'watch_stories')` and `renumberRepeaterCards('watch_stories')` delete and re-index items properly.

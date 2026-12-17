@@ -1283,13 +1283,13 @@
                                             ? ((str_starts_with($wImgPath, 'http') || str_starts_with($wImgPath, '/')) ? $wImgPath : asset($wImgPath))
                                             : '';
                                     @endphp
-                                    <div class="adm-repeater-card" draggable="true">
+                                    <div class="adm-repeater-item" draggable="true">
                                         <div class="adm-repeater-head">
                                             <div class="adm-repeater-title-wrap">
                                                 <span class="adm-drag-handle" title="Drag to reorder">
                                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                                                 </span>
-                                                <span class="adm-repeater-num">#{{ $wIdx + 1 }}</span>
+                                                <span class="adm-repeater-badge">#{{ $wIdx + 1 }}</span>
                                                 <span class="adm-repeater-label">{{ $wItem['title'] ?? 'Story Item' }}</span>
                                             </div>
                                             <div class="adm-repeater-actions-head">
@@ -5284,10 +5284,10 @@
         const list = document.getElementById('repeater_watch_stories_items');
         if (!list) return;
         const newId = Date.now() + '_' + Math.floor(Math.random() * 1000);
-        const count = list.querySelectorAll('.adm-repeater-card').length + 1;
+        const count = list.querySelectorAll('.adm-repeater-item').length + 1;
 
         const card = document.createElement('div');
-        card.className = 'adm-repeater-card';
+        card.className = 'adm-repeater-item';
         card.draggable = true;
         card.style.opacity = '0';
         card.style.transform = 'translateY(10px)';
@@ -5297,7 +5297,7 @@
                     <span class="adm-drag-handle" title="Drag to reorder">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                     </span>
-                    <span class="adm-repeater-num">#${count}</span>
+                    <span class="adm-repeater-badge">#${count}</span>
                     <span class="adm-repeater-label">New Story / Reel</span>
                 </div>
                 <div class="adm-repeater-actions-head">
