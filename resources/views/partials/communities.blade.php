@@ -46,15 +46,9 @@ $hasDbProjects = $dbProjects->isNotEmpty();
 
 <section id="communities" aria-label="Featured Residential Projects and Communities" class="communitiesSection">
     <div class="container">
-        <!-- Section Header (Centered) + All Projects Link -->
-        <div class="section-header" style="padding-bottom: 18px;">
+        <!-- Section Header (Centered) -->
+        <div class="section-header" style="padding-bottom: 40px;">
             <h2 style="color: #111827 !important;">{!! preg_replace('/\bKarachi\.?/i', '<em style="font-style: italic; color: #BFA16A !important;">$0</em>', e($dbHeading)) !!}</h2>
-        </div>
-
-        <div class="projCatFilterWrap">
-            <div class="projCatAllLinkWrap">
-                <a href="{{ url('/projects') }}" class="projCatAllLink">All Projects &rarr;</a>
-            </div>
         </div>
 
         <!-- Communities Grid (3 Columns x 2 Rows = 6 Cards Initially) -->
@@ -254,32 +248,6 @@ $hasDbProjects = $dbProjects->isNotEmpty();
 
 .cardCustom.card-just-revealed {
     animation: fadeInProjectCard 0.45s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
-}
-
-.projCatFilterWrap {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 18px;
-}
-
-.projCatAllLinkWrap {
-    display: flex;
-    justify-content: flex-end;
-}
-
-.projCatAllLink {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #374151 !important;
-    text-decoration: none !important;
-    transition: color 0.2s ease;
-}
-
-.projCatAllLink:hover,
-.projCatAllLink:active,
-.projCatAllLink:focus {
-    color: #BFA16A !important;
-    text-decoration: underline !important;
 }
 </style>
 

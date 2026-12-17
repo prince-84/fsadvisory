@@ -7524,3 +7524,6 @@ php artisan optimize:clear
 
 ## Part 215 — Rename Apartments Category to Residential
 - Renamed `Apartments` category option to `Residential` in `resources/views/admin/pages/edit.blade.php` (Project & Listing General Settings) and `resources/views/partials/home-listings.blade.php`.
+
+## Part 216 — Remove "All Projects" Link from Home Featured Projects Section
+- Removed the `All Projects →` text link above the project cards in `resources/views/partials/communities.blade.php`.
