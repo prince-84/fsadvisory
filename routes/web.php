@@ -711,6 +711,12 @@ Route::get('/{slug}', function ($slug) {
         return view('listings.detail', compact('listing', 'page'));
     }
 
+    // 301 redirect legacy /listing and /listings to the active Listings main page slug
+    if ($cleanSlug === 'listing' || ($cleanSlug === 'listings' && $listingsMainSlug !== 'listings')) {
+        $targetSlug = $listingsMainSlug !== '' ? $listingsMainSlug : 'listings';
+        return redirect('/' . $targetSlug, 301);
+    }
+
     // Never intercept reserved routes
     if (in_array($cleanSlug, ['admin', 'project', 'city', 'area', 'blogs', 'blog', 'guide', 'guides', 'plot', 'plots', 'listing', 'listings', 'thank-you'], true)
         || str_starts_with($cleanSlug, 'admin/')

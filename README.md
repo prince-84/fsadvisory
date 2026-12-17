@@ -7461,3 +7461,6 @@ php artisan optimize:clear
 
 ## Part 201 — Hyperlink Gold Styling in Home Overview & Content Sections
 - Added `.overviewSection a:not(.btn)`, `.blogContainer a:not(.btn)`, `.investmentDescription a:not(.btn)`, `.locParagraphs a:not(.btn)`, and `.faqAnswer a:not(.btn)` to the global `#BFA16A` hyperlink rule in `resources/views/layouts/app.blade.php` so CMS hyperlinks on the Home page and all content sections automatically render in gold with underline.
+
+## Part 202 — Legacy /listing and /listings 301 Redirect to Active Listings Slug
+- Added dynamic 301 redirect in `routes/web.php` so `/listing` and `/listings` (when main slug differs) automatically redirect (`301`) to the active Listings main page slug (currently `/properties-for-sale`).
