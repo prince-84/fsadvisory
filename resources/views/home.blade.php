@@ -30,6 +30,7 @@
                 @include('partials.communities')
                 @include('partials.home-partners')
                 @include('partials.home-why-us')
+                @include('partials.home-listings')
                 @break
             @case('overview')
             @case('content')
@@ -60,6 +61,7 @@
     @include('partials.communities')
     @include('partials.home-partners')
     @include('partials.home-why-us')
+    @include('partials.home-listings')
     @include('partials.island-overview')
     @include('partials.investment-potential')
     @include('partials.overview-location')

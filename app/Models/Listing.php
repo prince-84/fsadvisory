@@ -12,6 +12,7 @@ class Listing extends Model
         'slug',
         'description',
         'badges',
+        'category',
         'price',
         'sq',
         'community_id',

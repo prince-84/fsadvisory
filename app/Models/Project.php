@@ -23,6 +23,7 @@ class Project extends Model implements Auditable
         'payment_plan',
         'image',
         'badges',
+        'category',
         'order',
         'is_active',
         'status',

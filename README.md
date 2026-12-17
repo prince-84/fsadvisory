@@ -7486,3 +7486,14 @@ php artisan optimize:clear
 
 ## Part 207 — Home Page Project Cards Initial Display (2 Rows / 6 Cards)
 - Updated `resources/views/partials/communities.blade.php` to display 6 project cards initially (2 rows of 3 columns instead of 3 rows / 9 cards) and reveal 6 cards per click on **Show More**.
+
+## Part 208 — Manual "Ask for Price" Highlight & Product Schema Exclusion
+- Removed the automatic `0` -> `Ask for Price` conversion in `app/helpers.php` (`format_price_display`) and `app/Http/Controllers/Admin/PageController.php` so the SEO team can type `Ask for Price` manually in CMS.
+- Updated `render_header_schemas()` in `app/helpers.php` to omit the `Product` JSON-LD schema whenever a project's Launch Price highlight contains `Ask for Price`.
+- Added migration `database/migrations/2026_12_17_000001_convert_zero_highlight_prices_to_ask_for_price.php` to convert existing `'0'` highlight price values in `page_sections` to `'Ask for Price'`.
+
+## Part 209 — Project & Listing Category Dropdown + Home Page Category Filters & Listings Section
+- Added migration `database/migrations/2026_12_17_000002_add_category_to_projects_and_listings_tables.php` adding `category` column to `projects` and `listings` tables.
+- Updated `app/Models/Project.php`, `app/Models/Listing.php`, `app/Http/Controllers/Admin/PageController.php`, `app/Http/Controllers/Admin/ListingController.php`, and `resources/views/admin/pages/edit.blade.php` with a **Category** dropdown (`Apartments`, `Villas`, `Bungalows`, `Plots`) in General Settings for both Projects and Listings.
+- Added right-aligned category filter buttons (`All Projects`, `Apartments`, `Villas`, `Bungalows`, `Plots`) above Project cards in `resources/views/partials/communities.blade.php`.
+- Created `resources/views/partials/home-listings.blade.php` (matching Listings card UI with right-aligned `All Properties`, `Apartments`, `Villas`, `Bungalows`, `Plots` filter buttons) and included it right above Long Content in `resources/views/home.blade.php`.

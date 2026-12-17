@@ -874,56 +874,60 @@ if (! function_exists('render_header_schemas')) {
                     if ($rawPrice === '') {
                         $rawPrice = trim((string) ($hlContent['highlight_1'] ?? ($hlContent['price'] ?? ($projModel->price ?? ''))));
                     }
-                    $schemaPrice = '0';
-                    if ($rawPrice !== '' && preg_match('/^(?:PKR|AED|RS\.?|USD|\$)?\s*([\d,]+(?:\.\d+)?)\s*(?!%)(lakh|lakhs|lac|lacs|crore|crores|cr|million|m|thousand|hazar|k)?\b/i', $rawPrice, $pm)) {
-                        $numVal = (float) str_replace(',', '', $pm[1]);
-                        $unit = strtolower($pm[2] ?? '');
-                        $multiplier = match ($unit) {
-                            'lakh', 'lakhs', 'lac', 'lacs' => 100000,
-                            'crore', 'crores', 'cr'        => 10000000,
-                            'million', 'm'                 => 1000000,
-                            'thousand', 'hazar', 'k'       => 1000,
-                            default                        => 1,
-                        };
-                        if ($multiplier > 1) {
-                            $schemaPrice = (string) (int) round($numVal * $multiplier);
-                        } else {
-                            $schemaPrice = fmod($numVal, 1.0) == 0.0
-                                ? (string) (int) $numVal
-                                : (string) $numVal;
+                    $isAskForPrice = ($rawPrice !== '' && stripos($rawPrice, 'ask for price') !== false);
+
+                    if (!$isAskForPrice) {
+                        $schemaPrice = '0';
+                        if ($rawPrice !== '' && preg_match('/^(?:PKR|AED|RS\.?|USD|\$)?\s*([\d,]+(?:\.\d+)?)\s*(?!%)(lakh|lakhs|lac|lacs|crore|crores|cr|million|m|thousand|hazar|k)?\b/i', $rawPrice, $pm)) {
+                            $numVal = (float) str_replace(',', '', $pm[1]);
+                            $unit = strtolower($pm[2] ?? '');
+                            $multiplier = match ($unit) {
+                                'lakh', 'lakhs', 'lac', 'lacs' => 100000,
+                                'crore', 'crores', 'cr'        => 10000000,
+                                'million', 'm'                 => 1000000,
+                                'thousand', 'hazar', 'k'       => 1000,
+                                default                        => 1,
+                            };
+                            if ($multiplier > 1) {
+                                $schemaPrice = (string) (int) round($numVal * $multiplier);
+                            } else {
+                                $schemaPrice = fmod($numVal, 1.0) == 0.0
+                                    ? (string) (int) $numVal
+                                    : (string) $numVal;
+                            }
                         }
+
+                        $offerData = [
+                            '@type' => 'Offer',
+                            'priceCurrency' => 'PKR',
+                            'price' => $schemaPrice,
+                            'availability' => 'https://schema.org/InStock',
+                            'url' => $projUrl,
+                            'seller' => [
+                                '@type' => 'Organization',
+                                'name' => 'FS Real Estate and Advisory',
+                                'url' => 'https://fsadvisory.pk/',
+                            ],
+                        ];
+
+                        $productSchema = [
+                            '@context' => 'https://schema.org',
+                            '@type' => 'Product',
+                            'name' => trim((string) ($projModel->title ?: ($page->title ?? ''))),
+                            'description' => $projDesc,
+                            'image' => $projImgUrl,
+                            'url' => $projUrl,
+                            'brand' => [
+                                '@type' => 'Brand',
+                                'name' => $devName,
+                            ],
+                            'offers' => $offerData,
+                        ];
+
+                        $productSchemaString = "    <!-- Project Product Schema (JSON-LD) -->\n    <script type=\"application/ld+json\">\n"
+                            . json_encode($productSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
+                            . "\n    </script>\n";
                     }
-
-                    $offerData = [
-                        '@type' => 'Offer',
-                        'priceCurrency' => 'PKR',
-                        'price' => $schemaPrice,
-                        'availability' => 'https://schema.org/InStock',
-                        'url' => $projUrl,
-                        'seller' => [
-                            '@type' => 'Organization',
-                            'name' => 'FS Real Estate and Advisory',
-                            'url' => 'https://fsadvisory.pk/',
-                        ],
-                    ];
-
-                    $productSchema = [
-                        '@context' => 'https://schema.org',
-                        '@type' => 'Product',
-                        'name' => trim((string) ($projModel->title ?: ($page->title ?? ''))),
-                        'description' => $projDesc,
-                        'image' => $projImgUrl,
-                        'url' => $projUrl,
-                        'brand' => [
-                            '@type' => 'Brand',
-                            'name' => $devName,
-                        ],
-                        'offers' => $offerData,
-                    ];
-
-                    $productSchemaString = "    <!-- Project Product Schema (JSON-LD) -->\n    <script type=\"application/ld+json\">\n"
-                        . json_encode($productSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
-                        . "\n    </script>\n";
                 }
             }
 
@@ -953,27 +957,27 @@ if (!function_exists('clean_meta_text')) {
 if (!function_exists('format_price_display')) {
     /**
      * Format price highlight for UI:
-     * - 0 / blank / Coming Soon / Ask for Price => "Ask for Price"
      * - Pure digits => "PKR 2,500,000"
-     * - Text with unit (e.g. "5 Lakh", "5 Crore") => "PKR 5 Lakh", "PKR 5 Crore"
+     * - Numeric with unit (e.g. "5 Lakh", "5 Crore") => "PKR 5 Lakh", "PKR 5 Crore"
+     * - Already prefixed (PKR/AED/Rs/USD/$) or manual text (e.g. "Ask for Price", "Coming Soon") => returned as-is
      */
     function format_price_display(?string $raw): string
     {
         $val = trim((string) $raw);
-        $lower = strtolower($val);
-        if ($val === '' || $val === '0' || in_array($lower, ['ask for price', 'coming soon', 'comming soon', 'price on call'], true)) {
-            return 'Ask for Price';
+        if ($val === '') {
+            return '';
         }
         $noCommas = str_replace(',', '', $val);
         if (preg_match('/^\d+$/', $noCommas)) {
-            return ((int) $noCommas === 0)
-                ? 'Ask for Price'
-                : ('PKR ' . number_format((float) $noCommas, 0, '.', ','));
+            return 'PKR ' . number_format((float) $noCommas, 0, '.', ',');
         }
         if (preg_match('/^(PKR|AED|RS\.?|USD|\$)\b/i', $val)) {
             return $val;
         }
-        return 'PKR ' . $val;
+        if (preg_match('/^[\d,.]+\s*(lakh|lakhs|lac|lacs|crore|crores|cr|million|m|thousand|hazar|k)\b/i', $val)) {
+            return 'PKR ' . $val;
+        }
+        return $val;
     }
 }
 

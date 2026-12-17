@@ -640,6 +640,22 @@
                 @endif
 
                 @if($isListingEdit)
+                <div class="adm-form-row" style="margin-top: 16px;">
+                    <div class="adm-field">
+                        <label class="adm-label" for="listingCategory">Category</label>
+                        @php
+                            $currListingCat = old('category', $listingObj->category ?? '');
+                            $propertyCategories = ['Apartments', 'Villas', 'Bungalows', 'Plots'];
+                        @endphp
+                        <select id="listingCategory" name="category" class="adm-select" style="width: 100%; border-radius: 8px; background: #ffffff; cursor: pointer;">
+                            <option value="">-- Select Category --</option>
+                            @foreach($propertyCategories as $catOpt)
+                                <option value="{{ $catOpt }}" {{ strcasecmp((string)$currListingCat, $catOpt) === 0 ? 'selected' : '' }}>{{ $catOpt }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+
                 <div style="margin-top: 18px;">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
                         <label class="adm-label" style="margin: 0;">Attributes</label>
@@ -792,6 +808,21 @@
                                     @empty
                                         <option value="" disabled>No developers found. Please add a developer from sidebar first.</option>
                                     @endforelse
+                                </select>
+                            </div>
+
+                            <!-- Category Dropdown -->
+                            <div class="adm-field" style="margin-top: 14px;">
+                                <label class="adm-label" for="projectCategory">Category <span style="font-weight: 400; color: #64748b; font-size: 12px;">(Filter Category)</span></label>
+                                @php
+                                    $currProjCat = old('category', $linkedProject->category ?? '');
+                                    $projCategoryOpts = ['Apartments', 'Villas', 'Bungalows', 'Plots'];
+                                @endphp
+                                <select id="projectCategory" name="category" class="adm-select" style="width: 100%; border-radius: 8px; background: #ffffff; cursor: pointer;">
+                                    <option value="">-- Select Category --</option>
+                                    @foreach($projCategoryOpts as $catOpt)
+                                        <option value="{{ $catOpt }}" {{ strcasecmp((string)$currProjCat, $catOpt) === 0 ? 'selected' : '' }}>{{ $catOpt }}</option>
+                                    @endforeach
                                 </select>
                             </div>
 

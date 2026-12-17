@@ -790,6 +790,10 @@ class PageController extends Controller
                 $projectUpdates['badges'] = is_array($bInput) ? array_values(array_filter(array_map('trim', $bInput))) : [];
             }
 
+            if ($request->has('category')) {
+                $projectUpdates['category'] = trim((string) $request->input('category', '')) ?: null;
+            }
+
             if ($request->hasFile('card_image_file')) {
                 $file = $request->file('card_image_file');
                 $uploadDir = public_path('images/projects');
@@ -888,8 +892,7 @@ class PageController extends Controller
                                 if (empty($hlLbl)) {
                                     $rItem['icon'] = '';
                                 } elseif (str_contains($hlLbl, 'price')) {
-                                    $rawPriceVal = trim((string) ($rItem['value'] ?? ''));
-                                    $rItem['value'] = ($rawPriceVal === '') ? '0' : $rawPriceVal;
+                                    $rItem['value'] = trim((string) ($rItem['value'] ?? ''));
                                 }
                             }
                             if ($secKey === 'amenities' && empty(trim((string)($rItem['name'] ?? '')))) {
