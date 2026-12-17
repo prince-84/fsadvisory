@@ -16,9 +16,7 @@
             padding: 36px 0 8px 0;
         }
         .homeShortContentSection .hscWrap {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 24px;
+            width: 100%;
             font-size: 16px;
             line-height: 1.8;
             color: #374151;
@@ -49,26 +47,28 @@
                 padding: 26px 0 4px 0;
             }
             .homeShortContentSection .hscWrap {
-                padding: 0 16px;
                 font-size: 15px;
             }
         }
     </style>
 
-    <div class="hscWrap">
-        @php
-            $finalShort = $shortHtml;
-            if (strip_tags($longHtmlCheck) !== '') {
-                $seeMoreLink = '<a href="#home-long-content" class="hscSeeMore" onclick="event.preventDefault(); document.getElementById(\'home-long-content\')?.scrollIntoView({behavior:\'smooth\'});">See More &darr;</a>';
-                if (str_contains($finalShort, '</p>')) {
-                    $lastPos = strrpos($finalShort, '</p>');
-                    $finalShort = substr_replace($finalShort, ' ' . $seeMoreLink . '</p>', $lastPos, 4);
-                } else {
-                    $finalShort .= ' ' . $seeMoreLink;
+    <div class="container">
+        <div class="hscWrap">
+            @php
+                $finalShort = $shortHtml;
+                if (strip_tags($longHtmlCheck) !== '') {
+                    $seeMoreLink = '<a href="#home-long-content" class="hscSeeMore" onclick="event.preventDefault(); document.getElementById(\'home-long-content\')?.scrollIntoView({behavior:\'smooth\'});">See More &darr;</a>';
+                    if (str_contains($finalShort, '</p>')) {
+                        $lastPos = strrpos($finalShort, '</p>');
+                        $finalShort = substr_replace($finalShort, ' ' . $seeMoreLink . '</p>', $lastPos, 4);
+                    } else {
+                        $finalShort .= ' ' . $seeMoreLink;
+                    }
                 }
-            }
-        @endphp
-        {!! $finalShort !!}
+            @endphp
+            {!! $finalShort !!}
+        </div>
     </div>
 </section>
 @endif
+

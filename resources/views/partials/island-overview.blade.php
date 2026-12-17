@@ -49,6 +49,11 @@
 .overviewSubHeading {
     color: #BFA16A !important;
 }
+.overviewSection .blogContainer {
+    max-width: 100% !important;
+    width: 100%;
+    margin: 0 !important;
+}
 </style>
 <section id="home-long-content" class="overviewSection" aria-label="Saima Projects: The Residential Communities">
     <div class="container">
