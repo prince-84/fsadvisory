@@ -7538,3 +7538,6 @@ php artisan optimize:clear
 - Added migration `database/migrations/2026_12_17_000003_seed_home_watch_stories_section.php` seeding `watch_stories` in `page_sections` for the Home page (`/`) immediately below `highlights`.
 - Registered `watch_stories` in `app/Services/PageBlueprintService.php` and added the CMS repeater editor in `resources/views/admin/pages/edit.blade.php` (supporting image upload, Instagram/video URL, and title/short caption per item).
 - Created `resources/views/partials/home-watch-stories.blade.php` and included it below `partials.highlights` in `resources/views/home.blade.php` to display circular `#BFA16A` story thumbnails with Instagram link & caption.
+
+## Part 218 — Watch / Instagram Stories Popup Modal with WhatsApp & Instagram CTA
+- Updated `resources/views/partials/home-watch-stories.blade.php` so clicking any story circle opens a full-screen dark Story/Reel popup modal with top progress bars, prev/next arrows, embedded Instagram Reel/Post iframe (with thumbnail fallback), story caption, **Ask on WhatsApp** button, and **Instagram** main page button.
