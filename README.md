@@ -7442,3 +7442,7 @@ php artisan optimize:clear
 
 ## Part 196 — Guide Slug 301 Redirect
 - Added 301 redirect in `routes/web.php`: `/guide/gulistan-e-johar-area-guide-2027-prices-rents-blocks-and-new-projects` -> `/guide/gulistan-e-johar-area-guide`.
+
+## Part 197 — Home Page Dynamic Featured Developers Slider
+- Replaced static partner logos in `resources/views/partials/home-partners.blade.php` with a dynamic horizontal auto-advancing **Featured Developers** slider pulling active, published `App\Models\Developer` records.
+- Styled cards with circular developer logos, developer name, short description/tagline (no star rating), and full-width `#BFA16A` gold `View Projects` CTA linking to `/developer/{slug}`, plus prev/next arrows and pagination dots.
