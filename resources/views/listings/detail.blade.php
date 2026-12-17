@@ -121,6 +121,7 @@
 @endphp
 
 @section('title', trim((string) ($page?->meta_title ?? '')))
+@section('meta_description', trim((string) ($page?->meta_description ?? '')))
 
 @section('content')
 <style>

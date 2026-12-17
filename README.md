@@ -7501,3 +7501,6 @@ php artisan optimize:clear
 ## Part 210 — Category Filter Button Hover/Active Colors & All Projects / All Properties Links
 - Updated `.projCatBtn` (`partials/communities.blade.php`) and `.hlCatBtn` (`partials/home-listings.blade.php`) with `!important` overrides so buttons stay white by default and turn `#BFA16A` gold only on hover or active/click.
 - Added right-aligned **All Projects →** (`/projects`) and **All Properties →** (`/{listingsMainSlug}`) links directly below the category filter buttons with `#BFA16A` gold hover/active states.
+
+## Part 211 — Listing Main & Detail Page Meta Description Fix
+- Added `@section('meta_description', trim((string) ($page?->meta_description ?? '')))` to `resources/views/listings/detail.blade.php` and `resources/views/listings/index.blade.php` so CMS Meta Description renders in `<meta name="description">` on listing pages.
