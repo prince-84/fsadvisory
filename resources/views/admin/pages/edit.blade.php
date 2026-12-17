@@ -1312,6 +1312,10 @@
                                                     <input type="url" name="sections[watch_stories][items][{{ $wIdx }}][url]" value="{{ $wItem['url'] ?? '' }}" class="adm-input" placeholder="https://www.instagram.com/reel/...">
                                                 </div>
                                             </div>
+                                            <div class="adm-field" style="margin-bottom:12px;">
+                                                <label class="adm-label">Direct Auto-Play Video URL (Optional .mp4 or YouTube Shorts URL)</label>
+                                                <input type="url" name="sections[watch_stories][items][{{ $wIdx }}][video_url]" value="{{ $wItem['video_url'] ?? '' }}" class="adm-input" placeholder="https://.../video.mp4 or https://youtube.com/shorts/...">
+                                            </div>
                                             <div class="adm-field" style="margin-bottom:0;">
                                                 <label class="adm-label">Thumbnail Image</label>
                                                 <input type="hidden" name="sections[watch_stories][items][{{ $wIdx }}][image]" value="{{ $wImgPath }}">
@@ -5310,6 +5314,10 @@
                         <label class="adm-label">Instagram / Video Link</label>
                         <input type="url" name="sections[watch_stories][items][${newId}][url]" value="" class="adm-input" placeholder="https://www.instagram.com/reel/...">
                     </div>
+                </div>
+                <div class="adm-field" style="margin-bottom:12px;">
+                    <label class="adm-label">Direct Auto-Play Video URL (Optional .mp4 or YouTube Shorts URL)</label>
+                    <input type="url" name="sections[watch_stories][items][${newId}][video_url]" value="" class="adm-input" placeholder="https://.../video.mp4 or https://youtube.com/shorts/...">
                 </div>
                 <div class="adm-field" style="margin-bottom:0;">
                     <label class="adm-label">Thumbnail Image</label>

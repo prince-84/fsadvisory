@@ -7541,3 +7541,7 @@ php artisan optimize:clear
 
 ## Part 218 — Watch / Instagram Stories Popup Modal with WhatsApp & Instagram CTA
 - Updated `resources/views/partials/home-watch-stories.blade.php` so clicking any story circle opens a full-screen dark Story/Reel popup modal with top progress bars, prev/next arrows, embedded Instagram Reel/Post iframe (with thumbnail fallback), story caption, **Ask on WhatsApp** button, and **Instagram** main page button.
+
+## Part 219 — Watch Stories Transparent Card Fix, Cropped Instagram Embed & Auto-Play Video Support
+- Excluded `.hwStoryCard`, `.hwModalClose`, and `.hwModalNav` from the global golden button override in `resources/views/layouts/app.blade.php` so story thumbnails no longer show a golden background box.
+- Updated `resources/views/partials/home-watch-stories.blade.php` to crop Instagram's white top profile bar and bottom likes/comments bar out of the popup frame, polish the popup styling, and support instant auto-play for direct `.mp4` / YouTube Shorts URLs (`video_url` field added in `resources/views/admin/pages/edit.blade.php`).

@@ -22,22 +22,34 @@
         ->map(function ($item) {
             $title = trim((string) ($item['title'] ?? ''));
             $url = trim((string) ($item['url'] ?? ''));
+            $videoUrl = trim((string) ($item['video_url'] ?? ''));
             $rawImg = trim((string) ($item['image'] ?? ''));
             $img = $rawImg !== ''
                 ? ((str_starts_with($rawImg, 'http') || str_starts_with($rawImg, '/')) ? $rawImg : asset($rawImg))
                 : '';
 
+            $mediaType = 'image';
             $embedUrl = '';
-            if ($url !== '' && preg_match('#instagram\.com/(reel|reels|p|tv)/([A-Za-z0-9_-]+)#i', $url, $m)) {
+            $sourceToCheck = $videoUrl !== '' ? $videoUrl : $url;
+
+            if ($sourceToCheck !== '' && preg_match('/\.(mp4|webm|ogg)(\?.*)?$/i', $sourceToCheck)) {
+                $mediaType = 'video';
+                $embedUrl = (str_starts_with($sourceToCheck, 'http') || str_starts_with($sourceToCheck, '/')) ? $sourceToCheck : asset($sourceToCheck);
+            } elseif ($sourceToCheck !== '' && preg_match('#(?:youtube\.com/(?:shorts/|watch\?v=)|youtu\.be/)([A-Za-z0-9_-]{6,})#i', $sourceToCheck, $ym)) {
+                $mediaType = 'youtube';
+                $embedUrl = 'https://www.youtube.com/embed/' . $ym[1] . '?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1';
+            } elseif ($url !== '' && preg_match('#instagram\.com/(reel|reels|p|tv)/([A-Za-z0-9_-]+)#i', $url, $m)) {
+                $mediaType = 'instagram';
                 $kind = strtolower($m[1]) === 'reels' ? 'reel' : strtolower($m[1]);
                 $embedUrl = 'https://www.instagram.com/' . $kind . '/' . $m[2] . '/embed/';
             }
 
             return [
-                'title'    => $title,
-                'url'      => $url,
-                'image'    => $img,
-                'embedUrl' => $embedUrl,
+                'title'     => $title,
+                'url'       => $url,
+                'image'     => $img,
+                'mediaType' => $mediaType,
+                'embedUrl'  => $embedUrl,
             ];
         });
 @endphp
@@ -286,20 +298,31 @@
         }
         .hwModalFrameBox {
             width: 100%;
-            height: min(560px, 68vh);
-            border-radius: 18px;
+            height: min(540px, 66vh);
+            border-radius: 20px;
             overflow: hidden;
-            background: #000000;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            background: #0b0d13;
+            border: 1.5px solid rgba(191, 161, 106, 0.45);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
             position: relative;
         }
-        .hwModalFrameBox iframe {
+        .hwModalFrameBox iframe,
+        .hwModalFrameBox video {
             width: 100%;
             height: 100%;
             border: 0;
             display: block;
-            background: #000000;
+            background: #0b0d13;
+            object-fit: cover;
+        }
+        /* Crop Instagram embed white header & bottom likes/comments bar cleanly */
+        .hwModalFrameBox iframe.hwIgCroppedFrame {
+            width: 100%;
+            height: calc(100% + 225px);
+            margin-top: -58px;
+            border: 0;
+            display: block;
+            background: #0b0d13;
         }
         .hwModalFallbackImg {
             width: 100%;
@@ -499,9 +522,29 @@
                 var item = stories[currentIdx];
 
                 frameBox.innerHTML = '';
-                if (item.embedUrl) {
+                if (item.mediaType === 'video' && item.embedUrl) {
+                    var vid = document.createElement('video');
+                    vid.src = item.embedUrl;
+                    vid.autoplay = true;
+                    vid.muted = true;
+                    vid.loop = true;
+                    vid.playsInline = true;
+                    vid.controls = true;
+                    vid.setAttribute('playsinline', '');
+                    vid.setAttribute('autoplay', '');
+                    frameBox.appendChild(vid);
+                    vid.play().catch(function () {});
+                } else if (item.mediaType === 'youtube' && item.embedUrl) {
+                    var yFrame = document.createElement('iframe');
+                    yFrame.src = item.embedUrl;
+                    yFrame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+                    yFrame.setAttribute('allowfullscreen', 'true');
+                    frameBox.appendChild(yFrame);
+                } else if (item.mediaType === 'instagram' && item.embedUrl) {
                     var iframe = document.createElement('iframe');
                     iframe.src = item.embedUrl;
+                    iframe.className = 'hwIgCroppedFrame';
+                    iframe.setAttribute('scrolling', 'no');
                     iframe.setAttribute('allowtransparency', 'true');
                     iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');
                     frameBox.appendChild(iframe);
