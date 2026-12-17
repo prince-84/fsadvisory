@@ -21,7 +21,7 @@
             font-family: 'Playfair Display', Georgia, serif;
             font-size: clamp(28px, 3.3vw, 40px);
             font-weight: 800;
-            color: #111827 !important;
+            color: #BFA16A !important;
             margin: 0;
             line-height: 1.2;
             letter-spacing: -0.01em;

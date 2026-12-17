@@ -7471,3 +7471,6 @@ php artisan optimize:clear
 
 ## Part 204 — Home Why-Us Section Color Balance Fix
 - Updated `resources/views/partials/home-why-us.blade.php` so `h2.hwTitle` ("Buy with clear prices") and `h3.hwCardTitle` render in dark charcoal `#111827 !important` (overriding global `h2`/`h3` gold rules), keeping `#BFA16A` only on *and checked papers* and the numbered badges, with crisp `#ffffff` cards on a `#f8fafc` background.
+
+## Part 205 — Home Why-Us Full Heading Golden Color
+- Updated `h2.hwTitle` color in `resources/views/partials/home-why-us.blade.php` to `#BFA16A !important` so the entire heading renders in gold while keeping the 4 card titles dark `#111827`.
