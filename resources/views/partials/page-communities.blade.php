@@ -120,7 +120,7 @@
                         @endif
 
                         <!-- Main Image -->
-                        <img src="{{ $imgSrc }}" alt="{{ $item->title }} luxury property" class="mainImage" loading="lazy">
+                        <img src="{{ $imgSrc }}" alt="{{ $item->title }} luxury property" class="mainImage" loading="lazy" decoding="async">
 
                         <!-- Bottom Content Area -->
                         <div class="bottomContent">

@@ -42,7 +42,7 @@ $dbParagraphs = page_section('overview_location', 'paragraphs', "Saima is a prem
             <!-- Right Column: Full Picture (No Zoom, No Crop) -->
             <div class="locRightCol">
                 <div class="locImageCard">
-                    <img src="{{ $dbImage }}" alt="{{ page_section('overview_location', 'image_alt', 'Saima Overview and Luxury Living') }}" width="800" height="535" class="locOverviewImage">
+                    <img src="{{ $dbImage }}" alt="{{ page_section('overview_location', 'image_alt', 'Saima Overview and Luxury Living') }}" width="800" height="535" class="locOverviewImage" loading="lazy" decoding="async">
                 </div>
             </div>
         </div>

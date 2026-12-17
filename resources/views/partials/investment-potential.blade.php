@@ -71,7 +71,7 @@ $invImageAlt = page_section('investment', 'image_alt', 'Saima Investment Potenti
             <!-- Right Column: Investment Featured Image (Replaces Flexible Financing Card) -->
             <div class="investmentRightCol">
                 <div class="investmentImageCard">
-                    <img src="{{ $invImage }}" alt="{{ $invImageAlt }}" width="720" height="520" class="investmentImage" loading="lazy">
+                    <img src="{{ $invImage }}" alt="{{ $invImageAlt }}" width="720" height="520" class="investmentImage" loading="lazy" decoding="async">
                 </div>
             </div>
         </div>

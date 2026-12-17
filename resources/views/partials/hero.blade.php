@@ -14,10 +14,10 @@
     <!-- Background Carousel with Ken Burns Zoom -->
     <div class="carousel">
         <div class="carouselSlide carouselSlideActive" id="heroSlide0">
-            <img src="{{ $heroBg }}" alt="{{ $heroImageAlt }}" class="slideImage">
+            <img src="{{ $heroBg }}" alt="{{ $heroImageAlt }}" class="slideImage" fetchpriority="high" decoding="async">
         </div>
         <div class="carouselSlide" id="heroSlide1">
-            <img src="{{ $heroBg }}" alt="{{ $heroImageAlt }}" class="slideImage">
+            <img src="{{ $heroBg }}" alt="{{ $heroImageAlt }}" class="slideImage" loading="lazy" fetchpriority="low" decoding="async">
         </div>
     </div>
 

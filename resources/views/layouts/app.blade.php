@@ -68,6 +68,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    @php
+        $preloadHeroImg = null;
+        if (request()->is('/')) {
+            $preloadHeroImg = page_section('hero', 'bg_image', '/images/hero/slide-1.webp');
+        } elseif ($activePage) {
+            $preloadHeroImg = page_section('hero', 'bg_image', null, $activePage->slug);
+        }
+        if ($preloadHeroImg && !str_starts_with($preloadHeroImg, 'http') && !str_starts_with($preloadHeroImg, '/')) {
+            $preloadHeroImg = asset($preloadHeroImg);
+        }
+    @endphp
+    @if(!empty($preloadHeroImg))
+    <link rel="preload" as="image" href="{{ $preloadHeroImg }}" fetchpriority="high">
+    @endif
 
     @include('partials.favicon')
 
@@ -624,6 +638,19 @@
     article a:not(.btn):not(.saimaTocLink):hover {
         color: #aa8d58 !important;
     }
+
+    /* Off-screen rendering containment for faster initial paint */
+    .communitiesSection,
+    .homePartners,
+    .investmentSection,
+    .locOverviewSection,
+    .faqSection,
+    .homeBlogsSection,
+    .contactSection,
+    footer.footer {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 600px;
+    }
     </style>
 
 </head>
@@ -653,7 +680,7 @@
     @include('partials.list-property-modal')
 
     <!-- Universal International Phone Selector (218 Countries Worldwide & Dynamic Validation) -->
-    <script src="{{ asset('js/universal-phone-selector.js') }}"></script>
+    <script defer src="{{ asset('js/universal-phone-selector.js') }}"></script>
 
 
     <!-- Global App Scripts -->
@@ -678,7 +705,7 @@
                     scrollBtn.classList.remove('scrollTopVisible');
                 }
             }
-        });
+        }, { passive: true });
 
         // Scroll to Top action
         document.getElementById('scrollTopBtn')?.addEventListener('click', () => {

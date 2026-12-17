@@ -10,7 +10,7 @@
     @endphp
     <!-- Full Background Image -->
     <div class="contactBgImageWrapper">
-        <img src="{{ $contactBg }}" alt="Saima Waterfront Destination" class="contactBgImage">
+        <img src="{{ $contactBg }}" alt="Saima Waterfront Destination" class="contactBgImage" loading="lazy" decoding="async">
         <div class="contactOverlay"></div>
     </div>
 

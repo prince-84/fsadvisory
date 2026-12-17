@@ -377,7 +377,7 @@
             <!-- Col 1: Brand Logo & Description -->
             <div class="brandCol Footer-module__S6Hkya__brandCol">
                 <a href="/" class="logoLink Footer-module__S6Hkya__logoLink" style="text-decoration: none; display: inline-block; margin-bottom: 14px;">
-                    <img src="{{ asset('FS LOGO n FAVICON-08.svg') }}" alt="FS Real Estate Advisory" style="height: 54px; width: auto; object-fit: contain; display: block;">
+                    <img src="{{ asset('FS LOGO n FAVICON-08.svg') }}" alt="FS Real Estate Advisory" loading="lazy" decoding="async" style="height: 54px; width: auto; object-fit: contain; display: block;">
                 </a>
                 <p class="brandDescription Footer-module__S6Hkya__brandDescription">
                     {{ $fData->brand_description ?: 'FS Real Estate Advisory trusted property advisory serving local and international buyers. We specialize in residential and investment properties, offering clear guidance, market insight, and long term value.' }}

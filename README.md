@@ -7449,3 +7449,8 @@ php artisan optimize:clear
 
 ## Part 198 — Home Page Featured Developers Section Placement
 - Moved `@include('partials.home-partners')` in `resources/views/home.blade.php` to appear immediately below the project cards (`partials.communities`) section instead of below blogs/FAQ.
+
+## Part 199 — Safe Performance, LCP & Image Loading Optimization
+- Added `<link rel="preload" as="image" fetchpriority="high">` for the hero image in `resources/views/layouts/app.blade.php`, `defer` on `universal-phone-selector.js`, `{ passive: true }` on the global scroll listener, and `content-visibility: auto` containment on below-the-fold sections.
+- Applied `fetchpriority="high" decoding="async"` to active hero LCP images and `loading="lazy" fetchpriority="low" decoding="async"` to hidden hero slides and hidden country dropdown flag icons (`hero.blade.php`, `page-hero.blade.php`).
+- Added `loading="lazy" decoding="async"` to below-the-fold images in `communities.blade.php`, `overview-location.blade.php`, `investment-potential.blade.php`, `home-partners.blade.php`, `page-communities.blade.php`, `contact.blade.php`, and `footer.blade.php`.

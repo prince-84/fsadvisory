@@ -265,7 +265,7 @@
                         <article class="hpCard">
                             <div class="hpLogoCircle">
                                 @if($devLogo)
-                                    <img src="{{ $devLogo }}" alt="{{ $devName }} logo" loading="lazy">
+                                    <img src="{{ $devLogo }}" alt="{{ $devName }} logo" loading="lazy" decoding="async">
                                 @else
                                     <span class="hpLogoFallback">{{ $initials ?: 'FS' }}</span>
                                 @endif
