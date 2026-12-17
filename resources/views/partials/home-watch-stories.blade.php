@@ -318,8 +318,8 @@
         /* Crop Instagram embed white header & bottom "View more on Instagram" + likes/comments bar */
         .hwModalFrameBox iframe.hwIgCroppedFrame {
             width: 100%;
-            height: calc(100% + 320px);
-            margin-top: -62px;
+            height: calc(100% + 380px);
+            margin-top: -64px;
             border: 0;
             display: block;
             background: #0b0d13;
@@ -331,14 +331,14 @@
             display: block;
         }
         .hwModalCaption {
-            color: #ffffff;
-            font-size: 15px;
+            color: #ffffff !important;
+            font-size: 15.5px;
             font-weight: 600;
             text-align: left;
             width: 100%;
             margin: 12px 0 12px;
-            line-height: 1.4;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+            line-height: 1.45;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
         }
         .hwModalActions {
             display: flex;

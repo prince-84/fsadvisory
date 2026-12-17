@@ -7552,3 +7552,6 @@ php artisan optimize:clear
 ## Part 221 — Watch Stories Direct MP4 Video Upload & Left-Aligned Popup Caption
 - Added direct `.mp4` / `.webm` video file upload support (`section_files[watch_stories][items][*][video]`) in `app/Http/Controllers/Admin/PageController.php` and `resources/views/admin/pages/edit.blade.php` so uploaded reel videos auto-play directly inside the popup without any Instagram profile/footer overlay.
 - Aligned `.hwModalCaption` and `.hwModalActions` cleanly below the video frame in `resources/views/partials/home-watch-stories.blade.php`.
+
+## Part 222 — Watch Stories Caption Bright White & Full Bottom Crop
+- Updated `.hwIgCroppedFrame` (`calc(100% + 380px)`, `-64px`) and `.hwModalCaption` (`color: #ffffff !important; font-size: 15.5px;`) in `resources/views/partials/home-watch-stories.blade.php`.
