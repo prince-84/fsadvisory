@@ -2,8 +2,10 @@
 <section class="homeWhySection" aria-label="Buy with clear prices and checked papers">
     <style>
         .homeWhySection {
-            background: #ffffff;
+            background: #f8fafc;
             padding: 64px 0 68px 0;
+            border-top: 1px solid #eef2f6;
+            border-bottom: 1px solid #eef2f6;
             content-visibility: auto;
             contain-intrinsic-size: auto 480px;
         }
@@ -15,17 +17,17 @@
         .homeWhySection .hwHead {
             margin-bottom: 34px;
         }
-        .homeWhySection .hwTitle {
+        .homeWhySection h2.hwTitle {
             font-family: 'Playfair Display', Georgia, serif;
             font-size: clamp(28px, 3.3vw, 40px);
             font-weight: 800;
-            color: #111827;
+            color: #111827 !important;
             margin: 0;
             line-height: 1.2;
             letter-spacing: -0.01em;
         }
         .homeWhySection .hwTitleAccent {
-            color: #BFA16A;
+            color: #BFA16A !important;
             font-style: italic;
             font-weight: 700;
         }
@@ -36,18 +38,19 @@
             align-items: stretch;
         }
         .homeWhySection .hwCard {
-            background: #faf8f5;
-            border: 1px solid #ede7dc;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
             border-radius: 14px;
             padding: 26px 22px 26px;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
+            box-shadow: 0 2px 12px rgba(17, 24, 39, 0.035);
             transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
         }
         .homeWhySection .hwCard:hover {
             border-color: #BFA16A;
-            box-shadow: 0 10px 24px rgba(191, 161, 106, 0.14);
+            box-shadow: 0 10px 24px rgba(17, 24, 39, 0.07);
             transform: translateY(-3px);
         }
         .homeWhySection .hwBadge {
@@ -55,21 +58,21 @@
             height: 38px;
             border-radius: 50%;
             background: #BFA16A;
-            color: #ffffff;
+            color: #ffffff !important;
             font-size: 15px;
             font-weight: 800;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 22px;
-            box-shadow: 0 4px 10px rgba(191, 161, 106, 0.28);
+            box-shadow: 0 4px 10px rgba(191, 161, 106, 0.25);
             flex-shrink: 0;
         }
-        .homeWhySection .hwCardTitle {
+        .homeWhySection h3.hwCardTitle {
             font-family: 'Playfair Display', Georgia, serif;
             font-size: 19px;
             font-weight: 700;
-            color: #111827;
+            color: #111827 !important;
             margin: 0 0 10px 0;
             line-height: 1.3;
         }
@@ -137,3 +140,4 @@
         </div>
     </div>
 </section>
+

@@ -7468,3 +7468,6 @@ php artisan optimize:clear
 ## Part 203 — Home Page Short Content with See More & Italicized Karachi Heading
 - Created `resources/views/partials/home-short-content.blade.php` and included it below `partials.highlights` in `resources/views/home.blade.php` to render CMS `Short Content` (`intro`) with an inline `#BFA16A` **See More ↓** link scrolling to `#home-long-content` (`partials/island-overview.blade.php`).
 - Updated `resources/views/partials/communities.blade.php` to render `Karachi` / `Karachi.` in *italic* inside the Featured Projects heading.
+
+## Part 204 — Home Why-Us Section Color Balance Fix
+- Updated `resources/views/partials/home-why-us.blade.php` so `h2.hwTitle` ("Buy with clear prices") and `h3.hwCardTitle` render in dark charcoal `#111827 !important` (overriding global `h2`/`h3` gold rules), keeping `#BFA16A` only on *and checked papers* and the numbered badges, with crisp `#ffffff` cards on a `#f8fafc` background.
