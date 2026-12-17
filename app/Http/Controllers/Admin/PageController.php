@@ -887,6 +887,19 @@ class PageController extends Controller
                                     $rItem['icon'] = '/uploads/pages/' . $safeName;
                                 }
                             }
+                            // Check for uploaded video file for this item/card
+                            if ($request->hasFile("section_files.{$secKey}.items.{$rIdx}.video")) {
+                                $f = $request->file("section_files.{$secKey}.items.{$rIdx}.video");
+                                if ($f && $f->isValid()) {
+                                    $uploadDir = public_path('uploads/pages');
+                                    if (!file_exists($uploadDir)) {
+                                        @mkdir($uploadDir, 0777, true);
+                                    }
+                                    $safeName = time() . "_{$secKey}_{$rIdx}_" . \Illuminate\Support\Str::slug(pathinfo($f->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $f->getClientOriginalExtension();
+                                    $f->move($uploadDir, $safeName);
+                                    $rItem['video_url'] = '/uploads/pages/' . $safeName;
+                                }
+                            }
                             if ($secKey === 'highlights') {
                                 $hlLbl = strtolower(trim((string) ($rItem['label'] ?? '')));
                                 if (empty($hlLbl)) {

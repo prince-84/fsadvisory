@@ -7548,3 +7548,7 @@ php artisan optimize:clear
 
 ## Part 220 — Watch Stories Popup Instagram Strip Removal & Caption Readability
 - Increased bottom crop on `.hwIgCroppedFrame` (`calc(100% + 320px)` with `-62px` top offset) in `resources/views/partials/home-watch-stories.blade.php` to completely hide the "View more on Instagram" white strip, and refined popup frame height and caption readability.
+
+## Part 221 — Watch Stories Direct MP4 Video Upload & Left-Aligned Popup Caption
+- Added direct `.mp4` / `.webm` video file upload support (`section_files[watch_stories][items][*][video]`) in `app/Http/Controllers/Admin/PageController.php` and `resources/views/admin/pages/edit.blade.php` so uploaded reel videos auto-play directly inside the popup without any Instagram profile/footer overlay.
+- Aligned `.hwModalCaption` and `.hwModalActions` cleanly below the video frame in `resources/views/partials/home-watch-stories.blade.php`.

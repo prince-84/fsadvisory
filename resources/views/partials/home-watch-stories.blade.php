@@ -334,16 +334,17 @@
             color: #ffffff;
             font-size: 15px;
             font-weight: 600;
-            text-align: center;
-            margin: 14px 0 14px;
-            line-height: 1.45;
-            max-width: 420px;
+            text-align: left;
+            width: 100%;
+            margin: 12px 0 12px;
+            line-height: 1.4;
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
         }
         .hwModalActions {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
+            width: 100%;
             gap: 10px;
             flex-wrap: wrap;
         }

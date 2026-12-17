@@ -1312,9 +1312,15 @@
                                                     <input type="url" name="sections[watch_stories][items][{{ $wIdx }}][url]" value="{{ $wItem['url'] ?? '' }}" class="adm-input" placeholder="https://www.instagram.com/reel/...">
                                                 </div>
                                             </div>
-                                            <div class="adm-field" style="margin-bottom:12px;">
-                                                <label class="adm-label">Direct Auto-Play Video URL (Optional .mp4 or YouTube Shorts URL)</label>
-                                                <input type="url" name="sections[watch_stories][items][{{ $wIdx }}][video_url]" value="{{ $wItem['video_url'] ?? '' }}" class="adm-input" placeholder="https://.../video.mp4 or https://youtube.com/shorts/...">
+                                            <div class="adm-grid-2-col" style="margin-bottom:12px;">
+                                                <div class="adm-field" style="margin-bottom:0;">
+                                                    <label class="adm-label">Upload Video (.mp4 / .webm — Auto-plays in popup)</label>
+                                                    <input type="file" name="section_files[watch_stories][items][{{ $wIdx }}][video]" accept="video/mp4,video/webm,video/*" class="adm-input" style="padding:7px;">
+                                                </div>
+                                                <div class="adm-field" style="margin-bottom:0;">
+                                                    <label class="adm-label">Or Video URL (.mp4 / YouTube Shorts)</label>
+                                                    <input type="text" name="sections[watch_stories][items][{{ $wIdx }}][video_url]" value="{{ $wItem['video_url'] ?? '' }}" class="adm-input" placeholder="/uploads/pages/video.mp4 or https://youtube.com/shorts/...">
+                                                </div>
                                             </div>
                                             <div class="adm-field" style="margin-bottom:0;">
                                                 <label class="adm-label">Thumbnail Image</label>
@@ -5315,9 +5321,15 @@
                         <input type="url" name="sections[watch_stories][items][${newId}][url]" value="" class="adm-input" placeholder="https://www.instagram.com/reel/...">
                     </div>
                 </div>
-                <div class="adm-field" style="margin-bottom:12px;">
-                    <label class="adm-label">Direct Auto-Play Video URL (Optional .mp4 or YouTube Shorts URL)</label>
-                    <input type="url" name="sections[watch_stories][items][${newId}][video_url]" value="" class="adm-input" placeholder="https://.../video.mp4 or https://youtube.com/shorts/...">
+                <div class="adm-grid-2-col" style="margin-bottom:12px;">
+                    <div class="adm-field" style="margin-bottom:0;">
+                        <label class="adm-label">Upload Video (.mp4 / .webm — Auto-plays in popup)</label>
+                        <input type="file" name="section_files[watch_stories][items][${newId}][video]" accept="video/mp4,video/webm,video/*" class="adm-input" style="padding:7px;">
+                    </div>
+                    <div class="adm-field" style="margin-bottom:0;">
+                        <label class="adm-label">Or Video URL (.mp4 / YouTube Shorts)</label>
+                        <input type="text" name="sections[watch_stories][items][${newId}][video_url]" value="" class="adm-input" placeholder="/uploads/pages/video.mp4 or https://youtube.com/shorts/...">
+                    </div>
                 </div>
                 <div class="adm-field" style="margin-bottom:0;">
                     <label class="adm-label">Thumbnail Image</label>
