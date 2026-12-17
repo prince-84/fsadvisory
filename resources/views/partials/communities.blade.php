@@ -48,7 +48,7 @@ $hasDbProjects = $dbProjects->isNotEmpty();
     <div class="container">
         <!-- Section Header + Right-Aligned Category Filter Buttons -->
         <div class="section-header" style="padding-bottom: 24px;">
-            <h2>{!! preg_replace('/\bKarachi\.?/i', '<em style="font-style: italic;">$0</em>', e($dbHeading)) !!}</h2>
+            <h2 style="color: #111827 !important;">{!! preg_replace('/\bKarachi\.?/i', '<em style="font-style: italic; color: #BFA16A !important;">$0</em>', e($dbHeading)) !!}</h2>
         </div>
 
         <div class="projCatFilterWrap">

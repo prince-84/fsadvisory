@@ -7514,3 +7514,6 @@ php artisan optimize:clear
 
 ## Part 212 — Exclude Home Category Filter Buttons from Global Golden Button Rule
 - Excluded `.projCatBtn`, `.hlCatBtn`, `.hpNavBtn`, and `.hpDot` from the global `button:not(...)` golden background override in `resources/views/layouts/app.blade.php` so category filter buttons remain white by default and turn `#BFA16A` gold only on hover or click/active state.
+
+## Part 213 — Home Featured Projects Heading Color (Black + Golden Karachi)
+- Updated `resources/views/partials/communities.blade.php` so the heading text ("Featured projects in") renders in black (`#111827 !important`) while *Karachi* remains italicized in `#BFA16A !important`.
