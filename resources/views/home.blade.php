@@ -24,6 +24,7 @@
                 @break
             @case('highlights')
                 @include('partials.highlights')
+                @include('partials.home-short-content')
                 @break
             @case('communities')
                 @include('partials.communities')
@@ -55,6 +56,7 @@
     <!-- Fallback if database sections not configured -->
     @include('partials.hero')
     @include('partials.highlights')
+    @include('partials.home-short-content')
     @include('partials.communities')
     @include('partials.home-partners')
     @include('partials.home-why-us')

@@ -50,7 +50,7 @@
     color: #BFA16A !important;
 }
 </style>
-<section class="overviewSection" aria-label="Saima Projects: The Residential Communities">
+<section id="home-long-content" class="overviewSection" aria-label="Saima Projects: The Residential Communities">
     <div class="container">
         <div class="blogContainer">
             @php

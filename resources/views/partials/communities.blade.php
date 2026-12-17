@@ -48,7 +48,7 @@ $hasDbProjects = $dbProjects->isNotEmpty();
     <div class="container">
         <!-- Section Header -->
         <div class="section-header" style="padding-bottom: 40px;">
-            <h2>{{ $dbHeading }}</h2>
+            <h2>{!! preg_replace('/\bKarachi\.?/i', '<em style="font-style: italic;">$0</em>', e($dbHeading)) !!}</h2>
         </div>
 
         <!-- Communities Grid (3 Columns x 3 Rows = 9 Cards Initially) -->

@@ -7464,3 +7464,7 @@ php artisan optimize:clear
 
 ## Part 202 — Legacy /listing and /listings 301 Redirect to Active Listings Slug
 - Added dynamic 301 redirect in `routes/web.php` so `/listing` and `/listings` (when main slug differs) automatically redirect (`301`) to the active Listings main page slug (currently `/properties-for-sale`).
+
+## Part 203 — Home Page Short Content with See More & Italicized Karachi Heading
+- Created `resources/views/partials/home-short-content.blade.php` and included it below `partials.highlights` in `resources/views/home.blade.php` to render CMS `Short Content` (`intro`) with an inline `#BFA16A` **See More ↓** link scrolling to `#home-long-content` (`partials/island-overview.blade.php`).
+- Updated `resources/views/partials/communities.blade.php` to render `Karachi` / `Karachi.` in *italic* inside the Featured Projects heading.
