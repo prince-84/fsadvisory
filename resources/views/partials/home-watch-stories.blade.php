@@ -318,11 +318,21 @@
         /* Crop Instagram embed white header & bottom "View more on Instagram" + likes/comments bar */
         .hwModalFrameBox iframe.hwIgCroppedFrame {
             width: 100%;
-            height: calc(100% + 380px);
+            height: calc(100% + 420px);
             margin-top: -64px;
             border: 0;
             display: block;
             background: #0b0d13;
+        }
+        .hwIgBottomMask {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 44px;
+            background: #0b0d13;
+            z-index: 4;
+            pointer-events: none;
         }
         .hwModalFallbackImg {
             width: 100%;
@@ -332,8 +342,9 @@
         }
         .hwModalCaption {
             color: #ffffff !important;
-            font-size: 15.5px;
-            font-weight: 600;
+            opacity: 1 !important;
+            font-size: 16px;
+            font-weight: 700;
             text-align: left;
             width: 100%;
             margin: 12px 0 12px;
@@ -551,6 +562,9 @@
                     iframe.setAttribute('allowtransparency', 'true');
                     iframe.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');
                     frameBox.appendChild(iframe);
+                    var mask = document.createElement('div');
+                    mask.className = 'hwIgBottomMask';
+                    frameBox.appendChild(mask);
                 } else if (item.image) {
                     var img = document.createElement('img');
                     img.src = item.image;

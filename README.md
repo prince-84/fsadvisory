@@ -7555,3 +7555,6 @@ php artisan optimize:clear
 
 ## Part 222 — Watch Stories Caption Bright White & Full Bottom Crop
 - Updated `.hwIgCroppedFrame` (`calc(100% + 380px)`, `-64px`) and `.hwModalCaption` (`color: #ffffff !important; font-size: 15.5px;`) in `resources/views/partials/home-watch-stories.blade.php`.
+
+## Part 223 — Watch Stories Instagram Bottom Mask & Crisp White Caption
+- Added `.hwIgBottomMask` inside `.hwModalFrameBox` in `resources/views/partials/home-watch-stories.blade.php` to completely mask the bottom "View more on Instagram" bar on Instagram embeds, and set `.hwModalCaption` to `#ffffff !important` (`opacity: 1 !important; font-weight: 700`).
