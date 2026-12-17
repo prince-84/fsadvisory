@@ -95,29 +95,17 @@
         ->orderBy('id', 'desc')
         ->get();
 
-    $hasDualSubmitted = !empty($lcContent['dual_boxes_submitted']) || isset($lcContent['unselected_ids']);
-    $rawSelectedIds = $lcContent['selected_ids'] ?? null;
+    $unselectedIds = array_map('intval', (array) ($lcContent['unselected_ids'] ?? []));
+    $rawSelectedIds = array_values(array_filter(array_map('intval', (array) ($lcContent['selected_ids'] ?? []))));
 
-    if ($hasDualSubmitted) {
-        $selectedIds = is_array($rawSelectedIds) ? array_values(array_filter(array_map('intval', $rawSelectedIds))) : [];
-        $byId = $allActiveListings->keyBy('id');
-        $displayListingCards = collect();
-        foreach ($selectedIds as $sid) {
-            if ($byId->has($sid)) {
-                $displayListingCards->push($byId->get($sid));
-            }
-        }
-    } elseif (is_array($rawSelectedIds) && !empty($rawSelectedIds)) {
-        $selectedIds = array_values(array_filter(array_map('intval', $rawSelectedIds)));
-        $byId = $allActiveListings->keyBy('id');
-        $displayListingCards = collect();
-        foreach ($selectedIds as $sid) {
-            if ($byId->has($sid)) {
-                $displayListingCards->push($byId->get($sid));
-            }
-        }
+    // Exclude any listing explicitly unselected in CMS; newly added listings are included by default
+    $filteredListings = $allActiveListings->reject(fn($l) => in_array((int) $l->id, $unselectedIds, true));
+
+    if (!empty($rawSelectedIds)) {
+        $orderMap = array_flip($rawSelectedIds);
+        $displayListingCards = $filteredListings->sortBy(fn($l) => $orderMap[(int) $l->id] ?? 999999)->values();
     } else {
-        $displayListingCards = $allActiveListings;
+        $displayListingCards = $filteredListings->values();
     }
 @endphp
 

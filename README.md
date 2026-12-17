@@ -7574,3 +7574,15 @@ php artisan optimize:clear
 
 ## Part 228 — Remove Thin White Border Line Above Footer
 - Removed `border-top: 1px solid rgba(255, 255, 255, 0.08)` on `.footer` in `public/css/saima.css` so no white line appears between the dark Contact section and the Footer.
+
+## Part 226 — Listings Main Page Category Filter Pills
+- Added category filter pills (`All`, `Residential`, `Villas`, `Bungalows`, `Plots`) above the listing cards grid in `resources/views/listings/index.blade.php` matching the Plots main page filter bar.
+
+## Part 227 — Fix Watch Stories Delete Button in CMS
+- Changed `adm-repeater-card` / `adm-repeater-num` to `adm-repeater-item` / `adm-repeater-badge` in `resources/views/admin/pages/edit.blade.php` (`watch_stories` repeater) so `removeRepeaterCard(this, 'watch_stories')` and `renumberRepeaterCards('watch_stories')` delete and re-index items properly.
+
+## Part 228 — Remove Thin White Border Line Above Footer
+- Removed `border-top: 1px solid rgba(255, 255, 255, 0.08)` on `.footer` in `public/css/saima.css` so no white line appears between the dark Contact section and the Footer.
+
+## Part 229 — Listing Detail Page More Properties Auto-Include New Listings
+- Updated `resources/views/listings/detail.blade.php` so `More Properties` excludes `unselected_ids` and current `$listing->id`, while automatically including any newly created active listings even if the page was saved before those listings existed.
