@@ -587,6 +587,7 @@ Route::get('/guides', function () {
 Route::get('/guide', fn() => redirect()->route('guides.public.index'));
 
 // Public Guide Detail Page (/guide/{slug})
+Route::get('/guide/gulistan-e-johar-area-guide-2027-prices-rents-blocks-and-new-projects', fn() => redirect('/guide/gulistan-e-johar-area-guide', 301));
 Route::get('/guide/{slug}', function ($slug) {
     $cleanSlug = ltrim(urldecode($slug), '/');
     $guide = \App\Models\Guide::where('slug', $cleanSlug)->orWhere('slug', '/' . $cleanSlug)->first();

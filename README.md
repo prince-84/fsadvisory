@@ -7439,3 +7439,6 @@ php artisan optimize:clear
 
 ## Part 195 — Dynamic Listings Sitemap Filename in Sitemap Index
 - Updated `SitemapController::sitemapIndex()` and `routes/web.php` so the listings sitemap entry in `/sitemap.xml` dynamically uses `/sitemap/{listingsMainSlug}-sitemap.xml` (e.g. `/sitemap/properties-for-sale-sitemap.xml`) instead of hardcoded `/sitemap/listing-sitemap.xml`.
+
+## Part 196 — Guide Slug 301 Redirect
+- Added 301 redirect in `routes/web.php`: `/guide/gulistan-e-johar-area-guide-2027-prices-rents-blocks-and-new-projects` -> `/guide/gulistan-e-johar-area-guide`.
