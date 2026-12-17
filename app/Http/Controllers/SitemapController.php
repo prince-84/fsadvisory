@@ -191,6 +191,10 @@ class SitemapController extends Controller
         // 10. Listings (main page + detail pages) latest updated_at
         $latestListing = $this->publishedListingsQuery()->orderBy('updated_at', 'desc')->first();
         $listingsMainPage = Page::listingsMainPage();
+        $listingsMainSlug = $listingsMainPage ? ltrim((string) $listingsMainPage->slug, '/') : 'listings';
+        if ($listingsMainSlug === '') {
+            $listingsMainSlug = 'listings';
+        }
         $listingLastmod = $this->formatDate(
             collect([$latestListing?->updated_at, $listingsMainPage?->updated_at])->filter()->max() ?? now()
         );
@@ -203,7 +207,7 @@ class SitemapController extends Controller
             ['url' => $baseUrl . '/sitemap/area-sitemap.xml',      'lastmod' => $areaLastmod],
             ['url' => $baseUrl . '/sitemap/guide-sitemap.xml',     'lastmod' => $guideLastmod],
             ['url' => $baseUrl . '/sitemap/plot-sitemap.xml',      'lastmod' => $plotLastmod],
-            ['url' => $baseUrl . '/sitemap/listing-sitemap.xml',   'lastmod' => $listingLastmod],
+            ['url' => $baseUrl . '/sitemap/' . $listingsMainSlug . '-sitemap.xml', 'lastmod' => $listingLastmod],
             ['url' => $baseUrl . '/sitemap/blog-sitemap.xml',      'lastmod' => $blogLastmod],
             ['url' => $baseUrl . '/sitemap/dynamic-sitemap.xml',   'lastmod' => $dynamicLastmod],
         ];

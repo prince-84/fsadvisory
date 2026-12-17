@@ -74,10 +74,6 @@ Route::get('/sitemap/plot-sitemap.xml', [SitemapController::class, 'plotSitemap'
 Route::get('/plot-sitemap.xml', [SitemapController::class, 'plotSitemap']);
 Route::get('/sitemap/plot-sitemap', fn () => redirect('/sitemap/plot-sitemap.xml', 301));
 
-Route::get('/sitemap/listing-sitemap.xml', [SitemapController::class, 'listingSitemap'])->name('sitemap.listing');
-Route::get('/listing-sitemap.xml', [SitemapController::class, 'listingSitemap']);
-Route::get('/sitemap/listing-sitemap', fn () => redirect('/sitemap/listing-sitemap.xml', 301));
-
 Route::get('/sitemap/blog-sitemap.xml', [SitemapController::class, 'blogSitemap'])->name('sitemap.blog');
 Route::get('/blog-sitemap.xml', [SitemapController::class, 'blogSitemap']);
 Route::get('/sitemap/blog-sitemap', fn () => redirect('/sitemap/blog-sitemap.xml', 301));
@@ -85,6 +81,31 @@ Route::get('/sitemap/blog-sitemap', fn () => redirect('/sitemap/blog-sitemap.xml
 Route::get('/sitemap/dynamic-sitemap.xml', [SitemapController::class, 'dynamicSitemap'])->name('sitemap.dynamic');
 Route::get('/dynamic-sitemap.xml', [SitemapController::class, 'dynamicSitemap']);
 Route::get('/sitemap/dynamic-sitemap', fn () => redirect('/sitemap/dynamic-sitemap.xml', 301));
+
+// Dynamic Listings Sitemap (follows current Listings main page slug, e.g. /sitemap/properties-for-sale-sitemap.xml)
+Route::get('/sitemap/{slug}-sitemap.xml', function (string $slug) {
+    $listingsSlug = ltrim(\App\Models\Page::listingsMainSlug(), '/');
+    if ($slug === $listingsSlug) {
+        return app(SitemapController::class)->listingSitemap();
+    }
+    abort(404);
+})->where('slug', '[a-zA-Z0-9\-_]+')->name('sitemap.listing');
+
+Route::get('/{slug}-sitemap.xml', function (string $slug) {
+    $listingsSlug = ltrim(\App\Models\Page::listingsMainSlug(), '/');
+    if ($slug === $listingsSlug) {
+        return app(SitemapController::class)->listingSitemap();
+    }
+    abort(404);
+})->where('slug', '[a-zA-Z0-9\-_]+');
+
+Route::get('/sitemap/{slug}-sitemap', function (string $slug) {
+    $listingsSlug = ltrim(\App\Models\Page::listingsMainSlug(), '/');
+    if ($slug === $listingsSlug) {
+        return redirect('/sitemap/' . $listingsSlug . '-sitemap.xml', 301);
+    }
+    abort(404);
+})->where('slug', '[a-zA-Z0-9\-_]+');
 
 // API & Form Leads Endpoints
 Route::post('/api/leads', [LeadController::class, 'store'])->name('leads.store');
