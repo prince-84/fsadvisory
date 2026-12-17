@@ -7558,3 +7558,6 @@ php artisan optimize:clear
 
 ## Part 223 — Watch Stories Instagram Bottom Mask & Crisp White Caption
 - Added `.hwIgBottomMask` inside `.hwModalFrameBox` in `resources/views/partials/home-watch-stories.blade.php` to completely mask the bottom "View more on Instagram" bar on Instagram embeds, and set `.hwModalCaption` to `#ffffff !important` (`opacity: 1 !important; font-weight: 700`).
+
+## Part 224 — Watch Stories Modal Centered Buttons & Pure White Caption
+- Updated `p#hwModalCaption.hwModalCaption` (`color: #ffffff !important; text-align: center !important;`) and `.hwModalActions` (`justify-content: center !important;`) in `resources/views/partials/home-watch-stories.blade.php`.

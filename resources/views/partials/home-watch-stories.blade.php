@@ -340,23 +340,23 @@
             object-fit: cover;
             display: block;
         }
-        .hwModalCaption {
+        p#hwModalCaption.hwModalCaption {
             color: #ffffff !important;
             opacity: 1 !important;
             font-size: 16px;
             font-weight: 700;
-            text-align: left;
+            text-align: center !important;
             width: 100%;
-            margin: 12px 0 12px;
+            margin: 14px 0 14px;
             line-height: 1.45;
             text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
         }
         .hwModalActions {
             display: flex;
             align-items: center;
-            justify-content: flex-start;
+            justify-content: center !important;
             width: 100%;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
         }
         .hwModalWaBtn {
