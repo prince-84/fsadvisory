@@ -7458,3 +7458,6 @@ php artisan optimize:clear
 ## Part 200 — Home Page Static 4-Step Advisory Section
 - Created `resources/views/partials/home-why-us.blade.php` with two-tone Playfair Display heading ("Buy with clear prices *and checked papers*") and 4 numbered `#BFA16A` gold cards matching FS Advisory's theme (no eyebrow label).
 - Included `partials.home-why-us` in `resources/views/home.blade.php` immediately below `partials.home-partners` (Featured Developers).
+
+## Part 201 — Hyperlink Gold Styling in Home Overview & Content Sections
+- Added `.overviewSection a:not(.btn)`, `.blogContainer a:not(.btn)`, `.investmentDescription a:not(.btn)`, `.locParagraphs a:not(.btn)`, and `.faqAnswer a:not(.btn)` to the global `#BFA16A` hyperlink rule in `resources/views/layouts/app.blade.php` so CMS hyperlinks on the Home page and all content sections automatically render in gold with underline.

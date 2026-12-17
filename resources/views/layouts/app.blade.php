@@ -613,6 +613,11 @@
     /* All Content & Overview Hyperlinks on UI -> Golden #BFA16A */
     .fsAboutDesc a,
     .fsAboutDesc p a,
+    .overviewSection a:not(.btn),
+    .blogContainer a:not(.btn),
+    .investmentDescription a:not(.btn),
+    .locParagraphs a:not(.btn),
+    .faqAnswer a:not(.btn),
     .saimaContentCol a,
     .saimaShortContent a,
     .saimaDynamicContent a,
@@ -628,6 +633,11 @@
     }
     .fsAboutDesc a:hover,
     .fsAboutDesc p a:hover,
+    .overviewSection a:not(.btn):hover,
+    .blogContainer a:not(.btn):hover,
+    .investmentDescription a:not(.btn):hover,
+    .locParagraphs a:not(.btn):hover,
+    .faqAnswer a:not(.btn):hover,
     .saimaContentCol a:hover,
     .saimaShortContent a:hover,
     .saimaDynamicContent a:hover,
