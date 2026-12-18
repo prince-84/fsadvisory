@@ -7745,3 +7745,8 @@ php artisan optimize:clear
 
 ## Part 267 — Temporarily Hide Animated Cars on /map (Code Preserved)
 - Commented out `startAnimatedCars()` inside `map.on('load')` in `resources/views/map/index.blade.php` so cars are hidden on the map for now while keeping all routes, sprite generator, and animation code preserved for future refinement.
+
+## Part 268 — FS AI Quick Summary Button & CMS Data Panel on Home Project Cards
+- Added a golden **✦ AI** button (`.fsCardAiBtn`) above the WhatsApp button on every project card in `resources/views/partials/communities.blade.php` with eager-loaded CMS relations (`page.sections`, `community.city`, `developerRel`).
+- Clicking **✦ AI** opens `.fsCardAiPanel` inside the card showing real CMS-fetched Price, Units/Beds, Handover, Payment Plan, Developer, Overview excerpt, **Get prices** (WhatsApp), and **Open project →** buttons.
+- Excluded `.fsCardAiBtn` and `.fsCardAiClose` from the global golden button override in `resources/views/layouts/app.blade.php`.
