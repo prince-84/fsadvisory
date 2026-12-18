@@ -7589,3 +7589,6 @@ php artisan optimize:clear
 
 ## Part 230 — Listing Detail Page Contact-to-Footer Spacing & Divider Fix
 - Tightened `.contactSection` bottom padding (`68px 0 42px !important`, `min-height: 0`) and forced `border-top: none !important; padding-top: 48px !important;` on `.footer` in `resources/views/listings/detail.blade.php` to eliminate the gap and white line between the Contact form and Footer.
+
+## Part 231 — Watch Stories WhatsApp-Style Progress Fill & Auto-Advance
+- Updated `resources/views/partials/home-watch-stories.blade.php` with real-time `#BFA16A` golden progress bar fill (`hwModalProgressFill`) synced to `<video>` playback (`timeupdate` + `ended`), automatically advancing to the next story when a video completes (and closing after the last story).

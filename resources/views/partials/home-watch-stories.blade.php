@@ -231,14 +231,19 @@
         }
         .hwModalProgressBar {
             flex: 1;
-            height: 3px;
+            height: 3.5px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.28);
             cursor: pointer;
-            transition: background 0.2s ease;
+            overflow: hidden;
+            position: relative;
         }
-        .hwModalProgressBar.is-active {
+        .hwModalProgressFill {
+            width: 0%;
+            height: 100%;
             background: #BFA16A;
+            border-radius: 999px;
+            transition: width 0.12s linear;
         }
         .hwModalClose {
             position: fixed;
@@ -516,13 +521,40 @@
             var igBtn = document.getElementById('hwModalIgBtn');
             var progressRow = document.getElementById('hwModalProgressRow');
             var currentIdx = 0;
+            var fallbackTimer = null;
+            var activeFillEl = null;
+
+            function clearFallbackTimer() {
+                if (fallbackTimer) {
+                    clearInterval(fallbackTimer);
+                    fallbackTimer = null;
+                }
+            }
+
+            function advanceWatchStory() {
+                clearFallbackTimer();
+                if (currentIdx + 1 < stories.length) {
+                    openWatchStoryModal(currentIdx + 1);
+                } else {
+                    closeWatchStoryModal();
+                }
+            }
 
             function renderProgress() {
                 if (!progressRow) return;
                 progressRow.innerHTML = '';
+                activeFillEl = null;
                 stories.forEach(function (_, idx) {
                     var bar = document.createElement('div');
-                    bar.className = 'hwModalProgressBar' + (idx === currentIdx ? ' is-active' : '');
+                    bar.className = 'hwModalProgressBar';
+                    var fill = document.createElement('div');
+                    fill.className = 'hwModalProgressFill';
+                    if (idx < currentIdx) {
+                        fill.style.width = '100%';
+                    } else if (idx === currentIdx) {
+                        activeFillEl = fill;
+                    }
+                    bar.appendChild(fill);
                     bar.addEventListener('click', function () {
                         openWatchStoryModal(idx);
                     });
@@ -530,22 +562,45 @@
                 });
             }
 
+            function startFallbackProgress(durationMs) {
+                clearFallbackTimer();
+                var start = Date.now();
+                fallbackTimer = setInterval(function () {
+                    var pct = Math.min(100, ((Date.now() - start) / durationMs) * 100);
+                    if (activeFillEl) activeFillEl.style.width = pct + '%';
+                    if (pct >= 100) {
+                        advanceWatchStory();
+                    }
+                }, 100);
+            }
+
             window.openWatchStoryModal = function (idx) {
                 if (!modal || !stories.length) return;
+                clearFallbackTimer();
                 currentIdx = (idx + stories.length) % stories.length;
                 var item = stories[currentIdx];
 
+                renderProgress();
                 frameBox.innerHTML = '';
                 if (item.mediaType === 'video' && item.embedUrl) {
                     var vid = document.createElement('video');
                     vid.src = item.embedUrl;
                     vid.autoplay = true;
                     vid.muted = true;
-                    vid.loop = true;
+                    vid.loop = false;
                     vid.playsInline = true;
                     vid.controls = true;
                     vid.setAttribute('playsinline', '');
                     vid.setAttribute('autoplay', '');
+                    vid.addEventListener('timeupdate', function () {
+                        if (vid.duration && isFinite(vid.duration) && activeFillEl) {
+                            activeFillEl.style.width = Math.min(100, (vid.currentTime / vid.duration) * 100) + '%';
+                        }
+                    });
+                    vid.addEventListener('ended', function () {
+                        if (activeFillEl) activeFillEl.style.width = '100%';
+                        advanceWatchStory();
+                    });
                     frameBox.appendChild(vid);
                     vid.play().catch(function () {});
                 } else if (item.mediaType === 'youtube' && item.embedUrl) {
@@ -554,6 +609,7 @@
                     yFrame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
                     yFrame.setAttribute('allowfullscreen', 'true');
                     frameBox.appendChild(yFrame);
+                    startFallbackProgress(15000);
                 } else if (item.mediaType === 'instagram' && item.embedUrl) {
                     var iframe = document.createElement('iframe');
                     iframe.src = item.embedUrl;
@@ -565,12 +621,14 @@
                     var mask = document.createElement('div');
                     mask.className = 'hwIgBottomMask';
                     frameBox.appendChild(mask);
+                    startFallbackProgress(15000);
                 } else if (item.image) {
                     var img = document.createElement('img');
                     img.src = item.image;
                     img.alt = item.title || 'Story';
                     img.className = 'hwModalFallbackImg';
                     frameBox.appendChild(img);
+                    startFallbackProgress(7000);
                 }
 
                 if (captionEl) captionEl.textContent = item.title || '';
@@ -581,13 +639,13 @@
 
                 if (igBtn) igBtn.href = igProfileUrl || item.url || 'https://www.instagram.com/';
 
-                renderProgress();
                 modal.classList.add('is-open');
                 document.body.style.overflow = 'hidden';
             };
 
             window.closeWatchStoryModal = function () {
                 if (!modal) return;
+                clearFallbackTimer();
                 modal.classList.remove('is-open');
                 frameBox.innerHTML = '';
                 document.body.style.overflow = '';
