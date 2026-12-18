@@ -7623,3 +7623,7 @@ php artisan optimize:clear
 ## Part 240 — Esri Light Gray Map Tiles & Non-Overlapping Area Pills
 - Replaced CartoDB tile URL (which showed "API KEY REQUIRED") in `resources/views/partials/home-area-map.blade.php` with **Esri World Light Gray Base** (`server.arcgisonline.com/.../World_Light_Gray_Base`) matching the clean light map style without any API key.
 - Added exact coordinates for additional Karachi areas and collision-avoidance spacing so area pills don't overlap on the map (with interactive hover tooltips and click navigation on every area circle).
+
+## Part 241 — Increase Home Area Map Section Size & Zoom Proportion
+- Increased `home-area-map.blade.php` section height (`520px` desktop / `380px` mobile), padding, and heading/subtitle scale to match the page proportions.
+- Adjusted Leaflet zoom (`maxZoom: 12` preview / `13` fullscreen) and excluded far-northeast outlier coordinates from `fitBounds` while increasing horizontal pill spacing (`minLngGap: 0.085`) so Karachi areas fill the map cleanly without overlapping in the center.

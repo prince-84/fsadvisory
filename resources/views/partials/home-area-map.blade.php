@@ -88,16 +88,16 @@
     <style>
         .homeAreaMapSection {
             background: #ffffff;
-            padding: 58px 0 64px;
+            padding: 64px 0 72px;
             content-visibility: auto;
-            contain-intrinsic-size: auto 560px;
+            contain-intrinsic-size: auto 660px;
         }
         .homeAreaMapSection .hmHead {
-            margin-bottom: 24px;
+            margin-bottom: 26px;
         }
         .homeAreaMapSection h2.hmTitle {
             font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(28px, 3.2vw, 38px);
+            font-size: clamp(30px, 3.4vw, 42px);
             font-weight: 800;
             color: #111827 !important;
             margin: 0 0 8px 0;
@@ -109,16 +109,16 @@
             font-weight: 700;
         }
         .homeAreaMapSection .hmSub {
-            font-size: 14.5px;
+            font-size: 15.5px;
             color: #4b5563;
             margin: 0;
             line-height: 1.55;
-            max-width: 520px;
+            max-width: 620px;
         }
         .homeAreaMapSection .hmMapShell {
             position: relative;
             width: 100%;
-            height: 430px;
+            height: 520px;
             border-radius: 18px;
             overflow: hidden;
             background: #eaecef;
@@ -250,10 +250,10 @@
 
         @media (max-width: 640px) {
             .homeAreaMapSection {
-                padding: 40px 0 44px;
+                padding: 44px 0 48px;
             }
             .homeAreaMapSection .hmMapShell {
-                height: 340px;
+                height: 380px;
                 border-radius: 14px;
             }
             .homeAreaMapSection .hmAreaPill,
@@ -331,8 +331,8 @@
                 var L = window.L;
                 if (!L) return null;
                 var map = L.map(targetId, {
-                    center: [24.8607, 67.0650],
-                    zoom: 11,
+                    center: [24.8850, 67.0850],
+                    zoom: interactiveZoom ? 12 : 12,
                     scrollWheelZoom: interactiveZoom,
                     zoomControl: interactiveZoom,
                     attributionControl: true
@@ -345,10 +345,13 @@
 
                 var bounds = [];
                 var placedPills = [];
-                var minGapDeg = interactiveZoom ? 0.014 : 0.036;
+                var minLatGap = interactiveZoom ? 0.020 : 0.032;
+                var minLngGap = interactiveZoom ? 0.045 : 0.085;
 
                 areas.forEach(function (a) {
-                    bounds.push([a.lat, a.lng]);
+                    if (a.lng <= 67.25) {
+                        bounds.push([a.lat, a.lng]);
+                    }
 
                     var circle = L.circle([a.lat, a.lng], {
                         color: '#BFA16A',
@@ -356,7 +359,7 @@
                         opacity: 0.85,
                         fillColor: '#BFA16A',
                         fillOpacity: 0.28,
-                        radius: interactiveZoom ? 1100 : 1400
+                        radius: interactiveZoom ? 950 : 1200
                     }).addTo(map);
 
                     circle.on('click', function () {
@@ -365,7 +368,7 @@
                     circle.bindTooltip(a.name, { direction: 'top', sticky: true });
 
                     var tooClose = placedPills.some(function (p) {
-                        return Math.abs(p.lat - a.lat) < minGapDeg && Math.abs(p.lng - a.lng) < (minGapDeg * 1.4);
+                        return Math.abs(p.lat - a.lat) < minLatGap && Math.abs(p.lng - a.lng) < minLngGap;
                     });
 
                     if (!tooClose) {
@@ -380,7 +383,7 @@
                 });
 
                 if (bounds.length > 1) {
-                    map.fitBounds(bounds, { padding: [42, 42], maxZoom: interactiveZoom ? 12 : 11 });
+                    map.fitBounds(bounds, { padding: [30, 30], maxZoom: interactiveZoom ? 13 : 12 });
                 }
                 return map;
             }
