@@ -7762,3 +7762,7 @@ php artisan optimize:clear
 ## Part 269 — Global FS AI Quick Summary Button & Card-Proportional Typography
 - Extracted the **✦ AI** button & quick-summary panel into a shared reusable partial `resources/views/partials/project-card-ai.blade.php` with larger card-proportioned typography (`17.5px` title, `13.5px` lead, `13px` bullets, `13px` buttons) and dedicated mobile (`<= 640px`) responsive sizing.
 - Included `partials.project-card-ai` across `partials/communities.blade.php` (Home), `partials/project-card-actions.blade.php` (Areas, Communities, Developers, Article, Dynamic pages), and `projects/index.blade.php` (with eager-loaded relations in `routes/web.php`).
+
+## Part 270 — Larger Font Sizes & Balanced Vertical Fill on FS AI Quick Summary Card
+- Increased `.fsCardAiPanel` typography (`20px` title, `14.5px` lead, `14px` bullets with `11px` gap, `12.5px` disclaimer, `13.5px` action buttons) and overview excerpt length (`185` chars) in `resources/views/partials/project-card-ai.blade.php`.
+- Distributed `.fsCardAiBody` vertically (`flex-direction: column; justify-content: space-between`) so there is no awkward blank gap at the bottom of the card on desktop or mobile.

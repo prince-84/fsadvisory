@@ -43,7 +43,7 @@
     if ($__aiAbout === '' && $__aiP) {
         $__aiAbout = trim((string) ($__aiP->headline ?? ''));
     }
-    $__aiAboutShort = $__aiAbout !== '' ? \Illuminate\Support\Str::limit($__aiAbout, 130) : '';
+    $__aiAboutShort = $__aiAbout !== '' ? \Illuminate\Support\Str::limit($__aiAbout, 185) : '';
 @endphp
 
 @if($__aiP)
@@ -147,8 +147,8 @@ button.fsCardAiBtn:hover {
 .fsCardAiBrand {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-size: 13.5px;
+    gap: 8px;
+    font-size: 14.5px;
     color: #64748b;
 }
 .fsCardAiBrand strong {
@@ -156,25 +156,25 @@ button.fsCardAiBtn:hover {
     font-weight: 800;
 }
 .fsCardAiSpark {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: #BFA16A;
     color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 14px;
 }
 button.fsCardAiClose {
-    width: 30px !important;
-    height: 30px !important;
+    width: 32px !important;
+    height: 32px !important;
     border-radius: 50% !important;
     background: #f1f5f9 !important;
     background-color: #f1f5f9 !important;
     color: #334155 !important;
     border: none !important;
-    font-size: 18px !important;
+    font-size: 19px !important;
     line-height: 1 !important;
     padding: 0 !important;
     display: inline-flex !important;
@@ -189,48 +189,53 @@ button.fsCardAiClose:hover {
 }
 .fsCardAiBody {
     flex: 1;
-    padding: 12px 0 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px 0 12px;
     overflow-y: auto;
 }
 .fsCardAiTitle {
-    font-size: 17.5px;
+    font-size: 20px;
     font-weight: 800;
     color: #111827;
     margin: 0 0 6px 0;
-    line-height: 1.3;
+    line-height: 1.28;
 }
 .fsCardAiLead {
-    font-size: 13.5px;
+    font-size: 14.5px;
     color: #475569;
-    margin: 0 0 12px 0;
+    margin: 0 0 14px 0;
     line-height: 1.48;
 }
 .fsCardAiList {
     list-style: none;
     padding: 0;
-    margin: 0 0 12px 0;
+    margin: 0 0 14px 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 11px;
+    flex: 1;
 }
 .fsCardAiList li {
     display: flex;
     align-items: flex-start;
-    gap: 8px;
-    font-size: 13px;
+    gap: 9px;
+    font-size: 14px;
     color: #1f2937;
-    line-height: 1.45;
+    line-height: 1.48;
 }
 .fsCardAiIco {
     color: #BFA16A;
-    font-size: 9px;
-    margin-top: 5px;
+    font-size: 10px;
+    margin-top: 6px;
     flex-shrink: 0;
 }
 .fsCardAiNote {
-    font-size: 11.5px;
+    font-size: 12.5px;
     color: #64748b;
-    margin: 0;
+    margin: auto 0 0 0;
+    padding-top: 6px;
 }
 .fsCardAiActions {
     display: flex;
@@ -244,9 +249,9 @@ button.fsCardAiClose:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 12px;
+    padding: 11px 14px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 700;
     text-decoration: none !important;
     white-space: nowrap;
@@ -281,23 +286,23 @@ button.fsCardAiClose:hover {
         padding: 14px 15px;
     }
     .fsCardAiTitle {
-        font-size: 16px;
+        font-size: 17.5px;
     }
     .fsCardAiLead {
-        font-size: 12.5px;
-        margin-bottom: 9px;
+        font-size: 13.5px;
+        margin-bottom: 10px;
     }
     .fsCardAiList {
-        gap: 6px;
+        gap: 8px;
         margin-bottom: 10px;
     }
     .fsCardAiList li {
-        font-size: 12.5px;
+        font-size: 13px;
     }
     .fsCardAiActionWa,
     .fsCardAiActionOpen {
         padding: 9px 10px;
-        font-size: 12px;
+        font-size: 12.5px;
     }
 }
 </style>
