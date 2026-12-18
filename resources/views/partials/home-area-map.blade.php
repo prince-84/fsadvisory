@@ -17,6 +17,7 @@
     // Known Karachi / Pakistan area coordinates
     $knownCoords = [
         'clifton'                => [24.8138, 67.0299],
+        'do talwar'              => [24.8285, 67.0345],
         'dha phase 8'            => [24.7775, 67.0640],
         'dha phase 7'            => [24.8035, 67.0665],
         'dha phase 6'            => [24.7980, 67.0530],
@@ -26,15 +27,22 @@
         'gulshan-e-iqbal'        => [24.9204, 67.0942],
         'gulistan-e-johar'       => [24.9180, 67.1310],
         'scheme 33'              => [24.9620, 67.1450],
+        'gulzar-e-hijri'         => [24.9495, 67.1380],
         'north nazimabad'        => [24.9372, 67.0422],
+        'naya nazimabad'         => [24.9690, 66.9985],
+        'northern bypass'        => [25.0080, 67.0850],
         'bahria town karachi'    => [25.0365, 67.3145],
         'pechs'                  => [24.8719, 67.0598],
         'i.i. chundrigar road'   => [24.8495, 67.0075],
+        'm.a. jinnah road'       => [24.8595, 67.0185],
         'sultanabad'             => [24.8408, 67.0128],
         'main university road'   => [24.9120, 67.0990],
         'korangi creek road'     => [24.8165, 67.1155],
         'pidc karachi'           => [24.8442, 67.0265],
         'main super highway'     => [24.9720, 67.1680],
+        'jinnah international airport' => [24.9065, 67.1608],
+        'main jinnah avenue'     => [24.9090, 67.1850],
+        'memon goth'             => [24.9310, 67.2240],
         'shahrah-e-faisal'       => [24.8675, 67.0750],
         'nazimabad'              => [24.9125, 67.0315],
         'tariq road'             => [24.8712, 67.0565],
@@ -330,35 +338,49 @@
                     attributionControl: true
                 });
 
-                L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
-                    subdomains: 'abcd',
-                    maxZoom: 18,
-                    attribution: '&copy; OpenStreetMap &copy; CARTO'
+                L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                    maxZoom: 16,
+                    attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
                 }).addTo(map);
 
                 var bounds = [];
+                var placedPills = [];
+                var minGapDeg = interactiveZoom ? 0.014 : 0.036;
+
                 areas.forEach(function (a) {
                     bounds.push([a.lat, a.lng]);
 
-                    L.circle([a.lat, a.lng], {
+                    var circle = L.circle([a.lat, a.lng], {
                         color: '#BFA16A',
                         weight: 1.5,
-                        opacity: 0.75,
+                        opacity: 0.85,
                         fillColor: '#BFA16A',
-                        fillOpacity: 0.24,
-                        radius: 1350
+                        fillOpacity: 0.28,
+                        radius: interactiveZoom ? 1100 : 1400
                     }).addTo(map);
 
-                    var icon = L.divIcon({
-                        className: 'hmAreaMarker',
-                        iconSize: [0, 0],
-                        html: '<a href="' + a.url + '" class="hmAreaPill">' + a.name + '</a>'
+                    circle.on('click', function () {
+                        window.location.href = a.url;
                     });
-                    L.marker([a.lat, a.lng], { icon: icon }).addTo(map);
+                    circle.bindTooltip(a.name, { direction: 'top', sticky: true });
+
+                    var tooClose = placedPills.some(function (p) {
+                        return Math.abs(p.lat - a.lat) < minGapDeg && Math.abs(p.lng - a.lng) < (minGapDeg * 1.4);
+                    });
+
+                    if (!tooClose) {
+                        placedPills.push(a);
+                        var icon = L.divIcon({
+                            className: 'hmAreaMarker',
+                            iconSize: [0, 0],
+                            html: '<a href="' + a.url + '" class="hmAreaPill">' + a.name + '</a>'
+                        });
+                        L.marker([a.lat, a.lng], { icon: icon }).addTo(map);
+                    }
                 });
 
                 if (bounds.length > 1) {
-                    map.fitBounds(bounds, { padding: [36, 36], maxZoom: 12 });
+                    map.fitBounds(bounds, { padding: [42, 42], maxZoom: interactiveZoom ? 12 : 11 });
                 }
                 return map;
             }
@@ -420,3 +442,4 @@
     </script>
 </section>
 @endif
+

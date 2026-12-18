@@ -7619,3 +7619,7 @@ php artisan optimize:clear
 
 ## Part 239 — Stop Auto-Advancing Progress Bar When Instagram Embed Is Paused
 - Removed the blind 15-second `startFallbackProgress` timer on `instagram` and `youtube` iframe embeds in `resources/views/partials/home-watch-stories.blade.php` so paused Instagram embeds no longer advance automatically; real-time play/pause progress sync and auto-advance apply to uploaded `.mp4`/`.webm` `<video>` stories.
+
+## Part 240 — Esri Light Gray Map Tiles & Non-Overlapping Area Pills
+- Replaced CartoDB tile URL (which showed "API KEY REQUIRED") in `resources/views/partials/home-area-map.blade.php` with **Esri World Light Gray Base** (`server.arcgisonline.com/.../World_Light_Gray_Base`) matching the clean light map style without any API key.
+- Added exact coordinates for additional Karachi areas and collision-avoidance spacing so area pills don't overlap on the map (with interactive hover tooltips and click navigation on every area circle).
