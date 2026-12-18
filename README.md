@@ -7685,3 +7685,7 @@ php artisan optimize:clear
 
 ## Part 252 — Show Area Name Pill on Every Circle in Home Area Map
 - Removed the `if (!tooClose)` pill-hiding skip in `resources/views/partials/home-area-map.blade.php` and replaced it with compact pill sizing (`10.5px`) + staggered pixel offsets so every community circle displays its area name label.
+
+## Part 253 — Fix Black Pill Z-Index, Dot Overlap & Zoom Threshold on /map
+- Set explicit `z-index` layering (`is-selected: 30`, black pills: `15`, collapsed dots: `4`) in `resources/views/map/index.blade.php` so collapsed dots never render on top of black project labels, and lowered `forceDots` threshold to `zoom < 10.0` so black pills stay visible across Karachi zoom levels.
+- Increased community spiral spread radius in `MapController.php` (`0.0045`–`0.017`) so projects in the same area spread cleanly without clustering.

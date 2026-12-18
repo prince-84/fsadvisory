@@ -249,9 +249,9 @@ class MapController extends Controller
             }
         }
 
-        // Small deterministic spiral offset so projects in the same community don't stack on top of each other
+        // Deterministic spiral offset so projects in the same community spread cleanly across the area
         $angle = ($idx * 137.5) * (M_PI / 180);
-        $radius = 0.0022 + (($idx % 5) * 0.0011);
+        $radius = 0.0045 + (($idx % 6) * 0.0025);
 
         return [
             round($base[0] + sin($angle) * $radius, 6),

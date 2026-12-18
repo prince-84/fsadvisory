@@ -177,6 +177,13 @@
     .fsMapPinWrap {
         cursor: pointer;
         user-select: none;
+        z-index: 15;
+    }
+    .fsMapPinWrap.is-dot-only {
+        z-index: 4;
+    }
+    .fsMapPinWrap.is-selected {
+        z-index: 30;
     }
     .fsMapPinPill {
         display: inline-flex;
@@ -718,7 +725,7 @@
 
     function updatePinCollisionState() {
         var zoom = map.getZoom();
-        var forceDots = zoom < 11.2;
+        var forceDots = zoom < 10.0;
         var placedBoxes = [];
 
         projectMarkers.forEach(function (entry) {
@@ -731,7 +738,7 @@
             el.classList.remove('is-dot-only');
             var rect = el.getBoundingClientRect();
             var collides = placedBoxes.some(function (b) {
-                return !(rect.right < b.left - 4 || rect.left > b.right + 4 || rect.bottom < b.top - 4 || rect.top > b.bottom + 4);
+                return !(rect.right < b.left - 8 || rect.left > b.right + 8 || rect.bottom < b.top - 6 || rect.top > b.bottom + 6);
             });
 
             if (collides && entry.item.id !== selectedItemId) {
