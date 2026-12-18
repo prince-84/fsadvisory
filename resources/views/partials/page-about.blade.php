@@ -371,7 +371,7 @@
 
         @php
             $createdAtSource = $page?->created_at ?? $projectObj?->created_at;
-            $updatedAtSource = collect([$page?->updated_at, $projectObj?->updated_at])->filter()->max();
+            $updatedAtSource = $page?->updated_at ?? $projectObj?->updated_at;
             $createdDateLabel = $createdAtSource ? \Carbon\Carbon::parse($createdAtSource)->format('d M Y') : now()->format('d M Y');
             $updatedDateLabel = $updatedAtSource ? \Carbon\Carbon::parse($updatedAtSource)->format('d M Y') : now()->format('d M Y');
             $trustWaMsg = "Hello FS Advisory, I need advice regarding {$projectTitle}. " . url()->current();

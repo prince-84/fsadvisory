@@ -7716,3 +7716,12 @@ php artisan optimize:clear
 
 ## Part 260 — Fullscreen Wrapper & Bottom "Exit full screen" Toggle on /map
 - Updated `resources/views/map/index.blade.php` so `#fsMapFullscreenWrap` (filters + map + bottom bar) enters fullscreen together and `#btnMapFullscreen` switches between `⛶ Full screen` and `✕ Exit full screen` on `fullscreenchange`, matching the `homes.me/map` layout.
+
+## Part 259 — Remove MapLibre Attribution Watermark on /map
+- Set `attributionControl: false` on `maplibregl.Map` and hid `.maplibregl-ctrl-attrib` in `resources/views/map/index.blade.php` so the bottom-right MapLibre/OpenFreeMap attribution bar is removed.
+
+## Part 260 — Fullscreen Wrapper & Bottom "Exit full screen" Toggle on /map
+- Updated `resources/views/map/index.blade.php` so `#fsMapFullscreenWrap` (filters + map + bottom bar) enters fullscreen together and `#btnMapFullscreen` switches between `⛶ Full screen` and `✕ Exit full screen` on `fullscreenchange`, matching the `homes.me/map` layout.
+
+## Part 261 — Use Per-Page `pages.updated_at` for Last Checked Date
+- Updated `resources/views/partials/page-about.blade.php` to read `$updatedAtSource = $page?->updated_at ?? $projectObj?->updated_at;` instead of taking `max()` with `projects.updated_at` (which had been touched across all rows by schema/bulk operations), so every project detail page displays its true individual CMS update date.
