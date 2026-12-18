@@ -509,8 +509,6 @@
                 <button type="button" class="fsMapCatBtn is-active" data-cat="all" onclick="setCategoryFilter('all', this)">All</button>
                 <button type="button" class="fsMapCatBtn" data-cat="off_plan" onclick="setCategoryFilter('off_plan', this)">Off Plan Projects</button>
                 <button type="button" class="fsMapCatBtn" data-cat="commercial" onclick="setCategoryFilter('commercial', this)">Commercial</button>
-                <button type="button" class="fsMapCatBtn" data-cat="plots" onclick="setCategoryFilter('plots', this)">Plots</button>
-                <button type="button" class="fsMapCatBtn" data-cat="listings" onclick="setCategoryFilter('listings', this)">Listings</button>
 
                 <!-- Beds -->
                 <select id="filterBeds" class="fsMapSelect" aria-label="Filter by Bedrooms" onchange="applyMapFilters()">

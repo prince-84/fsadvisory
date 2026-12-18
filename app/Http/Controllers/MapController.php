@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Community;
-use App\Models\Listing;
-use App\Models\Plot;
 use App\Models\Project;
 use Illuminate\View\View;
 
@@ -17,24 +15,6 @@ class MapController extends Controller
                 $q->whereNull('status')->orWhere('status', '!=', 'draft');
             })
             ->with(['page.sections', 'community.city', 'developerRel'])
-            ->orderBy('order', 'asc')
-            ->orderBy('id', 'asc')
-            ->get();
-
-        $listings = Listing::where('is_active', true)
-            ->where(function ($q) {
-                $q->whereNull('status')->orWhere('status', '!=', 'draft');
-            })
-            ->with(['page.sections', 'community.city'])
-            ->orderBy('order', 'asc')
-            ->orderBy('id', 'asc')
-            ->get();
-
-        $plots = Plot::where('is_active', true)
-            ->where(function ($q) {
-                $q->whereNull('status')->orWhere('status', '!=', 'draft');
-            })
-            ->with(['page.sections', 'community.city'])
             ->orderBy('order', 'asc')
             ->orderBy('id', 'asc')
             ->get();
@@ -79,9 +59,6 @@ class MapController extends Controller
             if ($p->show_in_commercial) {
                 $cats[] = 'commercial';
             }
-            if (strcasecmp((string) $p->category, 'Plots') === 0) {
-                $cats[] = 'plots';
-            }
             if (empty($cats)) {
                 $cats[] = 'off_plan';
             }
@@ -107,83 +84,6 @@ class MapController extends Controller
                 'lat'            => $lat,
                 'lng'            => $lng,
                 'whatsapp_url'   => $this->buildWhatsappUrl($p->title, $p->url),
-            ];
-        }
-
-        foreach ($listings as $lIdx => $l) {
-            $specs = $l->card_specs ?? [];
-            $areaName = $l->community?->name ?? ($specs['area'] ?? trim((string) $l->location));
-            $cityName = $l->community?->city?->name ?? ($specs['city'] ?? 'Karachi');
-            $hasManualCoords = ($l->latitude !== null && $l->longitude !== null && ((float) $l->latitude != 0.0 || (float) $l->longitude != 0.0));
-            if ($hasManualCoords) {
-                $lat = (float) $l->latitude;
-                $lng = (float) $l->longitude;
-            } else {
-                [$lat, $lng] = $this->resolveFallbackCoords($areaName, (string) $l->location, $cityName, 200 + $lIdx);
-            }
-
-            $rawPrice = $l->price ?: ($specs['price'] ?? null);
-            $rawBeds = $specs['bedrooms'] ?? null;
-            $priceInfo = $this->parsePrice($rawPrice);
-
-            $mapItems[] = [
-                'id'             => 'listing-' . $l->id,
-                'source_type'    => 'listing',
-                'title'          => $l->title,
-                'slug'           => $l->slug,
-                'url'            => $l->url,
-                'image'          => $l->image_url ?: asset('images/hero/slide-1.webp'),
-                'price_label'    => $priceInfo['label'],
-                'price_pkr'      => $priceInfo['pkr'],
-                'price_tier'     => $priceInfo['tier'],
-                'categories'     => ['listings'],
-                'beds'           => $this->parseBeds($rawBeds),
-                'beds_label'     => $rawBeds ?: null,
-                'handover_year'  => null,
-                'handover_label' => null,
-                'area'           => $areaName,
-                'city'           => $cityName,
-                'developer'      => '',
-                'lat'            => $lat,
-                'lng'            => $lng,
-                'whatsapp_url'   => $this->buildWhatsappUrl($l->title, $l->url),
-            ];
-        }
-
-        foreach ($plots as $plIdx => $pl) {
-            $areaName = $pl->community?->name ?? trim((string) $pl->location);
-            $cityName = $pl->community?->city?->name ?? 'Karachi';
-            $hasManualCoords = ($pl->latitude !== null && $pl->longitude !== null && ((float) $pl->latitude != 0.0 || (float) $pl->longitude != 0.0));
-            if ($hasManualCoords) {
-                $lat = (float) $pl->latitude;
-                $lng = (float) $pl->longitude;
-            } else {
-                [$lat, $lng] = $this->resolveFallbackCoords($areaName, (string) $pl->location, $cityName, 400 + $plIdx);
-            }
-
-            $priceInfo = $this->parsePrice($pl->price);
-
-            $mapItems[] = [
-                'id'             => 'plot-' . $pl->id,
-                'source_type'    => 'plot',
-                'title'          => $pl->title,
-                'slug'           => $pl->slug,
-                'url'            => $pl->url,
-                'image'          => $pl->image_url ?: asset('images/hero/slide-1.webp'),
-                'price_label'    => $priceInfo['label'],
-                'price_pkr'      => $priceInfo['pkr'],
-                'price_tier'     => $priceInfo['tier'],
-                'categories'     => ['plots'],
-                'beds'           => [],
-                'beds_label'     => null,
-                'handover_year'  => null,
-                'handover_label' => null,
-                'area'           => $areaName,
-                'city'           => $cityName,
-                'developer'      => '',
-                'lat'            => $lat,
-                'lng'            => $lng,
-                'whatsapp_url'   => $this->buildWhatsappUrl($pl->title, $pl->url),
             ];
         }
 

@@ -7676,3 +7676,6 @@ php artisan optimize:clear
 ## Part 249 — Project Detail Page Created/Updated Trust Card After Short Content
 - Added `.fsProjectTrustCard` below short content in `resources/views/partials/page-about.blade.php` (exclusively for project detail pages `$isProjectPage`).
 - Displays dynamic **Page Created** (`created_at` formatted as `M Y`), **Last Checked** (latest `updated_at` formatted as `d M Y`), **Maintenance Charges** (`Call Us` `tel:` link), and **Free advice on WhatsApp +92 332 2495575** with `#111827` + `#BFA16A` theme styling, icons, and responsive mobile layout (`<= 768px`).
+
+## Part 250 — Show Only Projects on /map (Remove Listings & Plots from Map & Filters)
+- Removed `Listing` and `Plot` queries/items from `MapController.php` and removed the `Plots` and `Listings` filter buttons from `resources/views/map/index.blade.php` so `/map` displays only Project detail pages.
