@@ -519,6 +519,17 @@
         .fsLocRow { grid-template-columns: 1fr; gap: 24px; }
         .fsMoreListingsGrid { grid-template-columns: 1fr; }
     }
+
+    /* Tighten Contact-to-Footer gap and remove thin divider line */
+    .contactSection {
+        padding: 68px 0 42px !important;
+        min-height: 0 !important;
+    }
+    footer.footer,
+    .footer {
+        border-top: none !important;
+        padding-top: 48px !important;
+    }
 </style>
 
 {{-- 1. Hero Section --}}

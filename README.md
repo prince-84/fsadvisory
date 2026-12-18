@@ -7586,3 +7586,6 @@ php artisan optimize:clear
 
 ## Part 229 — Listing Detail Page More Properties Auto-Include New Listings
 - Updated `resources/views/listings/detail.blade.php` so `More Properties` excludes `unselected_ids` and current `$listing->id`, while automatically including any newly created active listings even if the page was saved before those listings existed.
+
+## Part 230 — Listing Detail Page Contact-to-Footer Spacing & Divider Fix
+- Tightened `.contactSection` bottom padding (`68px 0 42px !important`, `min-height: 0`) and forced `border-top: none !important; padding-top: 48px !important;` on `.footer` in `resources/views/listings/detail.blade.php` to eliminate the gap and white line between the Contact form and Footer.
