@@ -927,10 +927,6 @@
     <div class="fsMapLegendBar">
         <div class="fsMapLegendInner">
             <div class="fsMapActionsBar">
-                <button type="button" class="fsMapBottomBtn" id="btnMapInfo" onclick="toggleMapInfoBox(this)" title="Map info">i</button>
-                <button type="button" class="fsMapBottomBtn" id="btnTransitLines" onclick="toggleTransitLines(this)">Main Roads</button>
-                <button type="button" class="fsMapBottomBtn" id="btnCarsAnim" onclick="toggleTrafficCars(this)">Cars</button>
-                <button type="button" class="fsMapBottomBtn is-active" id="btnShadows" onclick="toggleShadows(this)">Shadows</button>
                 <button type="button" class="fsMapBottomBtn" onclick="resetMapView()">Reset view</button>
                 <button type="button" class="fsMapFullscreenBtn" onclick="toggleMapFullscreen()">&#x26F6; Full screen</button>
             </div>

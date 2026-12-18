@@ -7707,3 +7707,6 @@ php artisan optimize:clear
 
 ## Part 257 — Remove Bottom Price Legend Pills from /map
 - Removed the 4 price legend pills (`Green`, `Orange`, `Red`, `Grey`) from the bottom bar of `resources/views/map/index.blade.php` and right-aligned `.fsMapActionsBar` (`i`, `Main Roads`, `Cars`, `Shadows`, `Reset view`, `Full screen`) to match `homes.me/map`.
+
+## Part 258 — Keep Only Reset View & Full Screen in /map Bottom Bar
+- Removed `i`, `Main Roads`, `Cars`, and `Shadows` buttons from `.fsMapActionsBar` in `resources/views/map/index.blade.php` so only **Reset view** and **Full screen** remain below the map.
