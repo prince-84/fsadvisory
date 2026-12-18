@@ -7630,3 +7630,13 @@ php artisan optimize:clear
 
 ## Part 242 — Remove Leaflet Attribution Watermark on Home Area Map
 - Set `attributionControl: false` and hid `.leaflet-control-attribution` in `resources/views/partials/home-area-map.blade.php` so the bottom-right `Leaflet | Tiles © Esri` watermark no longer displays on the map preview or fullscreen modal.
+
+## Part 241 — Increase Home Area Map Section Size & Zoom Proportion
+- Increased `home-area-map.blade.php` section height (`520px` desktop / `380px` mobile), padding, and heading/subtitle scale to match the page proportions.
+- Adjusted Leaflet zoom (`maxZoom: 12` preview / `13` fullscreen) and excluded far-northeast outlier coordinates from `fitBounds` while increasing horizontal pill spacing (`minLngGap: 0.085`) so Karachi areas fill the map cleanly without overlapping in the center.
+
+## Part 242 — Remove Leaflet Attribution Watermark on Home Area Map
+- Set `attributionControl: false` and hid `.leaflet-control-attribution` in `resources/views/partials/home-area-map.blade.php` so the bottom-right `Leaflet | Tiles © Esri` watermark no longer displays on the map preview or fullscreen modal.
+
+## Part 243 — Mobile Font & Card Padding Adjustment on Payment Plan Section
+- Added responsive mobile font sizes and card padding under `@media (max-width: 768px)` and `@media (max-width: 480px)` in `resources/views/partials/page-payment-plan.blade.php` (`.fsPaymentCardPercentage` scaled from `26px` down to `18.5px` / `17.5px`, plus compact label/note/subtitle/progress bar sizing) so payment breakdown values fit cleanly on mobile screens without awkward wrapping.

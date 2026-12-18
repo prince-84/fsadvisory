@@ -331,13 +331,24 @@
             display: block !important;
         }
         @media (max-width: 768px) {
-            .fsPaymentPlanCard { padding: 22px 20px 24px !important; }
-            .fsPaymentPlanTitle { font-size: 20px !important; }
-            .fsPaymentCardsGrid { grid-template-columns: 1fr !important; }
+            .fsPaymentPlanCard { padding: 18px 16px 20px !important; }
+            .fsPaymentPlanTitle { font-size: 19px !important; }
+            .fsPaymentPlanSubtitle { font-size: 13.5px !important; }
+            .fsPaymentProgressBar { height: 36px !important; margin-top: 16px !important; margin-bottom: 16px !important; }
+            .fsPaymentProgressSegment { font-size: 12.5px !important; min-width: 36px !important; }
+            .fsPaymentCardsGrid { grid-template-columns: 1fr !important; gap: 12px !important; margin-bottom: 20px !important; }
+            .fsPaymentCardItem { padding: 14px 16px !important; }
+            .fsPaymentCardDotHeader { gap: 8px !important; margin-bottom: 6px !important; }
+            .fsPaymentCardLabel { font-size: 13px !important; }
+            .fsPaymentCardPercentage { font-size: 18.5px !important; line-height: 1.25 !important; margin: 2px 0 4px 0 !important; }
+            .fsPaymentCardNote { font-size: 12.5px !important; }
             .fsPaymentSheetCard { width: 120px !important; height: 160px !important; }
             .fsLightboxNavBtn { width: 38px !important; height: 38px !important; }
             .fsLightboxPrev { left: 10px !important; }
             .fsLightboxNext { right: 10px !important; }
+        }
+        @media (max-width: 480px) {
+            .fsPaymentCardPercentage { font-size: 17.5px !important; }
         }
     </style>
         <div class="fsPaymentPlanCard">
