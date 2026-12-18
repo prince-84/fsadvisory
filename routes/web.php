@@ -396,7 +396,7 @@ Route::get('/projects', function () {
         ->whereDoesntHave('page', function($q) {
             $q->where('status', 'draft')->orWhere('is_published', false);
         })
-        ->with('page')
+        ->with(['page.sections', 'community.city', 'developerRel'])
         ->orderBy('order', 'asc')
         ->get();
 

@@ -7750,3 +7750,15 @@ php artisan optimize:clear
 - Added a golden **✦ AI** button (`.fsCardAiBtn`) above the WhatsApp button on every project card in `resources/views/partials/communities.blade.php` with eager-loaded CMS relations (`page.sections`, `community.city`, `developerRel`).
 - Clicking **✦ AI** opens `.fsCardAiPanel` inside the card showing real CMS-fetched Price, Units/Beds, Handover, Payment Plan, Developer, Overview excerpt, **Get prices** (WhatsApp), and **Open project →** buttons.
 - Excluded `.fsCardAiBtn` and `.fsCardAiClose` from the global golden button override in `resources/views/layouts/app.blade.php`.
+
+## Part 267 — Temporarily Hide Animated Cars on /map (Code Preserved)
+- Commented out `startAnimatedCars()` inside `map.on('load')` in `resources/views/map/index.blade.php` so cars are hidden on the map for now while keeping all routes, sprite generator, and animation code preserved for future refinement.
+
+## Part 268 — FS AI Quick Summary Button & CMS Data Panel on Home Project Cards
+- Added a golden **✦ AI** button (`.fsCardAiBtn`) above the WhatsApp button on every project card in `resources/views/partials/communities.blade.php` with eager-loaded CMS relations (`page.sections`, `community.city`, `developerRel`).
+- Clicking **✦ AI** opens `.fsCardAiPanel` inside the card showing real CMS-fetched Price, Units/Beds, Handover, Payment Plan, Developer, Overview excerpt, **Get prices** (WhatsApp), and **Open project →** buttons.
+- Excluded `.fsCardAiBtn` and `.fsCardAiClose` from the global golden button override in `resources/views/layouts/app.blade.php`.
+
+## Part 269 — Global FS AI Quick Summary Button & Card-Proportional Typography
+- Extracted the **✦ AI** button & quick-summary panel into a shared reusable partial `resources/views/partials/project-card-ai.blade.php` with larger card-proportioned typography (`17.5px` title, `13.5px` lead, `13px` bullets, `13px` buttons) and dedicated mobile (`<= 640px`) responsive sizing.
+- Included `partials.project-card-ai` across `partials/communities.blade.php` (Home), `partials/project-card-actions.blade.php` (Areas, Communities, Developers, Article, Dynamic pages), and `projects/index.blade.php` (with eager-loaded relations in `routes/web.php`).

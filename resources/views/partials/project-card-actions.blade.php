@@ -9,6 +9,7 @@
     <a href="{{ $href }}" class="cardBookBtn" onclick="event.stopPropagation()">Details</a>
     <a href="{{ $__wa }}" target="_blank" rel="noopener" class="cardBookBtn cardWaBtn" onclick="event.stopPropagation()">WhatsApp</a>
 </div>
+@include('partials.project-card-ai', ['aiProj' => $__p, 'aiHref' => $href, 'aiWa' => $__wa])
 @once
 <style>
 .cardCustom { position: relative; }

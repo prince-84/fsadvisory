@@ -547,6 +547,7 @@
                             <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="cardBookBtn cardWaBtn" onclick="event.stopPropagation()">WhatsApp</a>
                         </div>
                     </div>
+                    @include('partials.project-card-ai', ['aiProj' => $item, 'aiHref' => $targetUrl, 'aiWa' => $waUrl])
                 </div>
             @empty
                 <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: #94a3b8;">
