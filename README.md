@@ -7729,3 +7729,6 @@ php artisan optimize:clear
 ## Part 262 — Blog Main Page (/blogs) CMS Management (General, Hero, FAQ & SEO)
 - Created migration `2026_12_18_000002_seed_blogs_main_page_in_cms.php` seeding `blogs` in `pages` with `hero` and `faq` `page_sections` so **Manage > Pages** exposes General Settings, Hero Banner, Frequently Asked Questions, and SEO Metadata for `/blogs`.
 - Updated `/blogs` route in `routes/web.php` and `resources/views/blogs/index.blade.php` so any CRUD update to General, Hero, FAQ, or SEO in CMS immediately reflects on `/blogs`.
+
+## Part 263 — Replace Roman Urdu UI Messages on /map with English
+- Replaced Roman Urdu empty/filter toast and info text in `resources/views/map/index.blade.php` with clean English messages (`"No projects match the selected filters."`, `"No projects with map coordinates found."`).

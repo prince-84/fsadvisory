@@ -859,14 +859,14 @@
         <!-- Info Tooltip Box -->
         <div id="fsMapInfoBox" class="fsMapInfoBox">
             <strong>FS Advisory Pakistan Map</strong><br>
-            Pins color price ke hisaab se hain. Kisi bhi black project pin par click karke details aur WhatsApp option dekhen.
+            Pin colors indicate price ranges. Click any project pin to view details or chat on WhatsApp.
         </div>
 
         <div id="fsMapEmptyToast" class="fsMapEmptyToast">
             @if(count($mapItems) === 0)
-                Abhi kisi project ki Latitude/Longitude CMS mein add nahi hui.
+                No projects with map coordinates found.
             @else
-                Selected filters se koi project match nahi karta.
+                No projects match the selected filters.
             @endif
         </div>
 
@@ -1349,10 +1349,10 @@
 
         var toast = document.getElementById('fsMapEmptyToast');
         if (ALL_ITEMS.length === 0) {
-            toast.textContent = 'Abhi kisi project ki Latitude/Longitude CMS mein add nahi hui.';
+            toast.textContent = 'No projects with map coordinates found.';
             toast.classList.add('is-visible');
         } else if (filtered.length === 0) {
-            toast.textContent = 'Selected filters se koi project match nahi karta.';
+            toast.textContent = 'No projects match the selected filters.';
             toast.classList.add('is-visible');
         } else {
             toast.classList.remove('is-visible');
