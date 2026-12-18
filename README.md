@@ -7704,3 +7704,6 @@ php artisan optimize:clear
 
 ## Part 256 — Add Exit Full Screen Button Inside /map Fullscreen Mode
 - Added `.fsMapExitFsBtn` (`× Exit Full Screen`) inside `#fsMapStage` in `resources/views/map/index.blade.php` (shown via `.fsMapStage:fullscreen` CSS when fullscreen is active) and excluded it from the global golden button override in `resources/views/layouts/app.blade.php`.
+
+## Part 257 — Remove Bottom Price Legend Pills from /map
+- Removed the 4 price legend pills (`Green`, `Orange`, `Red`, `Grey`) from the bottom bar of `resources/views/map/index.blade.php` and right-aligned `.fsMapActionsBar` (`i`, `Main Roads`, `Cars`, `Shadows`, `Reset view`, `Full screen`) to match `homes.me/map`.

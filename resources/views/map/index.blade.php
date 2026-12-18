@@ -666,7 +666,7 @@
     .fsMapLegendInner {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-end;
         gap: 14px;
         flex-wrap: wrap;
     }
@@ -923,27 +923,9 @@
         </aside>
     </div>
 
-    <!-- Price Legend + Map Action Buttons Bar -->
+    <!-- Map Action Buttons Bar -->
     <div class="fsMapLegendBar">
         <div class="fsMapLegendInner">
-            <div class="fsMapLegendItems">
-                <button type="button" class="fsMapLegendBtn" data-tier="green" onclick="toggleLegendTier('green', this)">
-                    <span class="fsMapLegendDot" style="background:#22c55e;"></span>
-                    <span>Green = PKR 1.5 Crore tak</span>
-                </button>
-                <button type="button" class="fsMapLegendBtn" data-tier="orange" onclick="toggleLegendTier('orange', this)">
-                    <span class="fsMapLegendDot" style="background:#f59e0b;"></span>
-                    <span>Orange = 1.5 se 3 Crore</span>
-                </button>
-                <button type="button" class="fsMapLegendBtn" data-tier="red" onclick="toggleLegendTier('red', this)">
-                    <span class="fsMapLegendDot" style="background:#ef4444;"></span>
-                    <span>Red = 3 Crore se upar</span>
-                </button>
-                <button type="button" class="fsMapLegendBtn" data-tier="grey" onclick="toggleLegendTier('grey', this)">
-                    <span class="fsMapLegendDot" style="background:#94a3b8;"></span>
-                    <span>Grey = Price on request</span>
-                </button>
-            </div>
             <div class="fsMapActionsBar">
                 <button type="button" class="fsMapBottomBtn" id="btnMapInfo" onclick="toggleMapInfoBox(this)" title="Map info">i</button>
                 <button type="button" class="fsMapBottomBtn" id="btnTransitLines" onclick="toggleTransitLines(this)">Main Roads</button>
