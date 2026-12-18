@@ -7739,3 +7739,6 @@ php artisan optimize:clear
 ## Part 265 — Dark Night Mode Map Styling & Smooth Animated Cars on /map
 - Upgraded `applyAtmosphere('night')` in `resources/views/map/index.blade.php` to dynamically style MapLibre vector layers (`#141722` ground, `#0c1322` water, `#22283a`/`#2e354d` roads, `#2a2f44` & `#7c663e` golden-accented 3D buildings, `#94a3b8` labels) matching the `homes.me/map` 9:00 PM night mode while restoring original paints on Day/Sunset.
 - Added `startAnimatedCars()` running automatically at 60fps (`requestAnimationFrame`) along 10 Karachi road corridors with crisp white/gold glowing vehicle markers.
+
+## Part 266 — Zoom-Responsive Cars (Dots When Zoomed Out, Rotated Cars When Zoomed In)
+- Upgraded `startAnimatedCars()` in `resources/views/map/index.blade.php` with zoom-interpolated layers: glowing traffic dots (`fs-cars-dots` + `fs-cars-glow`) when zoomed out (`zoom < 14`), seamlessly transitioning into road-bearing-rotated SDF car shapes (`fs-cars-sprites`) when zoomed in (`zoom >= 13.5`).

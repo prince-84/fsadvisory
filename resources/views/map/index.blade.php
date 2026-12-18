@@ -1256,43 +1256,99 @@
     };
 
     var carRoutes = [
-        { from: [67.015, 24.850], to: [67.160, 24.906], speed: 0.0022, offset: 0.0 },
-        { from: [67.160, 24.906], to: [67.015, 24.850], speed: 0.0019, offset: 0.45 },
-        { from: [67.030, 24.814], to: [67.042, 24.937], speed: 0.0021, offset: 0.15 },
-        { from: [67.042, 24.937], to: [67.030, 24.814], speed: 0.0018, offset: 0.65 },
-        { from: [67.090, 24.908], to: [67.168, 24.972], speed: 0.0020, offset: 0.30 },
-        { from: [67.168, 24.972], to: [67.090, 24.908], speed: 0.0023, offset: 0.80 },
-        { from: [67.058, 24.798], to: [67.115, 24.835], speed: 0.0024, offset: 0.10 },
-        { from: [67.012, 24.868], to: [67.095, 24.920], speed: 0.0017, offset: 0.50 },
-        { from: [67.002, 24.935], to: [67.085, 25.005], speed: 0.0019, offset: 0.25 },
-        { from: [67.045, 24.842], to: [67.075, 24.867], speed: 0.0026, offset: 0.72 }
+        { from: [67.015, 24.850], to: [67.160, 24.906], speed: 0.0018, offset: 0.00, color: '#ffffff' },
+        { from: [67.015, 24.850], to: [67.160, 24.906], speed: 0.0015, offset: 0.35, color: '#BFA16A' },
+        { from: [67.160, 24.906], to: [67.015, 24.850], speed: 0.0019, offset: 0.18, color: '#e2e8f0' },
+        { from: [67.160, 24.906], to: [67.015, 24.850], speed: 0.0016, offset: 0.68, color: '#ef4444' },
+        { from: [67.030, 24.814], to: [67.042, 24.937], speed: 0.0020, offset: 0.12, color: '#ffffff' },
+        { from: [67.030, 24.814], to: [67.042, 24.937], speed: 0.0017, offset: 0.55, color: '#BFA16A' },
+        { from: [67.042, 24.937], to: [67.030, 24.814], speed: 0.0018, offset: 0.38, color: '#94a3b8' },
+        { from: [67.042, 24.937], to: [67.030, 24.814], speed: 0.0021, offset: 0.82, color: '#ffffff' },
+        { from: [67.090, 24.908], to: [67.168, 24.972], speed: 0.0019, offset: 0.25, color: '#BFA16A' },
+        { from: [67.168, 24.972], to: [67.090, 24.908], speed: 0.0022, offset: 0.75, color: '#ffffff' },
+        { from: [67.058, 24.798], to: [67.115, 24.835], speed: 0.0023, offset: 0.10, color: '#e2e8f0' },
+        { from: [67.115, 24.835], to: [67.058, 24.798], speed: 0.0020, offset: 0.60, color: '#BFA16A' },
+        { from: [67.012, 24.868], to: [67.095, 24.920], speed: 0.0017, offset: 0.50, color: '#ffffff' },
+        { from: [67.095, 24.920], to: [67.012, 24.868], speed: 0.0019, offset: 0.05, color: '#ef4444' },
+        { from: [67.002, 24.935], to: [67.085, 25.005], speed: 0.0018, offset: 0.28, color: '#BFA16A' },
+        { from: [67.045, 24.842], to: [67.075, 24.867], speed: 0.0024, offset: 0.72, color: '#ffffff' },
+        { from: [67.026, 24.810], to: [67.064, 24.777], speed: 0.0021, offset: 0.42, color: '#e2e8f0' },
+        { from: [67.064, 24.777], to: [67.026, 24.810], speed: 0.0019, offset: 0.90, color: '#BFA16A' }
     ];
 
+    function calcBearing(from, to) {
+        var dLng = (to[0] - from[0]) * Math.cos(((from[1] + to[1]) / 2) * Math.PI / 180);
+        var dLat = to[1] - from[1];
+        return (Math.atan2(dLng, dLat) * 180 / Math.PI + 360) % 360;
+    }
+
+    function registerCarSprite() {
+        if (map.hasImage('fs-car-sdf')) return;
+        var canvas = document.createElement('canvas');
+        canvas.width = 24;
+        canvas.height = 44;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(4, 3, 16, 38, 5) : ctx.fillRect(4, 3, 16, 38);
+        ctx.fill();
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(6, 11, 12, 8);
+        ctx.fillRect(6, 27, 12, 6);
+        var imgData = ctx.getImageData(0, 0, 24, 44);
+        map.addImage('fs-car-sdf', imgData, { sdf: true });
+    }
+
     function startAnimatedCars() {
+        carRoutes.forEach(function (r) {
+            r.bearing = calcBearing(r.from, r.to);
+        });
+        registerCarSprite();
+
         if (!map.getSource('fs-cars-source')) {
             map.addSource('fs-cars-source', {
                 type: 'geojson',
                 data: { type: 'FeatureCollection', features: [] }
             });
+            // Zoomed-out glowing dots
             map.addLayer({
                 id: 'fs-cars-glow',
                 type: 'circle',
                 source: 'fs-cars-source',
                 paint: {
-                    'circle-radius': 7,
-                    'circle-color': '#BFA16A',
-                    'circle-opacity': 0.35
+                    'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3, 13.5, 5],
+                    'circle-color': '#fde68a',
+                    'circle-opacity': ['interpolate', ['linear'], ['zoom'], 13.4, 0.38, 14.2, 0]
                 }
             });
             map.addLayer({
-                id: 'fs-cars-layer',
+                id: 'fs-cars-dots',
                 type: 'circle',
                 source: 'fs-cars-source',
                 paint: {
-                    'circle-radius': 3.8,
-                    'circle-color': '#ffffff',
-                    'circle-stroke-width': 1.8,
-                    'circle-stroke-color': '#111827'
+                    'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 1.8, 13.5, 2.8],
+                    'circle-color': '#fef08a',
+                    'circle-opacity': ['interpolate', ['linear'], ['zoom'], 13.4, 0.95, 14.2, 0]
+                }
+            });
+            // Zoomed-in rotated car shapes
+            map.addLayer({
+                id: 'fs-cars-sprites',
+                type: 'symbol',
+                source: 'fs-cars-source',
+                layout: {
+                    'icon-image': 'fs-car-sdf',
+                    'icon-size': ['interpolate', ['linear'], ['zoom'], 13.5, 0.38, 16, 0.78],
+                    'icon-rotate': ['get', 'bearing'],
+                    'icon-rotation-alignment': 'map',
+                    'icon-allow-overlap': true,
+                    'icon-ignore-placement': true
+                },
+                paint: {
+                    'icon-color': ['get', 'color'],
+                    'icon-halo-color': '#111827',
+                    'icon-halo-width': 1,
+                    'icon-opacity': ['interpolate', ['linear'], ['zoom'], 13.4, 0, 14.2, 0.96]
                 }
             });
         }
@@ -1302,7 +1358,11 @@
                 r.offset = (r.offset + r.speed) % 1;
                 var lng = r.from[0] + (r.to[0] - r.from[0]) * r.offset;
                 var lat = r.from[1] + (r.to[1] - r.from[1]) * r.offset;
-                return { type: 'Feature', geometry: { type: 'Point', coordinates: [lng, lat] } };
+                return {
+                    type: 'Feature',
+                    properties: { bearing: r.bearing, color: r.color },
+                    geometry: { type: 'Point', coordinates: [lng, lat] }
+                };
             });
             var src = map.getSource('fs-cars-source');
             if (src) src.setData({ type: 'FeatureCollection', features: feats });
