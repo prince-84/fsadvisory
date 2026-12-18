@@ -236,7 +236,7 @@
 
     <div class="hpWrap">
         <div class="hpHead">
-            <h2><span>Featured Developers in <em style="font-style: italic; color: #BFA16A !important;">Karachi</em></span></h2>
+            <h2 style="color: #111827 !important;"><span style="color: #111827 !important;">Featured Developers in <em style="font-style: italic; color: #BFA16A !important;">Karachi</em></span></h2>
             <p class="hpSub">Discover properties from Pakistan's most trusted and prestigious developers</p>
         </div>
 

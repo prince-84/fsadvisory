@@ -305,7 +305,7 @@
 
     <div class="container">
         <div class="hlHeaderCentered">
-            <h2 class="hlHeading"><span>Featured Properties in <em style="font-style: italic; color: #BFA16A !important;">Karachi</em></span></h2>
+            <h2 class="hlHeading" style="color: #111827 !important;"><span style="color: #111827 !important;">Featured Properties in <em style="font-style: italic; color: #BFA16A !important;">Karachi</em></span></h2>
         </div>
         <div class="hlTopRow">
             <div class="hlCatWrap">

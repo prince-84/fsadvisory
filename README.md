@@ -7602,3 +7602,6 @@ php artisan optimize:clear
 
 ## Part 234 — Single-Line Mobile Heading Parity for Developers & Properties
 - Updated mobile `h2` font-size (`clamp(15px, 4.3vw, 20px)`), `gap: 8px`, and `white-space: nowrap` in `resources/views/partials/home-partners.blade.php` and `resources/views/partials/home-listings.blade.php` so `Featured Developers in Karachi` and `Featured Properties in Karachi` match `Featured projects in Karachi` on one single line on mobile.
+
+## Part 235 — Inline Black Heading Color for Featured Developers & Properties
+- Added inline `style="color: #111827 !important;"` on the `<h2>` and `<span>` elements in `resources/views/partials/home-partners.blade.php` and `resources/views/partials/home-listings.blade.php` so `Featured Developers in` and `Featured Properties in` render in black on both desktop and mobile (matching `Featured projects in`), while *Karachi* stays `#BFA16A` golden.
