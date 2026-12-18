@@ -296,8 +296,69 @@
       }
       .devProjectsGrid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          grid-template-columns: repeat(3, 1fr);
           gap: 24px;
+      }
+      .city-card-hidden-desktop {
+          display: none !important;
+      }
+      .showMoreProjectsContainer {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin-top: 34px;
+          padding-bottom: 10px;
+      }
+      .showMoreCityMobileOnly {
+          display: none !important;
+      }
+      .showMoreProjectsBtn {
+          background: #BFA16A;
+          color: #ffffff;
+          font-family: inherit;
+          font-size: 14px;
+          font-weight: 700;
+          letter-spacing: 0.8px;
+          text-transform: uppercase;
+          padding: 13px 40px;
+          border-radius: 999px;
+          border: 1.5px solid #BFA16A;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          box-shadow: 0 4px 14px rgba(191, 161, 106, 0.3);
+          transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+      .showMoreProjectsBtn:hover {
+          background: #aa8d58;
+          border-color: #aa8d58;
+          transform: translateY(-2px);
+          box-shadow: 0 8px 22px rgba(191, 161, 106, 0.45);
+      }
+      .showMoreProjectsBtn:active {
+          transform: translateY(0);
+          box-shadow: 0 2px 8px rgba(191, 161, 106, 0.3);
+      }
+      .showMoreProjectsBtn .showMoreIcon {
+          transition: transform 0.3s ease;
+      }
+      .showMoreProjectsBtn:hover .showMoreIcon {
+          transform: translateY(2px);
+      }
+      @media (max-width: 1024px) {
+          .devProjectsGrid {
+              grid-template-columns: repeat(2, 1fr);
+          }
+      }
+      @media (max-width: 768px) {
+          .city-card-hidden-mobile {
+              display: none !important;
+          }
+          .showMoreCityMobileOnly {
+              display: flex !important;
+          }
       }
       @media (max-width: 640px) {
           .devProjectsGrid {
@@ -452,6 +513,16 @@
                                 <div class="saimaDynamicContent devContentArea" style="font-size: 15.5px; line-height: 1.62; color: #374151;">
                                     {!! $shortWithReadMore !!}
                                 </div>
+                                @if($cityComms->count() > 3)
+                                    <div class="showMoreProjectsContainer {{ $cityComms->count() <= 9 ? 'showMoreCityMobileOnly' : '' }}" id="showMoreCityCommsContainer">
+                                        <button type="button" id="showMoreCityCommsBtn" class="showMoreProjectsBtn" aria-label="Show More Communities">
+                                            <span>Show More</span>
+                                            <svg class="showMoreIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="6 9 12 15 18 9"></polyline>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
                             </div>
                         @endif
 
@@ -471,7 +542,7 @@
                                             $waMsg = "Hello FS Advisory, I am interested in {$comm->name}, {$city->name}. Please share details.\n{$commFullUrl}";
                                             $waUrl = 'https://wa.me/923322495575?text=' . rawurlencode($waMsg);
                                         @endphp
-                                        <div class="cardCustom" style="cursor: pointer;" onclick="window.location='{{ $commUrl }}'" role="link" tabindex="0" aria-label="{{ $comm->name }}">
+                                        <div class="cardCustom {{ $loop->index >= 9 ? 'city-card-hidden-desktop' : '' }} {{ $loop->index >= 3 ? 'city-card-hidden-mobile' : '' }}" style="cursor: pointer;" onclick="window.location='{{ $commUrl }}'" role="link" tabindex="0" aria-label="{{ $comm->name }}">
                                             {{-- Top badge tags (community status) --}}
                                             @php
                                                 $commStatus = $comm->status ?? '';
@@ -492,6 +563,16 @@
                                         </div>
                                     @endforeach
                                 </div>
+                                @if($cityComms->count() > 3)
+                                    <div class="showMoreProjectsContainer {{ $cityComms->count() <= 9 ? 'showMoreCityMobileOnly' : '' }}" id="showMoreCityCommsContainer">
+                                        <button type="button" id="showMoreCityCommsBtn" class="showMoreProjectsBtn" aria-label="Show More Communities">
+                                            <span>Show More</span>
+                                            <svg class="showMoreIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="6 9 12 15 18 9"></polyline>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
                             </div>
                         @endif
 
@@ -501,6 +582,16 @@
                                 <div class="saimaContentCol saimaDynamicContent saimaLongContentBody devContentArea" style="font-size: 15px; line-height: 1.55; color: #374151;">
                                     {!! $city->full_content !!}
                                 </div>
+                                @if($cityComms->count() > 3)
+                                    <div class="showMoreProjectsContainer {{ $cityComms->count() <= 9 ? 'showMoreCityMobileOnly' : '' }}" id="showMoreCityCommsContainer">
+                                        <button type="button" id="showMoreCityCommsBtn" class="showMoreProjectsBtn" aria-label="Show More Communities">
+                                            <span>Show More</span>
+                                            <svg class="showMoreIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                                <polyline points="6 9 12 15 18 9"></polyline>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                @endif
                             </div>
                         @endif
 
@@ -584,6 +675,38 @@
             tbl.parentNode.insertBefore(wrap, tbl);
             wrap.appendChild(tbl);
         });
+
+        (function () {
+            var showMoreBtn = document.getElementById('showMoreCityCommsBtn');
+            var container = document.getElementById('showMoreCityCommsContainer');
+            if (!showMoreBtn) return;
+
+            showMoreBtn.addEventListener('click', function () {
+                var isMobile = window.innerWidth <= 768;
+                var selector = isMobile
+                    ? '#communities .cardCustom.city-card-hidden-mobile'
+                    : '#communities .cardCustom.city-card-hidden-desktop';
+                var hiddenCards = Array.from(document.querySelectorAll(selector));
+
+                if (hiddenCards.length === 0) {
+                    if (container) container.style.setProperty('display', 'none', 'important');
+                    return;
+                }
+
+                var batchSize = isMobile ? 3 : 9;
+                hiddenCards.slice(0, batchSize).forEach(function (card) {
+                    card.classList.remove('city-card-hidden-mobile', 'city-card-hidden-desktop');
+                });
+
+                if (hiddenCards.length <= batchSize && container) {
+                    container.style.transition = 'opacity 0.3s ease';
+                    container.style.opacity = '0';
+                    setTimeout(function () {
+                        container.style.setProperty('display', 'none', 'important');
+                    }, 300);
+                }
+            });
+        })();
     </script>
     @include('partials.list-property-modal')
     @include('partials.mobile-sticky-bar')

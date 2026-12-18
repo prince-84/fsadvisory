@@ -7640,3 +7640,6 @@ php artisan optimize:clear
 
 ## Part 243 — Mobile Font & Card Padding Adjustment on Payment Plan Section
 - Added responsive mobile font sizes and card padding under `@media (max-width: 768px)` and `@media (max-width: 480px)` in `resources/views/partials/page-payment-plan.blade.php` (`.fsPaymentCardPercentage` scaled from `26px` down to `18.5px` / `17.5px`, plus compact label/note/subtitle/progress bar sizing) so payment breakdown values fit cleanly on mobile screens without awkward wrapping.
+
+## Part 244 — City Detail Page "Show More" Pagination on Featured Communities
+- Updated `resources/views/cities/show.blade.php` to display 9 cards (3 columns × 3 rows) initially on desktop and 3 cards initially on mobile (`<= 768px`), with a golden **Show More** button matching the Projects main page (`showMoreProjectsBtn`) that reveals 9 cards per click on desktop and 3 cards per click on mobile.
