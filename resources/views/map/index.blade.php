@@ -62,6 +62,7 @@
         box-shadow: none !important;
         transition: all 0.2s ease;
     }
+    #fsMapPageWrap button.fsMapModeBtn:hover,
     #fsMapPageWrap button.fsMapModeBtn.is-active {
         background: #BFA16A !important;
         background-color: #BFA16A !important;

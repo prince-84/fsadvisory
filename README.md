@@ -7669,3 +7669,6 @@ php artisan optimize:clear
 ## Part 247 — Remove Duplicate Footer & Fix White Filter/Legend Pills on /map
 - Removed duplicate `@include('partials.footer')` from `resources/views/map/index.blade.php` (since `layouts/app.blade.php` already renders the footer).
 - Increased CSS specificity with `#fsMapPageWrap` ID selector so inactive filter and legend buttons stay crisp white instead of inheriting global golden button styles.
+
+## Part 248 — Exclude /map Filter, Legend & Control Buttons from Global Golden Button Override
+- Excluded `.fsMapModeBtn`, `.fsMapCatBtn`, `.fsMapLegendBtn`, `.fsMapResetBtn`, `.fsMapCardClose`, and `.maplibregl-ctrl-*` from the global golden button CSS selector in `resources/views/layouts/app.blade.php` so inactive `/map` filter, 2D/3D, and legend buttons remain white (`#ffffff`) and turn golden (`#BFA16A`) only on hover or active click.

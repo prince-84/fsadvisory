@@ -172,7 +172,7 @@
     }
 
     /* Requirement 1: All Buttons across Website -> background: #BFA16A */
-    button:not(#navProjectsBtn):not(#navCommercialBtn):not(#navDevelopersBtn):not(#mobileProjectsToggle):not(#mobileCommercialToggle):not(#mobileDevelopersToggle):not(.mobileToggle):not(.mobileCloseBtn):not(.countryTriggerBtn):not(.faqQuestion):not([class*="faq"]):not(.modalCloseBtn):not(.guideFilterPill):not(.guideTopicAction):not(.plotFilterPill):not(.plotTopicAction):not(.projCatBtn):not(.hlCatBtn):not(.hpNavBtn):not(.hpDot):not(.hwStoryCard):not(.hwModalClose):not(.hwModalNav):not(.hmFullMapBtn):not(.hmFullModalClose),
+    button:not(#navProjectsBtn):not(#navCommercialBtn):not(#navDevelopersBtn):not(#mobileProjectsToggle):not(#mobileCommercialToggle):not(#mobileDevelopersToggle):not(.mobileToggle):not(.mobileCloseBtn):not(.countryTriggerBtn):not(.faqQuestion):not([class*="faq"]):not(.modalCloseBtn):not(.guideFilterPill):not(.guideTopicAction):not(.plotFilterPill):not(.plotTopicAction):not(.projCatBtn):not(.hlCatBtn):not(.hpNavBtn):not(.hpDot):not(.hwStoryCard):not(.hwModalClose):not(.hwModalNav):not(.hmFullMapBtn):not(.hmFullModalClose):not(.fsMapModeBtn):not(.fsMapCatBtn):not(.fsMapLegendBtn):not(.fsMapResetBtn):not(.fsMapCardClose):not(.maplibregl-ctrl-zoom-in):not(.maplibregl-ctrl-zoom-out):not(.maplibregl-ctrl-compass),
     button[type="submit"],
     input[type="submit"],
     a.btn-get-started,
@@ -211,7 +211,7 @@
     }
 
     /* All Buttons Hover State */
-    button:not(#navProjectsBtn):not(#navCommercialBtn):not(#navDevelopersBtn):not(#mobileProjectsToggle):not(#mobileCommercialToggle):not(#mobileDevelopersToggle):not(.mobileToggle):not(.mobileCloseBtn):not(.countryTriggerBtn):not(.faqQuestion):not([class*="faq"]):not(.modalCloseBtn):not(.guideFilterPill):not(.guideTopicAction):not(.plotFilterPill):not(.plotTopicAction):not(.projCatBtn):not(.hlCatBtn):not(.hpNavBtn):not(.hpDot):not(.hwStoryCard):not(.hwModalClose):not(.hwModalNav):not(.hmFullMapBtn):not(.hmFullModalClose):hover,
+    button:not(#navProjectsBtn):not(#navCommercialBtn):not(#navDevelopersBtn):not(#mobileProjectsToggle):not(#mobileCommercialToggle):not(#mobileDevelopersToggle):not(.mobileToggle):not(.mobileCloseBtn):not(.countryTriggerBtn):not(.faqQuestion):not([class*="faq"]):not(.modalCloseBtn):not(.guideFilterPill):not(.guideTopicAction):not(.plotFilterPill):not(.plotTopicAction):not(.projCatBtn):not(.hlCatBtn):not(.hpNavBtn):not(.hpDot):not(.hwStoryCard):not(.hwModalClose):not(.hwModalNav):not(.hmFullMapBtn):not(.hmFullModalClose):not(.fsMapModeBtn):not(.fsMapCatBtn):not(.fsMapLegendBtn):not(.fsMapResetBtn):not(.fsMapCardClose):not(.maplibregl-ctrl-zoom-in):not(.maplibregl-ctrl-zoom-out):not(.maplibregl-ctrl-compass):hover,
     button[type="submit"]:hover,
     input[type="submit"]:hover,
     a.btn-get-started:hover,
