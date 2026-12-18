@@ -609,7 +609,7 @@
                     yFrame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
                     yFrame.setAttribute('allowfullscreen', 'true');
                     frameBox.appendChild(yFrame);
-                    startFallbackProgress(15000);
+                    if (activeFillEl) activeFillEl.style.width = '100%';
                 } else if (item.mediaType === 'instagram' && item.embedUrl) {
                     var iframe = document.createElement('iframe');
                     iframe.src = item.embedUrl;
@@ -621,7 +621,7 @@
                     var mask = document.createElement('div');
                     mask.className = 'hwIgBottomMask';
                     frameBox.appendChild(mask);
-                    startFallbackProgress(15000);
+                    if (activeFillEl) activeFillEl.style.width = '100%';
                 } else if (item.image) {
                     var img = document.createElement('img');
                     img.src = item.image;

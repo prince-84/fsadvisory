@@ -7616,3 +7616,6 @@ php artisan optimize:clear
 - Created `resources/views/partials/home-area-map.blade.php` using Leaflet.js + CartoDB light tiles (lazy-loaded via `IntersectionObserver`) showing all active & published `App\Models\Community` areas with `#BFA16A` golden highlights, clickable area pill links (`/area/{slug}`), and a **View full map →** fullscreen modal.
 - Included `partials.home-area-map` in `resources/views/home.blade.php` between `Featured Properties in Karachi` (`partials.home-listings`) and Long Content (`partials.island-overview`).
 - Excluded `.hmFullMapBtn` and `.hmFullModalClose` from the global golden button override in `resources/views/layouts/app.blade.php`.
+
+## Part 239 — Stop Auto-Advancing Progress Bar When Instagram Embed Is Paused
+- Removed the blind 15-second `startFallbackProgress` timer on `instagram` and `youtube` iframe embeds in `resources/views/partials/home-watch-stories.blade.php` so paused Instagram embeds no longer advance automatically; real-time play/pause progress sync and auto-advance apply to uploaded `.mp4`/`.webm` `<video>` stories.
