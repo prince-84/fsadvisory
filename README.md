@@ -7672,3 +7672,7 @@ php artisan optimize:clear
 
 ## Part 248 — Exclude /map Filter, Legend & Control Buttons from Global Golden Button Override
 - Excluded `.fsMapModeBtn`, `.fsMapCatBtn`, `.fsMapLegendBtn`, `.fsMapResetBtn`, `.fsMapCardClose`, and `.maplibregl-ctrl-*` from the global golden button CSS selector in `resources/views/layouts/app.blade.php` so inactive `/map` filter, 2D/3D, and legend buttons remain white (`#ffffff`) and turn golden (`#BFA16A`) only on hover or active click.
+
+## Part 249 — Project Detail Page Created/Updated Trust Card After Short Content
+- Added `.fsProjectTrustCard` below short content in `resources/views/partials/page-about.blade.php` (exclusively for project detail pages `$isProjectPage`).
+- Displays dynamic **Page Created** (`created_at` formatted as `M Y`), **Last Checked** (latest `updated_at` formatted as `d M Y`), **Maintenance Charges** (`Call Us` `tel:` link), and **Free advice on WhatsApp +92 332 2495575** with `#111827` + `#BFA16A` theme styling, icons, and responsive mobile layout (`<= 768px`).

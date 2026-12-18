@@ -176,6 +176,129 @@
     .fsShortContentReadMore:hover {
         color: #9a7837 !important;
     }
+    .fsProjectTrustCard {
+        margin-top: 24px;
+        background: linear-gradient(135deg, #111827 0%, #1a2234 100%);
+        border: 1px solid rgba(191, 161, 106, 0.35);
+        border-radius: 14px;
+        padding: 20px 24px 16px;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+        color: #ffffff;
+    }
+    .fsProjectTrustGrid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+    }
+    .fsProjectTrustCol {
+        padding: 2px 18px 14px;
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .fsProjectTrustCol:first-child {
+        padding-left: 0;
+    }
+    .fsProjectTrustCol:last-child {
+        padding-right: 0;
+        border-right: none;
+    }
+    .fsProjectTrustLabel {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.7px;
+        text-transform: uppercase;
+        color: #BFA16A;
+        margin-bottom: 6px;
+    }
+    .fsProjectTrustLabel svg {
+        width: 14px;
+        height: 14px;
+        color: #BFA16A;
+        flex-shrink: 0;
+    }
+    .fsProjectTrustValue {
+        font-size: 21px;
+        font-weight: 800;
+        color: #ffffff;
+        line-height: 1.2;
+        margin: 0 0 5px 0;
+    }
+    .fsProjectTrustValue a {
+        color: #ffffff !important;
+        text-decoration: none !important;
+    }
+    .fsProjectTrustValue a:hover {
+        color: #BFA16A !important;
+    }
+    .fsProjectTrustSub {
+        font-size: 12.5px;
+        color: #cbd5e1;
+        line-height: 1.4;
+        margin: 0;
+    }
+    .fsProjectTrustFooter {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 12px;
+        margin-top: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .fsProjectTrustWaLink {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #ffffff !important;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none !important;
+        transition: color 0.2s ease;
+    }
+    .fsProjectTrustWaLink:hover {
+        color: #BFA16A !important;
+    }
+    .fsProjectTrustWaDot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+        display: inline-block;
+        flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+        .fsProjectTrustCard {
+            margin-top: 18px;
+            padding: 16px 16px 14px;
+            border-radius: 12px;
+        }
+        .fsProjectTrustGrid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .fsProjectTrustCol {
+            padding: 0 0 12px 0;
+            border-right: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .fsProjectTrustCol:last-child {
+            padding-bottom: 8px;
+            border-bottom: none;
+        }
+        .fsProjectTrustValue {
+            font-size: 18px;
+        }
+        .fsProjectTrustSub {
+            font-size: 12px;
+        }
+        .fsProjectTrustWaLink {
+            font-size: 12.5px;
+        }
+    }
     </style>
 
     @if(($part ?? 'all') !== 'body')
@@ -244,6 +367,49 @@
             {!! $shortContentOutput !!}
         </div>
         @endif
+
+        @php
+            $createdAtSource = $page?->created_at ?? $projectObj?->created_at;
+            $updatedAtSource = collect([$page?->updated_at, $projectObj?->updated_at])->filter()->max();
+            $createdDateLabel = $createdAtSource ? \Carbon\Carbon::parse($createdAtSource)->format('M Y') : now()->format('M Y');
+            $updatedDateLabel = $updatedAtSource ? \Carbon\Carbon::parse($updatedAtSource)->format('d M Y') : now()->format('d M Y');
+            $trustWaMsg = "Hello FS Advisory, I need advice regarding {$projectTitle}. " . url()->current();
+            $trustWaHref = 'https://wa.me/923322495575?text=' . rawurlencode($trustWaMsg);
+        @endphp
+        <div class="fsProjectTrustCard">
+            <div class="fsProjectTrustGrid">
+                <div class="fsProjectTrustCol">
+                    <div class="fsProjectTrustLabel">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>Page Created</span>
+                    </div>
+                    <div class="fsProjectTrustValue">{{ $createdDateLabel }}</div>
+                    <p class="fsProjectTrustSub">First published on FS Advisory</p>
+                </div>
+                <div class="fsProjectTrustCol">
+                    <div class="fsProjectTrustLabel">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span>Last Checked</span>
+                    </div>
+                    <div class="fsProjectTrustValue">{{ $updatedDateLabel }}</div>
+                    <p class="fsProjectTrustSub">Price, plan and SBCA approval checked</p>
+                </div>
+                <div class="fsProjectTrustCol">
+                    <div class="fsProjectTrustLabel">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>Maintenance Charges</span>
+                    </div>
+                    <div class="fsProjectTrustValue"><a href="tel:+923322495575">Call Us</a></div>
+                    <p class="fsProjectTrustSub">Not confirmed yet, ask before booking</p>
+                </div>
+            </div>
+            <div class="fsProjectTrustFooter">
+                <a href="{{ $trustWaHref }}" target="_blank" rel="noopener" class="fsProjectTrustWaLink">
+                    <span class="fsProjectTrustWaDot" aria-hidden="true"></span>
+                    <span>Free advice on WhatsApp &nbsp;+92 332 2495575</span>
+                </a>
+            </div>
+        </div>
     </div>
 
     <script>
