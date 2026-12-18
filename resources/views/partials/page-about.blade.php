@@ -178,12 +178,13 @@
     }
     .fsProjectTrustCard {
         margin-top: 24px;
-        background: linear-gradient(135deg, #111827 0%, #1a2234 100%);
-        border: 1px solid rgba(191, 161, 106, 0.35);
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-top: 3px solid #BFA16A;
         border-radius: 14px;
         padding: 20px 24px 16px;
-        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
-        color: #ffffff;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        color: #0f172a;
     }
     .fsProjectTrustGrid {
         display: grid;
@@ -192,7 +193,7 @@
     }
     .fsProjectTrustCol {
         padding: 2px 18px 14px;
-        border-right: 1px solid rgba(255, 255, 255, 0.12);
+        border-right: 1px solid #e2e8f0;
     }
     .fsProjectTrustCol:first-child {
         padding-left: 0;
@@ -219,14 +220,14 @@
         flex-shrink: 0;
     }
     .fsProjectTrustValue {
-        font-size: 21px;
+        font-size: 20px;
         font-weight: 800;
-        color: #ffffff;
-        line-height: 1.2;
+        color: #0f172a;
+        line-height: 1.25;
         margin: 0 0 5px 0;
     }
     .fsProjectTrustValue a {
-        color: #ffffff !important;
+        color: #0f172a !important;
         text-decoration: none !important;
     }
     .fsProjectTrustValue a:hover {
@@ -234,12 +235,12 @@
     }
     .fsProjectTrustSub {
         font-size: 12.5px;
-        color: #cbd5e1;
+        color: #64748b;
         line-height: 1.4;
         margin: 0;
     }
     .fsProjectTrustFooter {
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        border-top: 1px solid #edf2f7;
         padding-top: 12px;
         margin-top: 4px;
         display: flex;
@@ -252,7 +253,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: #ffffff !important;
+        color: #0f172a !important;
         font-size: 13px;
         font-weight: 700;
         text-decoration: none !important;
@@ -266,7 +267,7 @@
         height: 9px;
         border-radius: 50%;
         background: #22c55e;
-        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
         display: inline-block;
         flex-shrink: 0;
     }
@@ -283,7 +284,7 @@
         .fsProjectTrustCol {
             padding: 0 0 12px 0;
             border-right: none;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid #e2e8f0;
         }
         .fsProjectTrustCol:last-child {
             padding-bottom: 8px;
@@ -371,7 +372,7 @@
         @php
             $createdAtSource = $page?->created_at ?? $projectObj?->created_at;
             $updatedAtSource = collect([$page?->updated_at, $projectObj?->updated_at])->filter()->max();
-            $createdDateLabel = $createdAtSource ? \Carbon\Carbon::parse($createdAtSource)->format('M Y') : now()->format('M Y');
+            $createdDateLabel = $createdAtSource ? \Carbon\Carbon::parse($createdAtSource)->format('d M Y') : now()->format('d M Y');
             $updatedDateLabel = $updatedAtSource ? \Carbon\Carbon::parse($updatedAtSource)->format('d M Y') : now()->format('d M Y');
             $trustWaMsg = "Hello FS Advisory, I need advice regarding {$projectTitle}. " . url()->current();
             $trustWaHref = 'https://wa.me/923322495575?text=' . rawurlencode($trustWaMsg);

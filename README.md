@@ -7679,3 +7679,6 @@ php artisan optimize:clear
 
 ## Part 250 — Show Only Projects on /map (Remove Listings & Plots from Map & Filters)
 - Removed `Listing` and `Plot` queries/items from `MapController.php` and removed the `Plots` and `Listings` filter buttons from `resources/views/map/index.blade.php` so `/map` displays only Project detail pages.
+
+## Part 251 — Full Date on Page Created & Light White/Gold Theme on Project Trust Card
+- Updated `resources/views/partials/page-about.blade.php` so **Page Created** renders the full date (`d M Y`, e.g. `18 Dec 2026`) and styled `.fsProjectTrustCard` in FS Advisory's clean white + `#BFA16A` golden accent + `#0f172a` dark text theme matching the surrounding project detail cards.
