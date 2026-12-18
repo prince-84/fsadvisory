@@ -7735,3 +7735,7 @@ php artisan optimize:clear
 
 ## Part 264 — Remove Hardcoded SEO & Hero Fallbacks on /blogs Main Page
 - Removed hardcoded fallback strings for `meta_title`, `meta_description`, and hero `badge`/`title`/`subtitle` in `resources/views/blogs/index.blade.php` so when any SEO or Hero field is left empty in CMS, it stays empty on `/blogs` instead of rendering fallback text.
+
+## Part 265 — Dark Night Mode Map Styling & Smooth Animated Cars on /map
+- Upgraded `applyAtmosphere('night')` in `resources/views/map/index.blade.php` to dynamically style MapLibre vector layers (`#141722` ground, `#0c1322` water, `#22283a`/`#2e354d` roads, `#2a2f44` & `#7c663e` golden-accented 3D buildings, `#94a3b8` labels) matching the `homes.me/map` 9:00 PM night mode while restoring original paints on Day/Sunset.
+- Added `startAnimatedCars()` running automatically at 60fps (`requestAnimationFrame`) along 10 Karachi road corridors with crisp white/gold glowing vehicle markers.

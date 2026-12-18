@@ -989,6 +989,7 @@
         add3DBuildingsLayer();
         renderAreaLabels();
         applyMapFilters();
+        startAnimatedCars();
     });
 
     function renderAreaLabels() {
@@ -1088,6 +1089,23 @@
 
     var currentLightMode = 'day';
     var shadowsEnabled = true;
+    var originalLayerPaints = null;
+
+    function captureOriginalPaints() {
+        if (originalLayerPaints || !map.getStyle()) return;
+        originalLayerPaints = {};
+        (map.getStyle().layers || []).forEach(function (layer) {
+            if (layer.id === 'fs-3d-buildings' || layer.id.indexOf('fs-cars') === 0) return;
+            var saved = {};
+            ['background-color', 'fill-color', 'line-color', 'text-color', 'text-halo-color'].forEach(function (prop) {
+                try {
+                    var v = map.getPaintProperty(layer.id, prop);
+                    if (v !== undefined) saved[prop] = v;
+                } catch (e) {}
+            });
+            originalLayerPaints[layer.id] = saved;
+        });
+    }
 
     window.setLightingMode = function (mode) {
         currentLightMode = mode;
@@ -1113,25 +1131,75 @@
             b.classList.toggle('is-active', b.getAttribute('data-mode') === mode);
         });
 
+        captureOriginalPaints();
         var mapEl = document.getElementById('fsInteractiveMap');
         var atmo = document.getElementById('fsMapAtmosphere');
+        mapEl.style.filter = 'none';
+
+        if (originalLayerPaints && map.getStyle()) {
+            (map.getStyle().layers || []).forEach(function (layer) {
+                if (layer.id === 'fs-3d-buildings' || layer.id.indexOf('fs-cars') === 0) return;
+                var orig = originalLayerPaints[layer.id] || {};
+                var id = layer.id.toLowerCase();
+
+                if (mode === 'night') {
+                    try {
+                        if (layer.type === 'background') {
+                            map.setPaintProperty(layer.id, 'background-color', '#141722');
+                        } else if (layer.type === 'fill') {
+                            if (id.indexOf('water') !== -1) {
+                                map.setPaintProperty(layer.id, 'fill-color', '#0c1322');
+                            } else if (id.indexOf('building') !== -1) {
+                                map.setPaintProperty(layer.id, 'fill-color', '#202436');
+                            } else if (id.indexOf('park') !== -1 || id.indexOf('green') !== -1 || id.indexOf('landcover') !== -1) {
+                                map.setPaintProperty(layer.id, 'fill-color', '#161b28');
+                            } else {
+                                map.setPaintProperty(layer.id, 'fill-color', '#181c29');
+                            }
+                        } else if (layer.type === 'line') {
+                            if (id.indexOf('water') !== -1) {
+                                map.setPaintProperty(layer.id, 'line-color', '#0c1322');
+                            } else if (id.indexOf('motorway') !== -1 || id.indexOf('trunk') !== -1 || id.indexOf('primary') !== -1) {
+                                map.setPaintProperty(layer.id, 'line-color', '#2e354d');
+                            } else {
+                                map.setPaintProperty(layer.id, 'line-color', '#22283a');
+                            }
+                        } else if (layer.type === 'symbol') {
+                            if (orig['text-color'] !== undefined) map.setPaintProperty(layer.id, 'text-color', '#94a3b8');
+                            if (orig['text-halo-color'] !== undefined) map.setPaintProperty(layer.id, 'text-halo-color', '#0f172a');
+                        }
+                    } catch (e) {}
+                } else {
+                    Object.keys(orig).forEach(function (prop) {
+                        try { map.setPaintProperty(layer.id, prop, orig[prop]); } catch (e) {}
+                    });
+                }
+            });
+        }
+
         if (mode === 'day') {
-            mapEl.style.filter = shadowsEnabled ? 'contrast(1.04) saturate(1.05)' : 'none';
             atmo.style.opacity = '0';
         } else if (mode === 'sunset') {
-            mapEl.style.filter = 'sepia(0.24) saturate(1.35) brightness(0.95)';
             atmo.style.background = 'linear-gradient(180deg, rgba(245, 158, 11, 0.22) 0%, rgba(191, 161, 106, 0.08) 100%)';
             atmo.style.opacity = '1';
         } else {
-            mapEl.style.filter = 'brightness(0.55) contrast(1.2) saturate(0.75) hue-rotate(190deg)';
-            atmo.style.background = 'linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.22) 100%)';
-            atmo.style.opacity = '1';
+            atmo.style.opacity = '0';
         }
 
         if (map.getLayer('fs-3d-buildings')) {
-            var bColor = mode === 'night' ? '#334155' : (mode === 'sunset' ? '#d6c3a5' : '#cbd5e1');
-            map.setPaintProperty('fs-3d-buildings', 'fill-extrusion-color', bColor);
-            map.setPaintProperty('fs-3d-buildings', 'fill-extrusion-opacity', shadowsEnabled ? 0.84 : 0.45);
+            if (mode === 'night') {
+                map.setPaintProperty('fs-3d-buildings', 'fill-extrusion-color', [
+                    'case',
+                    ['>', ['coalesce', ['get', 'render_height'], 0], 22],
+                    '#7c663e',
+                    '#2a2f44'
+                ]);
+                map.setPaintProperty('fs-3d-buildings', 'fill-extrusion-opacity', 0.92);
+            } else {
+                var bColor = mode === 'sunset' ? '#d6c3a5' : '#cbd5e1';
+                map.setPaintProperty('fs-3d-buildings', 'fill-extrusion-color', bColor);
+                map.setPaintProperty('fs-3d-buildings', 'fill-extrusion-opacity', shadowsEnabled ? 0.84 : 0.45);
+            }
         }
     }
 
@@ -1187,53 +1255,61 @@
         }
     };
 
-    var carsTimer = null;
-    var carsActive = false;
-    var carProgress = 0;
     var carRoutes = [
-        [[67.015, 24.850], [67.160, 24.906]],
-        [[67.030, 24.814], [67.042, 24.937]],
-        [[67.090, 24.908], [67.168, 24.972]]
+        { from: [67.015, 24.850], to: [67.160, 24.906], speed: 0.0022, offset: 0.0 },
+        { from: [67.160, 24.906], to: [67.015, 24.850], speed: 0.0019, offset: 0.45 },
+        { from: [67.030, 24.814], to: [67.042, 24.937], speed: 0.0021, offset: 0.15 },
+        { from: [67.042, 24.937], to: [67.030, 24.814], speed: 0.0018, offset: 0.65 },
+        { from: [67.090, 24.908], to: [67.168, 24.972], speed: 0.0020, offset: 0.30 },
+        { from: [67.168, 24.972], to: [67.090, 24.908], speed: 0.0023, offset: 0.80 },
+        { from: [67.058, 24.798], to: [67.115, 24.835], speed: 0.0024, offset: 0.10 },
+        { from: [67.012, 24.868], to: [67.095, 24.920], speed: 0.0017, offset: 0.50 },
+        { from: [67.002, 24.935], to: [67.085, 25.005], speed: 0.0019, offset: 0.25 },
+        { from: [67.045, 24.842], to: [67.075, 24.867], speed: 0.0026, offset: 0.72 }
     ];
-    window.toggleTrafficCars = function (btn) {
-        carsActive = !carsActive;
-        btn.classList.toggle('is-active', carsActive);
-        if (carsActive) {
-            if (!map.getSource('fs-cars-source')) {
-                map.addSource('fs-cars-source', {
-                    type: 'geojson',
-                    data: { type: 'FeatureCollection', features: [] }
-                });
-                map.addLayer({
-                    id: 'fs-cars-layer',
-                    type: 'circle',
-                    source: 'fs-cars-source',
-                    paint: {
-                        'circle-radius': 5,
-                        'circle-color': '#BFA16A',
-                        'circle-stroke-width': 2,
-                        'circle-stroke-color': '#111827'
-                    }
-                });
-            } else {
-                map.setLayoutProperty('fs-cars-layer', 'visibility', 'visible');
-            }
-            carsTimer = setInterval(function () {
-                carProgress = (carProgress + 0.025) % 1;
-                var feats = carRoutes.map(function (r) {
-                    var lng = r[0][0] + (r[1][0] - r[0][0]) * carProgress;
-                    var lat = r[0][1] + (r[1][1] - r[0][1]) * carProgress;
-                    return { type: 'Feature', geometry: { type: 'Point', coordinates: [lng, lat] } };
-                });
-                map.getSource('fs-cars-source')?.setData({ type: 'FeatureCollection', features: feats });
-            }, 90);
-        } else {
-            clearInterval(carsTimer);
-            if (map.getLayer('fs-cars-layer')) {
-                map.setLayoutProperty('fs-cars-layer', 'visibility', 'none');
-            }
+
+    function startAnimatedCars() {
+        if (!map.getSource('fs-cars-source')) {
+            map.addSource('fs-cars-source', {
+                type: 'geojson',
+                data: { type: 'FeatureCollection', features: [] }
+            });
+            map.addLayer({
+                id: 'fs-cars-glow',
+                type: 'circle',
+                source: 'fs-cars-source',
+                paint: {
+                    'circle-radius': 7,
+                    'circle-color': '#BFA16A',
+                    'circle-opacity': 0.35
+                }
+            });
+            map.addLayer({
+                id: 'fs-cars-layer',
+                type: 'circle',
+                source: 'fs-cars-source',
+                paint: {
+                    'circle-radius': 3.8,
+                    'circle-color': '#ffffff',
+                    'circle-stroke-width': 1.8,
+                    'circle-stroke-color': '#111827'
+                }
+            });
         }
-    };
+
+        function tickCars() {
+            var feats = carRoutes.map(function (r) {
+                r.offset = (r.offset + r.speed) % 1;
+                var lng = r.from[0] + (r.to[0] - r.from[0]) * r.offset;
+                var lat = r.from[1] + (r.to[1] - r.from[1]) * r.offset;
+                return { type: 'Feature', geometry: { type: 'Point', coordinates: [lng, lat] } };
+            });
+            var src = map.getSource('fs-cars-source');
+            if (src) src.setData({ type: 'FeatureCollection', features: feats });
+            requestAnimationFrame(tickCars);
+        }
+        requestAnimationFrame(tickCars);
+    }
 
     window.toggleShadows = function (btn) {
         shadowsEnabled = !shadowsEnabled;
