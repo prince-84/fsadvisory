@@ -274,7 +274,7 @@
                 padding: 46px 0 42px;
             }
             .homeListingsSection h2.hlHeading {
-                font-size: clamp(15px, 4.3vw, 20px);
+                font-size: clamp(16px, 4.4vw, 20px);
                 gap: 8px;
                 white-space: nowrap;
             }
@@ -305,7 +305,7 @@
 
     <div class="container">
         <div class="hlHeaderCentered">
-            <h2 class="hlHeading" style="color: #111827 !important;"><span style="color: #111827 !important;">Featured Properties in <em style="font-style: italic; color: #BFA16A !important;">Karachi</em></span></h2>
+            <h2 class="hlHeading" style="color: #111827 !important;">Featured Properties in <em style="font-style: italic; color: #BFA16A !important;">Karachi</em></h2>
         </div>
         <div class="hlTopRow">
             <div class="hlCatWrap">

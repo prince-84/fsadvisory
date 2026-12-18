@@ -7605,3 +7605,6 @@ php artisan optimize:clear
 
 ## Part 235 — Inline Black Heading Color for Featured Developers & Properties
 - Added inline `style="color: #111827 !important;"` on the `<h2>` and `<span>` elements in `resources/views/partials/home-partners.blade.php` and `resources/views/partials/home-listings.blade.php` so `Featured Developers in` and `Featured Properties in` render in black on both desktop and mobile (matching `Featured projects in`), while *Karachi* stays `#BFA16A` golden.
+
+## Part 236 — Exact Heading Markup Parity Across All 3 Home Sections
+- Removed inner `<span>` inside `<h2>` in `resources/views/partials/home-partners.blade.php` and `resources/views/partials/home-listings.blade.php` and matched `clamp(16px, 4.4vw, 20px)` on mobile so they match `Featured projects in Karachi` (`#111827` black + golden italic *Karachi*) identically.
