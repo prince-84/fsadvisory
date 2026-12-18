@@ -211,6 +211,9 @@
             .homePartners .hpWrap {
                 padding: 0 14px;
             }
+            .homePartners .hpTrack {
+                gap: 14px;
+            }
             .homePartners .hpCard {
                 flex: 0 0 100%;
                 padding: 24px 18px 20px;
@@ -218,16 +221,21 @@
             .homePartners .hpNavBtn {
                 display: none;
             }
+            .homePartners .hpHead h2 {
+                font-size: 22px;
+                gap: 10px;
+            }
             .homePartners .hpHead h2::before,
             .homePartners .hpHead h2::after {
-                width: 22px;
+                width: 18px;
+                flex-shrink: 0;
             }
         }
     </style>
 
     <div class="hpWrap">
         <div class="hpHead">
-            <h2>Featured Developers in <em style="font-style: italic; color: #BFA16A !important;">Karachi</em></h2>
+            <h2><span>Featured Developers in <em style="font-style: italic; color: #BFA16A !important;">Karachi</em></span></h2>
             <p class="hpSub">Discover properties from Pakistan's most trusted and prestigious developers</p>
         </div>
 
@@ -343,7 +351,7 @@
                 if (currentIndex < 0) currentIndex = maxIdx;
 
                 var card = cards[0];
-                var gap = 22;
+                var gap = parseFloat(window.getComputedStyle(track).gap || window.getComputedStyle(track).columnGap || '22') || 22;
                 var step = card ? (card.getBoundingClientRect().width + gap) : 0;
                 track.style.transform = 'translateX(-' + (currentIndex * step) + 'px)';
 

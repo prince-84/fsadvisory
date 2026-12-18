@@ -7595,3 +7595,7 @@ php artisan optimize:clear
 
 ## Part 232 — Home Listings Card WhatsApp Button Golden Hover
 - Updated `.homeListingsSection .hlWaBtn:hover` in `resources/views/partials/home-listings.blade.php` from `#16a34a` green to `#BFA16A !important` golden to match project and listing catalog cards across the site.
+
+## Part 233 — Mobile Responsive Fixes for Home Headings, Developer Slider & Property Card Buttons
+- Wrapped `Featured Developers in Karachi` and `Featured Properties in Karachi` heading text in a single `<span>` inside `inline-flex` `h2` (`home-partners.blade.php`, `home-listings.blade.php`) so mobile views wrap cleanly instead of splitting `Karachi` into a separate column.
+- Updated `.hpTrack` step calculation to read computed `gap` dynamically and adjusted mobile `.hlViewBtn` / `.hlWaBtn` to `white-space: nowrap; font-size: 12px;` so `VIEW PROPERTY` stays on a single line.

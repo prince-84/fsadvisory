@@ -204,11 +204,12 @@
             color: #ffffff !important;
             border: 1.5px solid #BFA16A;
             border-radius: 999px;
-            padding: 10px 14px;
-            font-size: 12.5px;
+            padding: 10px 12px;
+            font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.4px;
+            white-space: nowrap;
             text-decoration: none !important;
             transition: background 0.2s ease;
         }
@@ -225,11 +226,12 @@
             color: #111827 !important;
             border: 1.5px solid #111827;
             border-radius: 999px;
-            padding: 10px 14px;
-            font-size: 12.5px;
+            padding: 10px 12px;
+            font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.4px;
+            white-space: nowrap;
             text-decoration: none !important;
             transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
@@ -271,9 +273,14 @@
             .homeListingsSection {
                 padding: 46px 0 42px;
             }
+            .homeListingsSection h2.hlHeading {
+                font-size: 22px;
+                gap: 10px;
+            }
             .homeListingsSection h2.hlHeading::before,
             .homeListingsSection h2.hlHeading::after {
-                width: 22px;
+                width: 18px;
+                flex-shrink: 0;
             }
             .homeListingsSection .hlTopRow {
                 justify-content: center;
@@ -297,7 +304,7 @@
 
     <div class="container">
         <div class="hlHeaderCentered">
-            <h2 class="hlHeading">Featured Properties in <em style="font-style: italic; color: #BFA16A !important;">Karachi</em></h2>
+            <h2 class="hlHeading"><span>Featured Properties in <em style="font-style: italic; color: #BFA16A !important;">Karachi</em></span></h2>
         </div>
         <div class="hlTopRow">
             <div class="hlCatWrap">
