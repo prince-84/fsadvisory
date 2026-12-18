@@ -222,8 +222,9 @@
                 display: none;
             }
             .homePartners .hpHead h2 {
-                font-size: 22px;
-                gap: 10px;
+                font-size: clamp(15px, 4.3vw, 20px);
+                gap: 8px;
+                white-space: nowrap;
             }
             .homePartners .hpHead h2::before,
             .homePartners .hpHead h2::after {

@@ -274,8 +274,9 @@
                 padding: 46px 0 42px;
             }
             .homeListingsSection h2.hlHeading {
-                font-size: 22px;
-                gap: 10px;
+                font-size: clamp(15px, 4.3vw, 20px);
+                gap: 8px;
+                white-space: nowrap;
             }
             .homeListingsSection h2.hlHeading::before,
             .homeListingsSection h2.hlHeading::after {
