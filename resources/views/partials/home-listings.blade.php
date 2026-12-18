@@ -287,7 +287,12 @@
                 justify-content: center;
             }
             .homeListingsSection .hlCatWrap {
+                width: 100%;
                 align-items: center;
+            }
+            .homeListingsSection .hlAllLink {
+                align-self: flex-end;
+                font-size: 12px;
             }
             .homeListingsSection .hlCatBar {
                 justify-content: center;

@@ -7608,3 +7608,6 @@ php artisan optimize:clear
 
 ## Part 236 — Exact Heading Markup Parity Across All 3 Home Sections
 - Removed inner `<span>` inside `<h2>` in `resources/views/partials/home-partners.blade.php` and `resources/views/partials/home-listings.blade.php` and matched `clamp(16px, 4.4vw, 20px)` on mobile so they match `Featured projects in Karachi` (`#111827` black + golden italic *Karachi*) identically.
+
+## Part 237 — Mobile Right-Alignment & Smaller Font for "All Properties →"
+- Updated mobile CSS in `resources/views/partials/home-listings.blade.php` so `.hlAllLink` (`All Properties →`) uses `font-size: 12px` and aligns to the right (`align-self: flex-end`) on mobile screens.
