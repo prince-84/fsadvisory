@@ -7682,3 +7682,6 @@ php artisan optimize:clear
 
 ## Part 251 — Full Date on Page Created & Light White/Gold Theme on Project Trust Card
 - Updated `resources/views/partials/page-about.blade.php` so **Page Created** renders the full date (`d M Y`, e.g. `18 Dec 2026`) and styled `.fsProjectTrustCard` in FS Advisory's clean white + `#BFA16A` golden accent + `#0f172a` dark text theme matching the surrounding project detail cards.
+
+## Part 252 — Show Area Name Pill on Every Circle in Home Area Map
+- Removed the `if (!tooClose)` pill-hiding skip in `resources/views/partials/home-area-map.blade.php` and replaced it with compact pill sizing (`10.5px`) + staggered pixel offsets so every community circle displays its area name label.

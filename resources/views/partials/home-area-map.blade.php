@@ -139,16 +139,16 @@
         .hmFullModal .hmAreaPill {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             background: #ffffff;
             color: #111827 !important;
-            border: 1px solid rgba(191, 161, 106, 0.45);
+            border: 1px solid rgba(191, 161, 106, 0.55);
             border-radius: 999px;
-            padding: 5px 12px;
-            font-size: 12px;
+            padding: 3px 9px;
+            font-size: 10.5px;
             font-weight: 700;
             white-space: nowrap;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
             text-decoration: none !important;
             transform: translate(-50%, -50%);
             transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
@@ -352,8 +352,15 @@
 
                 var bounds = [];
                 var placedPills = [];
-                var minLatGap = interactiveZoom ? 0.020 : 0.032;
-                var minLngGap = interactiveZoom ? 0.045 : 0.085;
+                var offsets = [
+                    [0, 0],
+                    [0, -18],
+                    [0, 18],
+                    [28, -12],
+                    [-28, 12],
+                    [0, -30],
+                    [0, 30]
+                ];
 
                 areas.forEach(function (a) {
                     if (a.lng <= 67.25) {
@@ -374,19 +381,22 @@
                     });
                     circle.bindTooltip(a.name, { direction: 'top', sticky: true });
 
-                    var tooClose = placedPills.some(function (p) {
-                        return Math.abs(p.lat - a.lat) < minLatGap && Math.abs(p.lng - a.lng) < minLngGap;
-                    });
+                    var nearCount = placedPills.filter(function (p) {
+                        return Math.abs(p.lat - a.lat) < 0.025 && Math.abs(p.lng - a.lng) < 0.055;
+                    }).length;
+                    placedPills.push(a);
 
-                    if (!tooClose) {
-                        placedPills.push(a);
-                        var icon = L.divIcon({
-                            className: 'hmAreaMarker',
-                            iconSize: [0, 0],
-                            html: '<a href="' + a.url + '" class="hmAreaPill">' + a.name + '</a>'
-                        });
-                        L.marker([a.lat, a.lng], { icon: icon }).addTo(map);
-                    }
+                    var nudge = offsets[nearCount % offsets.length];
+                    var styleOffset = (nudge[0] !== 0 || nudge[1] !== 0)
+                        ? ' style="margin-left:' + nudge[0] + 'px;margin-top:' + nudge[1] + 'px;"'
+                        : '';
+
+                    var icon = L.divIcon({
+                        className: 'hmAreaMarker',
+                        iconSize: [0, 0],
+                        html: '<a href="' + a.url + '" class="hmAreaPill"' + styleOffset + '>' + a.name + '</a>'
+                    });
+                    L.marker([a.lat, a.lng], { icon: icon }).addTo(map);
                 });
 
                 if (bounds.length > 1) {
