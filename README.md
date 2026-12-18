@@ -7701,3 +7701,6 @@ php artisan optimize:clear
 ## Part 255 — Rotate/Tilt on 2x4 Nav Pad & Single Floating Search Inside /map
 - Updated `resources/views/map/index.blade.php` so the bottom-right `◀`/`▶` buttons rotate the map (`rotateMapBy(±25)`) and `▲`/`▼` adjust 3D tilt (`pitchMapBy(±10)`), matching `homes.me/map`.
 - Removed the duplicate outer `#filterSearch` input from the top filter bar so only the single floating search input (`#floatingMapSearch`) inside the map remains, and collapsed the `Day/Sunset/Night` popover by default until `10:00 AM` is clicked.
+
+## Part 256 — Add Exit Full Screen Button Inside /map Fullscreen Mode
+- Added `.fsMapExitFsBtn` (`× Exit Full Screen`) inside `#fsMapStage` in `resources/views/map/index.blade.php` (shown via `.fsMapStage:fullscreen` CSS when fullscreen is active) and excluded it from the global golden button override in `resources/views/layouts/app.blade.php`.

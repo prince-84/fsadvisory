@@ -401,6 +401,33 @@
         background: #a58652 !important;
         background-color: #a58652 !important;
     }
+    #fsMapPageWrap button.fsMapExitFsBtn {
+        display: none !important;
+        position: absolute;
+        bottom: 16px;
+        left: 16px;
+        z-index: 35;
+        align-items: center;
+        gap: 6px;
+        background: #111827 !important;
+        background-color: #111827 !important;
+        color: #ffffff !important;
+        border: 1.5px solid #BFA16A !important;
+        border-radius: 999px !important;
+        padding: 8px 16px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        cursor: pointer;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35) !important;
+        white-space: nowrap;
+    }
+    #fsMapPageWrap button.fsMapExitFsBtn:hover {
+        background: #BFA16A !important;
+        background-color: #BFA16A !important;
+    }
+    .fsMapStage:fullscreen button.fsMapExitFsBtn {
+        display: inline-flex !important;
+    }
 
     /* Project Black Pill Marker */
     .fsMapPinWrap {
@@ -843,6 +870,9 @@
             <button type="button" class="fsMapPadBtn" id="padModeBtn" onclick="setMapDimension(window.__fsMapIs3D ? '2d' : '3d')" title="Toggle 2D/3D">2D</button>
             <button type="button" class="fsMapPadBtn" onclick="resetNorthBearing()" title="Reset North">N</button>
         </div>
+
+        <!-- Exit Fullscreen Button (visible only in fullscreen mode) -->
+        <button type="button" class="fsMapExitFsBtn" onclick="toggleMapFullscreen()" aria-label="Exit full screen">&times; Exit Full Screen</button>
 
         <!-- Info Tooltip Box -->
         <div id="fsMapInfoBox" class="fsMapInfoBox">
