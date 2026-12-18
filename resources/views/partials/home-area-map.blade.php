@@ -160,6 +160,10 @@
             border-color: #BFA16A !important;
             transform: translate(-50%, -52%) scale(1.04);
         }
+        .homeAreaMapSection .leaflet-control-attribution,
+        .hmFullModal .leaflet-control-attribution {
+            display: none !important;
+        }
         .homeAreaMapSection .hmFullMapBtn {
             position: absolute;
             right: 18px;
@@ -261,7 +265,11 @@
                 font-size: 11px;
                 padding: 4px 10px;
             }
-            .homeAreaMapSection .hmFullMapBtn {
+            .homeAreaMapSection .leaflet-control-attribution,
+        .hmFullModal .leaflet-control-attribution {
+            display: none !important;
+        }
+        .homeAreaMapSection .hmFullMapBtn {
                 right: 12px;
                 bottom: 18px;
                 font-size: 12.5px !important;
@@ -335,12 +343,11 @@
                     zoom: interactiveZoom ? 12 : 12,
                     scrollWheelZoom: interactiveZoom,
                     zoomControl: interactiveZoom,
-                    attributionControl: true
+                    attributionControl: false
                 });
 
                 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-                    maxZoom: 16,
-                    attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
+                    maxZoom: 16
                 }).addTo(map);
 
                 var bounds = [];
