@@ -32,6 +32,7 @@
                 @include('partials.home-partners')
                 @include('partials.home-why-us')
                 @include('partials.home-listings')
+                @include('partials.home-area-map')
                 @break
             @case('overview')
             @case('content')
@@ -64,6 +65,7 @@
     @include('partials.home-partners')
     @include('partials.home-why-us')
     @include('partials.home-listings')
+    @include('partials.home-area-map')
     @include('partials.island-overview')
     @include('partials.investment-potential')
     @include('partials.overview-location')

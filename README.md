@@ -7611,3 +7611,8 @@ php artisan optimize:clear
 
 ## Part 237 — Mobile Right-Alignment & Smaller Font for "All Properties →"
 - Updated mobile CSS in `resources/views/partials/home-listings.blade.php` so `.hlAllLink` (`All Properties →`) uses `font-size: 12px` and aligns to the right (`align-self: flex-end`) on mobile screens.
+
+## Part 238 — Home Page Interactive "Explore Karachi by area" Map Section
+- Created `resources/views/partials/home-area-map.blade.php` using Leaflet.js + CartoDB light tiles (lazy-loaded via `IntersectionObserver`) showing all active & published `App\Models\Community` areas with `#BFA16A` golden highlights, clickable area pill links (`/area/{slug}`), and a **View full map →** fullscreen modal.
+- Included `partials.home-area-map` in `resources/views/home.blade.php` between `Featured Properties in Karachi` (`partials.home-listings`) and Long Content (`partials.island-overview`).
+- Excluded `.hmFullMapBtn` and `.hmFullModalClose` from the global golden button override in `resources/views/layouts/app.blade.php`.
