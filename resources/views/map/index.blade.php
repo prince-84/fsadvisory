@@ -8,26 +8,18 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
 <style>
     .fsMapPageWrap {
-        background: #f8fafc;
-        min-height: calc(100vh - 80px);
-        display: flex;
-        flex-direction: column;
+        background: #ffffff;
+        padding: 22px 0 42px;
     }
 
-    /* Filter Toolbar */
+    /* Filter Toolbar inside container (matching homes.me/map) */
     .fsMapFilterBar {
-        background: #ffffff;
-        border-top: 1px solid #e5e7eb;
-        border-bottom: 1px solid #e5e7eb;
-        padding: 10px 20px;
-        position: sticky;
-        top: 0;
+        background: transparent;
+        padding: 0 0 14px;
+        position: relative;
         z-index: 40;
-        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
     .fsMapFilterInner {
-        max-width: 1480px;
-        margin: 0 auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -50,45 +42,51 @@
     .fsMapModeToggle {
         display: inline-flex;
         align-items: center;
-        background: #f1f5f9;
-        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        border: 1px solid #d1d5db;
         border-radius: 999px;
         padding: 2px;
         flex-shrink: 0;
     }
-    .fsMapModeBtn {
+    .fsMapPageWrap button.fsMapModeBtn {
         border: none !important;
         background: transparent !important;
-        color: #475569 !important;
-        font-size: 12px !important;
+        background-color: transparent !important;
+        color: #374151 !important;
+        font-size: 12.5px !important;
         font-weight: 700 !important;
-        padding: 5px 11px !important;
+        padding: 5px 12px !important;
         border-radius: 999px !important;
         cursor: pointer;
         white-space: nowrap;
+        box-shadow: none !important;
         transition: all 0.2s ease;
     }
-    .fsMapModeBtn.is-active {
-        background: #111827 !important;
+    .fsMapPageWrap button.fsMapModeBtn.is-active {
+        background: #BFA16A !important;
+        background-color: #BFA16A !important;
         color: #ffffff !important;
-        box-shadow: 0 2px 6px rgba(17, 24, 39, 0.2);
+        box-shadow: 0 2px 6px rgba(191, 161, 106, 0.35) !important;
     }
-    .fsMapCatBtn {
-        border: 1px solid #e2e8f0 !important;
+    .fsMapPageWrap button.fsMapCatBtn {
+        border: 1px solid #d1d5db !important;
         background: #ffffff !important;
+        background-color: #ffffff !important;
         color: #1f2937 !important;
         font-size: 12.5px !important;
         font-weight: 600 !important;
-        padding: 6px 13px !important;
+        padding: 6px 14px !important;
         border-radius: 999px !important;
         cursor: pointer;
         white-space: nowrap;
         flex-shrink: 0;
+        box-shadow: none !important;
         transition: all 0.2s ease;
     }
-    .fsMapCatBtn:hover,
-    .fsMapCatBtn.is-active {
+    .fsMapPageWrap button.fsMapCatBtn:hover,
+    .fsMapPageWrap button.fsMapCatBtn.is-active {
         background: #BFA16A !important;
+        background-color: #BFA16A !important;
         border-color: #BFA16A !important;
         color: #ffffff !important;
     }
@@ -158,12 +156,15 @@
         border-radius: 999px;
     }
 
-    /* Map Canvas Stage */
+    /* Map Canvas Stage (Contained rounded frame like homes.me/map) */
     .fsMapStage {
         position: relative;
         width: 100%;
-        height: calc(100vh - 190px);
-        min-height: 520px;
+        height: 600px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #cbd5e1;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
         background: #e5e7eb;
     }
     #fsInteractiveMap {
@@ -395,13 +396,10 @@
 
     /* Price Legend Bar */
     .fsMapLegendBar {
-        background: #ffffff;
-        border-top: 1px solid #e5e7eb;
-        padding: 11px 20px;
+        background: transparent;
+        padding: 14px 0 0;
     }
     .fsMapLegendInner {
-        max-width: 1480px;
-        margin: 0 auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -414,12 +412,13 @@
         gap: 10px;
         flex-wrap: wrap;
     }
-    .fsMapLegendBtn {
+    .fsMapPageWrap button.fsMapLegendBtn {
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        background: #f8fafc !important;
-        border: 1px solid #e2e8f0 !important;
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        border: 1px solid #d1d5db !important;
         color: #1f2937 !important;
         border-radius: 999px !important;
         padding: 5px 12px !important;
@@ -427,10 +426,12 @@
         font-weight: 600 !important;
         cursor: pointer;
         white-space: nowrap;
+        box-shadow: none !important;
         transition: all 0.2s ease;
     }
-    .fsMapLegendBtn.is-active {
+    .fsMapPageWrap button.fsMapLegendBtn.is-active {
         background: #111827 !important;
+        background-color: #111827 !important;
         border-color: #111827 !important;
         color: #ffffff !important;
     }
@@ -446,8 +447,11 @@
     }
 
     @media (max-width: 768px) {
+        .fsMapPageWrap {
+            padding: 14px 0 28px;
+        }
         .fsMapFilterBar {
-            padding: 8px 10px;
+            padding: 0 0 10px;
         }
         .fsMapFilterInner {
             flex-direction: column;
@@ -489,14 +493,15 @@
 </style>
 
 <div class="fsMapPageWrap">
+  <div class="container">
     <!-- Filter Row -->
     <div class="fsMapFilterBar">
         <div class="fsMapFilterInner">
             <div class="fsMapFilterScroll" id="fsMapFilterScroll">
                 <!-- 2D / 3D Toggle -->
                 <div class="fsMapModeToggle" role="group" aria-label="Map Dimension">
-                    <button type="button" class="fsMapModeBtn is-active" id="btnMap2D" onclick="setMapDimension('2d')">2D</button>
-                    <button type="button" class="fsMapModeBtn" id="btnMap3D" onclick="setMapDimension('3d')">3D</button>
+                    <button type="button" class="fsMapModeBtn" id="btnMap2D" onclick="setMapDimension('2d')">2D</button>
+                    <button type="button" class="fsMapModeBtn is-active" id="btnMap3D" onclick="setMapDimension('3d')">3D</button>
                 </div>
 
                 <!-- Categories -->
@@ -619,7 +624,10 @@
             <div class="fsMapLegendHint">Legend par click karke price range filter karein</div>
         </div>
     </div>
+  </div>
 </div>
+
+@include('partials.footer')
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
@@ -633,7 +641,7 @@
     var selectedItemId = null;
     var projectMarkers = [];
     var areaMarkers = [];
-    var is3D = false;
+    var is3D = true;
 
     var fallbackStyle = {
         version: 8,
@@ -652,9 +660,9 @@
         container: 'fsInteractiveMap',
         style: 'https://tiles.openfreemap.org/styles/liberty',
         center: [67.0650, 24.8750],
-        zoom: 11.4,
-        pitch: 0,
-        bearing: 0,
+        zoom: 12.6,
+        pitch: 56,
+        bearing: -18,
         antialias: true
     });
 

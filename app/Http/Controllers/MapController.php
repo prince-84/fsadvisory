@@ -44,7 +44,7 @@ class MapController extends Controller
         $missingBedsCount = 0;
         $missingHandoverCount = 0;
 
-        foreach ($projects as $p) {
+        foreach ($projects as $idx => $p) {
             $rawBeds = $p->getHighlightValue(['bedroom', 'bedrooms', 'bed', 'beds', 'unit']);
             $rawHandover = $p->delivery_date;
 
@@ -55,9 +55,17 @@ class MapController extends Controller
                 $missingHandoverCount++;
             }
 
-            if ($p->latitude === null || $p->longitude === null || ((float) $p->latitude == 0.0 && (float) $p->longitude == 0.0)) {
+            $areaName = $p->community?->name ?? trim((string) $p->location);
+            $cityName = $p->community?->city?->name ?? 'Karachi';
+            $devName = $p->developer ?? ($p->developerRel?->name ?? '');
+
+            $hasManualCoords = ($p->latitude !== null && $p->longitude !== null && ((float) $p->latitude != 0.0 || (float) $p->longitude != 0.0));
+            if ($hasManualCoords) {
+                $lat = (float) $p->latitude;
+                $lng = (float) $p->longitude;
+            } else {
                 $missingLocationCount++;
-                continue;
+                [$lat, $lng] = $this->resolveFallbackCoords($areaName, (string) $p->location, $cityName, $idx);
             }
 
             $priceInfo = $this->parsePrice($p->price);
@@ -78,10 +86,6 @@ class MapController extends Controller
                 $cats[] = 'off_plan';
             }
 
-            $areaName = $p->community?->name ?? trim((string) $p->location);
-            $cityName = $p->community?->city?->name ?? 'Karachi';
-            $devName = $p->developer ?? ($p->developerRel?->name ?? '');
-
             $mapItems[] = [
                 'id'             => 'project-' . $p->id,
                 'source_type'    => 'project',
@@ -100,17 +104,24 @@ class MapController extends Controller
                 'area'           => $areaName,
                 'city'           => $cityName,
                 'developer'      => $devName,
-                'lat'            => (float) $p->latitude,
-                'lng'            => (float) $p->longitude,
+                'lat'            => $lat,
+                'lng'            => $lng,
                 'whatsapp_url'   => $this->buildWhatsappUrl($p->title, $p->url),
             ];
         }
 
-        foreach ($listings as $l) {
-            if ($l->latitude === null || $l->longitude === null || ((float) $l->latitude == 0.0 && (float) $l->longitude == 0.0)) {
-                continue;
-            }
+        foreach ($listings as $lIdx => $l) {
             $specs = $l->card_specs ?? [];
+            $areaName = $l->community?->name ?? ($specs['area'] ?? trim((string) $l->location));
+            $cityName = $l->community?->city?->name ?? ($specs['city'] ?? 'Karachi');
+            $hasManualCoords = ($l->latitude !== null && $l->longitude !== null && ((float) $l->latitude != 0.0 || (float) $l->longitude != 0.0));
+            if ($hasManualCoords) {
+                $lat = (float) $l->latitude;
+                $lng = (float) $l->longitude;
+            } else {
+                [$lat, $lng] = $this->resolveFallbackCoords($areaName, (string) $l->location, $cityName, 200 + $lIdx);
+            }
+
             $rawPrice = $l->price ?: ($specs['price'] ?? null);
             $rawBeds = $specs['bedrooms'] ?? null;
             $priceInfo = $this->parsePrice($rawPrice);
@@ -130,19 +141,26 @@ class MapController extends Controller
                 'beds_label'     => $rawBeds ?: null,
                 'handover_year'  => null,
                 'handover_label' => null,
-                'area'           => $l->community?->name ?? ($specs['area'] ?? trim((string) $l->location)),
-                'city'           => $l->community?->city?->name ?? ($specs['city'] ?? 'Karachi'),
+                'area'           => $areaName,
+                'city'           => $cityName,
                 'developer'      => '',
-                'lat'            => (float) $l->latitude,
-                'lng'            => (float) $l->longitude,
+                'lat'            => $lat,
+                'lng'            => $lng,
                 'whatsapp_url'   => $this->buildWhatsappUrl($l->title, $l->url),
             ];
         }
 
-        foreach ($plots as $pl) {
-            if ($pl->latitude === null || $pl->longitude === null || ((float) $pl->latitude == 0.0 && (float) $pl->longitude == 0.0)) {
-                continue;
+        foreach ($plots as $plIdx => $pl) {
+            $areaName = $pl->community?->name ?? trim((string) $pl->location);
+            $cityName = $pl->community?->city?->name ?? 'Karachi';
+            $hasManualCoords = ($pl->latitude !== null && $pl->longitude !== null && ((float) $pl->latitude != 0.0 || (float) $pl->longitude != 0.0));
+            if ($hasManualCoords) {
+                $lat = (float) $pl->latitude;
+                $lng = (float) $pl->longitude;
+            } else {
+                [$lat, $lng] = $this->resolveFallbackCoords($areaName, (string) $pl->location, $cityName, 400 + $plIdx);
             }
+
             $priceInfo = $this->parsePrice($pl->price);
 
             $mapItems[] = [
@@ -160,11 +178,11 @@ class MapController extends Controller
                 'beds_label'     => null,
                 'handover_year'  => null,
                 'handover_label' => null,
-                'area'           => $pl->community?->name ?? trim((string) $pl->location),
-                'city'           => $pl->community?->city?->name ?? 'Karachi',
+                'area'           => $areaName,
+                'city'           => $cityName,
                 'developer'      => '',
-                'lat'            => (float) $pl->latitude,
-                'lng'            => (float) $pl->longitude,
+                'lat'            => $lat,
+                'lng'            => $lng,
                 'whatsapp_url'   => $this->buildWhatsappUrl($pl->title, $pl->url),
             ];
         }
@@ -280,6 +298,65 @@ class MapController extends Controller
             return $m[1];
         }
         return null;
+    }
+
+    private function resolveFallbackCoords(string $areaName, string $locationText, string $cityName, int $idx): array
+    {
+        $knownCoords = [
+            'clifton'                    => [24.8138, 67.0299],
+            'do talwar'                  => [24.8285, 67.0345],
+            'dha phase 8'                => [24.7775, 67.0640],
+            'dha phase 7'                => [24.8035, 67.0665],
+            'dha phase 6'                => [24.7980, 67.0530],
+            'dha phase 5'                => [24.7920, 67.0390],
+            'dha'                        => [24.7937, 67.0644],
+            'hmr waterfront'             => [24.7690, 67.0430],
+            'gulshan-e-iqbal'            => [24.9204, 67.0942],
+            'gulistan-e-johar'           => [24.9180, 67.1310],
+            'scheme 33'                  => [24.9620, 67.1450],
+            'gulzar-e-hijri'             => [24.9495, 67.1380],
+            'north nazimabad'            => [24.9372, 67.0422],
+            'naya nazimabad'             => [24.9690, 66.9985],
+            'northern bypass'            => [25.0080, 67.0850],
+            'bahria town karachi'        => [25.0365, 67.3145],
+            'pechs'                      => [24.8719, 67.0598],
+            'i.i. chundrigar'            => [24.8495, 67.0075],
+            'm.a. jinnah'                => [24.8595, 67.0185],
+            'sultanabad'                 => [24.8408, 67.0128],
+            'university road'            => [24.9120, 67.0990],
+            'korangi creek'              => [24.8165, 67.1155],
+            'pidc'                       => [24.8442, 67.0265],
+            'super highway'              => [24.9720, 67.1680],
+            'jinnah international'       => [24.9065, 67.1608],
+            'jinnah avenue'              => [24.9090, 67.1850],
+            'memon goth'                 => [24.9310, 67.2240],
+            'shahrah-e-faisal'           => [24.8675, 67.0750],
+            'nazimabad'                  => [24.9125, 67.0315],
+            'tariq road'                 => [24.8712, 67.0565],
+            'malir'                      => [24.8937, 67.1965],
+            'korangi'                    => [24.8350, 67.1320],
+            'islamabad'                  => [33.6844, 73.0479],
+            'lahore'                     => [31.5204, 74.3587],
+        ];
+
+        $haystack = strtolower(trim($areaName . ' ' . $locationText . ' ' . $cityName));
+        $base = [24.8750, 67.0650];
+
+        foreach ($knownCoords as $key => $latLng) {
+            if ($haystack !== '' && str_contains($haystack, $key)) {
+                $base = $latLng;
+                break;
+            }
+        }
+
+        // Small deterministic spiral offset so projects in the same community don't stack on top of each other
+        $angle = ($idx * 137.5) * (M_PI / 180);
+        $radius = 0.0022 + (($idx % 5) * 0.0011);
+
+        return [
+            round($base[0] + sin($angle) * $radius, 6),
+            round($base[1] + cos($angle) * $radius, 6),
+        ];
     }
 
     private function buildWhatsappUrl(string $title, string $url): string
