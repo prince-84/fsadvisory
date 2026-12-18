@@ -320,11 +320,19 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 // Public Blog Routes
 Route::get('/blogs', function () {
+    $page = \App\Models\Page::with(['sections' => fn($q) => $q->orderBy('order')])
+        ->where('slug', 'blogs')
+        ->first();
+
+    if ($page && ($page->status === 'draft' || !$page->is_published)) {
+        abort(404);
+    }
+
     $blogs = \App\Models\Blog::where('is_published', true)
         ->where('status', 'publish')
         ->orderBy('created_at', 'desc')
         ->paginate(12);
-    return view('blogs.index', compact('blogs'));
+    return view('blogs.index', compact('blogs', 'page'));
 })->name('blogs.public.index');
 
 Route::get('/blog', fn() => redirect()->route('blogs.public.index'));

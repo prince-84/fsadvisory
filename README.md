@@ -7725,3 +7725,7 @@ php artisan optimize:clear
 
 ## Part 261 — Use Per-Page `pages.updated_at` for Last Checked Date
 - Updated `resources/views/partials/page-about.blade.php` to read `$updatedAtSource = $page?->updated_at ?? $projectObj?->updated_at;` instead of taking `max()` with `projects.updated_at` (which had been touched across all rows by schema/bulk operations), so every project detail page displays its true individual CMS update date.
+
+## Part 262 — Blog Main Page (/blogs) CMS Management (General, Hero, FAQ & SEO)
+- Created migration `2026_12_18_000002_seed_blogs_main_page_in_cms.php` seeding `blogs` in `pages` with `hero` and `faq` `page_sections` so **Manage > Pages** exposes General Settings, Hero Banner, Frequently Asked Questions, and SEO Metadata for `/blogs`.
+- Updated `/blogs` route in `routes/web.php` and `resources/views/blogs/index.blade.php` so any CRUD update to General, Hero, FAQ, or SEO in CMS immediately reflects on `/blogs`.

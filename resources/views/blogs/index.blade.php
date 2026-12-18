@@ -1,7 +1,42 @@
 @extends('layouts.app')
 
-@section('title', 'Insights & Articles | Blog')
-@section('meta_description', 'Explore the latest real estate updates, market insights, and lifestyle blogs.')
+@php
+    $page = $page ?? \App\Models\Page::with(['sections' => fn($q) => $q->orderBy('order')])->where('slug', 'blogs')->first();
+    $heroSec = $page?->sections?->firstWhere('section_key', 'hero');
+    $faqSec = $page?->sections?->firstWhere('section_key', 'faq');
+
+    $seoTitle = trim((string) ($page?->meta_title ?? '')) ?: 'Insights & Articles | Blog';
+    $seoDesc = trim((string) ($page?->meta_description ?? '')) ?: 'Explore the latest real estate updates, market insights, and lifestyle blogs.';
+    $seoOgImage = trim((string) ($page?->og_image ?? ''));
+    if ($seoOgImage !== '' && !str_starts_with($seoOgImage, 'http')) {
+        $seoOgImage = asset(ltrim($seoOgImage, '/'));
+    }
+
+    $heroActive = $heroSec ? (bool) $heroSec->is_active : true;
+    $heroContent = $heroSec?->content ?? [];
+    $heroBadge = trim((string) ($heroContent['badge'] ?? '')) ?: 'Editorial & Insights';
+    $heroTitle = trim((string) ($heroContent['title'] ?? '')) ?: (trim((string) ($page?->title ?? '')) ?: 'Latest Blogs & Articles');
+    $heroSubtitle = trim((string) ($heroContent['subtitle'] ?? '')) ?: 'Stay informed with in-depth analysis, investment opportunities, and property guides.';
+    $heroBg = trim((string) ($heroContent['bg_image'] ?? ''));
+    if ($heroBg !== '' && !str_starts_with($heroBg, 'http') && !str_starts_with($heroBg, '/')) {
+        $heroBg = asset(ltrim($heroBg, '/'));
+    }
+
+    $faqItems = [];
+    if ($faqSec && is_array($faqSec->content['items'] ?? null)) {
+        $faqItems = array_values(array_filter($faqSec->content['items'], function ($it) {
+            return is_array($it) && !empty(trim((string) ($it['question'] ?? '')));
+        }));
+    }
+    $faqHeading = trim((string) ($faqSec?->content['heading'] ?? '')) ?: 'Frequently Asked Questions';
+    $faqSubtitle = trim((string) ($faqSec?->content['subtitle'] ?? ''));
+@endphp
+
+@section('title', $seoTitle)
+@section('meta_description', $seoDesc)
+@if($seoOgImage !== '')
+    @section('og_image', $seoOgImage)
+@endif
 
 @section('content')
 <style>
@@ -199,14 +234,20 @@
 </style>
 
 <div class="blogsListingWrapper">
-    <!-- Hero Banner -->
-    <section class="blogsHero">
+    <!-- Hero Banner (CMS Managed) -->
+    @if($heroActive)
+    <section class="blogsHero" @if($heroBg !== '') style="background-image: linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.62)), url('{{ $heroBg }}'); background-size: cover; background-position: center;" @endif>
         <div class="blogsHeroContainer">
-            <span class="blogsHeroBadge">Editorial &amp; Insights</span>
-            <h1 class="blogsHeroTitle">Latest Blogs &amp; Articles</h1>
-            <p class="blogsHeroSubtitle">Stay informed with in-depth analysis, investment opportunities, and property guides.</p>
+            @if($heroBadge !== '')
+                <span class="blogsHeroBadge">{{ $heroBadge }}</span>
+            @endif
+            <h1 class="blogsHeroTitle">{{ $heroTitle }}</h1>
+            @if($heroSubtitle !== '')
+                <p class="blogsHeroSubtitle">{{ $heroSubtitle }}</p>
+            @endif
         </div>
     </section>
+    @endif
 
     <!-- Grid of Blogs -->
     <div class="blogsGridContainer">
@@ -241,5 +282,18 @@
             </div>
         @endif
     </div>
+
+    <!-- FAQ Section (CMS Managed) -->
+    @if($faqSec && $faqSec->is_active && count($faqItems) > 0)
+        <div style="margin-top: 56px;">
+            @include('partials.faq', [
+                'page'           => $page,
+                'slug'           => $page->slug,
+                'customFaqs'     => $faqItems,
+                'customHeading'  => $faqHeading,
+                'customSubtitle' => $faqSubtitle,
+            ])
+        </div>
+    @endif
 </div>
 @endsection
