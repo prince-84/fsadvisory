@@ -7665,3 +7665,7 @@ php artisan optimize:clear
 ## Part 246 — Contained /map Layout (homes.me/map Style) & Community Coordinate Fallback
 - Updated `MapController.php` so projects, listings, and plots without manual `latitude`/`longitude` in CMS automatically resolve to their linked Community/Area coordinates (with slight deterministic offset so pins don't overlap), showing all active items on the map immediately while preferring manual CMS coordinates whenever set.
 - Updated `resources/views/map/index.blade.php` to use a clean contained `.container` layout (`height: 600px`, `border-radius: 16px`), normal page scroll with `@include('partials.footer')`, 3D view enabled by default (`pitch: 56`, `bearing: -18`), and white inactive filter/legend pills matching `homes.me/map`.
+
+## Part 247 — Remove Duplicate Footer & Fix White Filter/Legend Pills on /map
+- Removed duplicate `@include('partials.footer')` from `resources/views/map/index.blade.php` (since `layouts/app.blade.php` already renders the footer).
+- Increased CSS specificity with `#fsMapPageWrap` ID selector so inactive filter and legend buttons stay crisp white instead of inheriting global golden button styles.

@@ -48,7 +48,7 @@
         padding: 2px;
         flex-shrink: 0;
     }
-    .fsMapPageWrap button.fsMapModeBtn {
+    #fsMapPageWrap button.fsMapModeBtn {
         border: none !important;
         background: transparent !important;
         background-color: transparent !important;
@@ -62,13 +62,13 @@
         box-shadow: none !important;
         transition: all 0.2s ease;
     }
-    .fsMapPageWrap button.fsMapModeBtn.is-active {
+    #fsMapPageWrap button.fsMapModeBtn.is-active {
         background: #BFA16A !important;
         background-color: #BFA16A !important;
         color: #ffffff !important;
         box-shadow: 0 2px 6px rgba(191, 161, 106, 0.35) !important;
     }
-    .fsMapPageWrap button.fsMapCatBtn {
+    #fsMapPageWrap button.fsMapCatBtn {
         border: 1px solid #d1d5db !important;
         background: #ffffff !important;
         background-color: #ffffff !important;
@@ -83,8 +83,8 @@
         box-shadow: none !important;
         transition: all 0.2s ease;
     }
-    .fsMapPageWrap button.fsMapCatBtn:hover,
-    .fsMapPageWrap button.fsMapCatBtn.is-active {
+    #fsMapPageWrap button.fsMapCatBtn:hover,
+    #fsMapPageWrap button.fsMapCatBtn.is-active {
         background: #BFA16A !important;
         background-color: #BFA16A !important;
         border-color: #BFA16A !important;
@@ -412,7 +412,7 @@
         gap: 10px;
         flex-wrap: wrap;
     }
-    .fsMapPageWrap button.fsMapLegendBtn {
+    #fsMapPageWrap button.fsMapLegendBtn {
         display: inline-flex;
         align-items: center;
         gap: 7px;
@@ -429,7 +429,7 @@
         box-shadow: none !important;
         transition: all 0.2s ease;
     }
-    .fsMapPageWrap button.fsMapLegendBtn.is-active {
+    #fsMapPageWrap button.fsMapLegendBtn.is-active {
         background: #111827 !important;
         background-color: #111827 !important;
         border-color: #111827 !important;
@@ -492,7 +492,7 @@
     }
 </style>
 
-<div class="fsMapPageWrap">
+<div id="fsMapPageWrap" class="fsMapPageWrap">
   <div class="container">
     <!-- Filter Row -->
     <div class="fsMapFilterBar">
@@ -626,8 +626,6 @@
     </div>
   </div>
 </div>
-
-@include('partials.footer')
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
