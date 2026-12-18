@@ -700,6 +700,8 @@ class PageController extends Controller
             'location'           => ['nullable', 'string', 'max:255'],
             'developer_id'       => ['nullable', 'exists:developers,id'],
             'community_id'       => ['nullable', 'exists:communities,id'],
+            'latitude'           => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude'          => ['nullable', 'numeric', 'between:-180,180'],
             'badges'             => ['nullable'],
             'card_image'         => ['nullable', 'string', 'max:500'],
             'meta_title'         => ['nullable', 'string', 'max:255'],
@@ -792,6 +794,13 @@ class PageController extends Controller
 
             if ($request->has('category')) {
                 $projectUpdates['category'] = trim((string) $request->input('category', '')) ?: null;
+            }
+
+            if ($request->has('latitude')) {
+                $projectUpdates['latitude'] = $request->filled('latitude') ? (float) $request->input('latitude') : null;
+            }
+            if ($request->has('longitude')) {
+                $projectUpdates['longitude'] = $request->filled('longitude') ? (float) $request->input('longitude') : null;
             }
 
             if ($request->hasFile('card_image_file')) {

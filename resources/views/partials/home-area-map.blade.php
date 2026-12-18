@@ -290,10 +290,10 @@
 
         <div class="hmMapShell">
             <div id="homeAreaLeafletMap"></div>
-            <button type="button" class="hmFullMapBtn" onclick="openHomeFullAreaMap()">
+            <a href="{{ url('/map') }}" class="hmFullMapBtn" style="text-decoration:none !important;">
                 <span>View full map</span>
                 <span class="hmFullMapArrow" aria-hidden="true">&rarr;</span>
-            </button>
+            </a>
         </div>
     </div>
 

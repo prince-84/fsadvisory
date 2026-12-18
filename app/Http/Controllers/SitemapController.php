@@ -267,6 +267,12 @@ class SitemapController extends Controller
                 'priority'   => '0.8',
             ],
             [
+                'path'       => 'map',
+                'slug_key'   => 'map',
+                'changefreq' => 'weekly',
+                'priority'   => '0.8',
+            ],
+            [
                 'path'       => 'contact-us',
                 'slug_key'   => 'contact-us',
                 'changefreq' => 'monthly',

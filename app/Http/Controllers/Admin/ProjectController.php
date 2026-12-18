@@ -62,6 +62,8 @@ class ProjectController extends Controller
             'developer_id'  => ['nullable', 'exists:developers,id'],
             'developer'     => ['nullable', 'string', 'max:255'],
             'community_id'  => ['nullable', 'exists:communities,id'],
+            'latitude'      => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude'     => ['nullable', 'numeric', 'between:-180,180'],
             'payment_plan'  => ['nullable', 'string', 'max:255'],
             'image'         => ['nullable', 'string', 'max:500'],
             'image_file'    => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,avif', 'max:5120'],
@@ -436,6 +438,8 @@ class ProjectController extends Controller
             'developer_id'       => $devId ?: null,
             'developer'          => $devName ?: ($extractedDeveloper ?? null),
             'community_id'       => $commId ?: null,
+            'latitude'           => $request->filled('latitude') ? (float) $request->input('latitude') : null,
+            'longitude'          => $request->filled('longitude') ? (float) $request->input('longitude') : null,
             'payment_plan'       => $extractedPaymentPlan ?? null,
             'image'              => $cardImage,
             'status'             => $status,
@@ -608,6 +612,8 @@ class ProjectController extends Controller
             'developer_id'  => ['nullable', 'exists:developers,id'],
             'developer'     => ['nullable', 'string', 'max:255'],
             'community_id'  => ['nullable', 'exists:communities,id'],
+            'latitude'      => ['nullable', 'numeric', 'between:-90,90'],
+            'longitude'     => ['nullable', 'numeric', 'between:-180,180'],
             'payment_plan'       => ['nullable', 'string', 'max:255'],
             'image'              => ['nullable', 'string', 'max:500'],
             'image_file'         => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,avif', 'max:5120'],
@@ -699,6 +705,13 @@ class ProjectController extends Controller
                 $validated['community_id'] = $matchedComm->id;
                 $validated['location'] = $matchedComm->name . ($matchedComm->city ? ', ' . $matchedComm->city->name : '');
             }
+        }
+
+        if ($request->has('latitude')) {
+            $validated['latitude'] = $request->filled('latitude') ? (float) $request->input('latitude') : null;
+        }
+        if ($request->has('longitude')) {
+            $validated['longitude'] = $request->filled('longitude') ? (float) $request->input('longitude') : null;
         }
 
         unset($validated['image_file']);

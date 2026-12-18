@@ -15,6 +15,8 @@ class Project extends Model implements Auditable
         'title',
         'slug',
         'location',
+        'latitude',
+        'longitude',
         'price',
         'delivery_date',
         'developer',
@@ -39,6 +41,8 @@ class Project extends Model implements Auditable
         'page_id'            => 'integer',
         'developer_id'       => 'integer',
         'community_id'       => 'integer',
+        'latitude'           => 'float',
+        'longitude'          => 'float',
         'badges'             => 'array',
     ];
 

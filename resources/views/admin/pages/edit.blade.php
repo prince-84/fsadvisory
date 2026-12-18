@@ -812,6 +812,16 @@
                                 </select>
                             </div>
 
+                            <!-- Latitude & Longitude (Map Coordinates) -->
+                            <div class="adm-field" style="margin-top: 14px;">
+                                <label class="adm-label" for="projectLatitude">Latitude <span style="font-weight: 400; color: #64748b; font-size: 12px;">(Map Pin)</span></label>
+                                <input type="number" step="any" id="projectLatitude" name="latitude" value="{{ old('latitude', $linkedProject->latitude ?? '') }}" placeholder="e.g. 24.8138" class="adm-input" style="width: 100%; border-radius: 8px;">
+                            </div>
+                            <div class="adm-field" style="margin-top: 14px;">
+                                <label class="adm-label" for="projectLongitude">Longitude <span style="font-weight: 400; color: #64748b; font-size: 12px;">(Map Pin)</span></label>
+                                <input type="number" step="any" id="projectLongitude" name="longitude" value="{{ old('longitude', $linkedProject->longitude ?? '') }}" placeholder="e.g. 67.0299" class="adm-input" style="width: 100%; border-radius: 8px;">
+                            </div>
+
                             <!-- Category Dropdown -->
                             <div class="adm-field" style="margin-top: 14px;">
                                 <label class="adm-label" for="projectCategory">Category <span style="font-weight: 400; color: #64748b; font-size: 12px;">(Filter Category)</span></label>

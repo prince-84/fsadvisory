@@ -16,6 +16,8 @@ class Plot extends Model
         'sq',
         'community_id',
         'location',
+        'latitude',
+        'longitude',
         'status',
         'is_active',
         'order',
@@ -23,6 +25,8 @@ class Plot extends Model
 
     protected $casts = [
         'badges'    => 'array',
+        'latitude'  => 'float',
+        'longitude' => 'float',
         'is_active' => 'boolean',
         'order'     => 'integer',
     ];

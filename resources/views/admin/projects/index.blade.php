@@ -486,6 +486,18 @@
                             <input type="hidden" name="location" id="add_prop_location" value="">
                         </div>
 
+                        <!-- Latitude & Longitude -->
+                        <div class="adm-field" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                            <div>
+                                <label class="adm-label">Latitude <span style="font-weight: 400; color: #64748b; font-size: 12px;">(Map Pin)</span></label>
+                                <input type="number" step="any" name="latitude" id="add_prop_latitude" class="adm-input" placeholder="e.g. 24.8138" style="width: 100%; border-radius: 8px;">
+                            </div>
+                            <div>
+                                <label class="adm-label">Longitude <span style="font-weight: 400; color: #64748b; font-size: 12px;">(Map Pin)</span></label>
+                                <input type="number" step="any" name="longitude" id="add_prop_longitude" class="adm-input" placeholder="e.g. 67.0299" style="width: 100%; border-radius: 8px;">
+                            </div>
+                        </div>
+
                         <!-- Developer -->
                         <div class="adm-field" style="margin-bottom: 20px;">
                             <label class="adm-label">Developer <span style="font-weight: 400; color: #64748b; font-size: 12px;">(Select Developer)</span></label>
@@ -1240,6 +1252,16 @@
                     </select>
                 </div>
 
+                <!-- Latitude & Longitude -->
+                <div>
+                    <label style="display: block; font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 5px; text-transform: uppercase;">Latitude (Map)</label>
+                    <input type="number" step="any" id="edit_latitude" name="latitude" class="adm-input" placeholder="e.g. 24.8138" style="width: 100%; border-radius: 8px;">
+                </div>
+                <div>
+                    <label style="display: block; font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 5px; text-transform: uppercase;">Longitude (Map)</label>
+                    <input type="number" step="any" id="edit_longitude" name="longitude" class="adm-input" placeholder="e.g. 67.0299" style="width: 100%; border-radius: 8px;">
+                </div>
+
                 <!-- Developer Dropdown -->
                 <div>
                     <label style="display: block; font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 5px; text-transform: uppercase;">Developer</label>
@@ -1776,6 +1798,11 @@
         if (devSelect) {
             devSelect.value = project.developer_id || '';
         }
+
+        const latEl = document.getElementById('edit_latitude');
+        if (latEl) latEl.value = (project.latitude !== null && project.latitude !== undefined) ? project.latitude : '';
+        const lngEl = document.getElementById('edit_longitude');
+        if (lngEl) lngEl.value = (project.longitude !== null && project.longitude !== undefined) ? project.longitude : '';
 
         document.getElementById('edit_image').value = project.image || '';
         document.getElementById('edit_status').value = project.status || (project.is_active ? 'publish' : 'draft');

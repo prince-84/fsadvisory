@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\CommunityController as AdminCommunityController;
 use App\Http\Controllers\Admin\DeveloperController as AdminDeveloperController;
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\AmenityController as AdminAmenityController;
+use App\Http\Controllers\MapController;
 use App\Http\Controllers\SitemapController;
 
 Route::get('/', function () {
@@ -370,6 +371,9 @@ Route::get('/developer/{slug}', function ($slug) {
     }
     return view('developers.show', compact('developer'));
 })->where('slug', '^[a-zA-Z0-9_\-\/% ]+$')->name('developers.public.show');
+
+// Dedicated Public Interactive Map Page (/map)
+Route::get('/map', [MapController::class, 'index'])->name('map.index');
 
 // Dedicated Public Projects Main Page (/projects)
 Route::get('/projects', function () {

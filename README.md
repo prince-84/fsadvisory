@@ -7643,3 +7643,21 @@ php artisan optimize:clear
 
 ## Part 244 — City Detail Page "Show More" Pagination on Featured Communities
 - Updated `resources/views/cities/show.blade.php` to display 9 cards (3 columns × 3 rows) initially on desktop and 3 cards initially on mobile (`<= 768px`), with a golden **Show More** button matching the Projects main page (`showMoreProjectsBtn`) that reveals 9 cards per click on desktop and 3 cards per click on mobile.
+
+## Part 245 — Interactive /map Page (2D/3D MapLibre, Filters, CMS Lat/Lng & Sitemap) — Local Only
+- Created migration `2026_12_18_000001_add_latitude_longitude_to_projects_listings_plots_tables.php` adding nullable `latitude` and `longitude` (`decimal(10,7)`) to `projects`, `listings`, and `plots`.
+- Updated `Project`, `Listing`, `Plot` models, `Admin\ProjectController` (`store`, `update`), `Admin\PageController` (`update`), `admin/projects/index.blade.php`, and `admin/pages/edit.blade.php` with Latitude & Longitude CMS fields.
+- Created `App\Http\Controllers\MapController` and `resources/views/map/index.blade.php` with MapLibre GL JS (OpenFreeMap Liberty 2D/3D + OSM fallback), category/beds/handover/price/search filters, live `"X of Y projects"` counter, black project labels with price-tier dots (`green`/`orange`/`red`/`grey`), non-clickable white area labels, zoom-out dot collapse, side/bottom project detail card, clickable price legend, mobile 350px horizontal scroll filters + 70vh+ map + bottom card, and SEO title/meta/canonical.
+- Added `/map` route in `routes/web.php`, added `/map` under `pageSitemap()` in `SitemapController.php`, and linked Home page's **View full map** button (`partials/home-area-map.blade.php`) to `/map`.
+
+## Part 243 — Mobile Font & Card Padding Adjustment on Payment Plan Section
+- Added responsive mobile font sizes and card padding under `@media (max-width: 768px)` and `@media (max-width: 480px)` in `resources/views/partials/page-payment-plan.blade.php` (`.fsPaymentCardPercentage` scaled from `26px` down to `18.5px` / `17.5px`, plus compact label/note/subtitle/progress bar sizing) so payment breakdown values fit cleanly on mobile screens without awkward wrapping.
+
+## Part 244 — City Detail Page "Show More" Pagination on Featured Communities
+- Updated `resources/views/cities/show.blade.php` to display 9 cards (3 columns × 3 rows) initially on desktop and 3 cards initially on mobile (`<= 768px`), with a golden **Show More** button matching the Projects main page (`showMoreProjectsBtn`) that reveals 9 cards per click on desktop and 3 cards per click on mobile.
+
+## Part 245 — Interactive /map Page (2D/3D MapLibre, Filters, CMS Lat/Lng & Sitemap) — Local Only
+- Created migration `2026_12_18_000001_add_latitude_longitude_to_projects_listings_plots_tables.php` adding nullable `latitude` and `longitude` (`decimal(10,7)`) to `projects`, `listings`, and `plots`.
+- Updated `Project`, `Listing`, `Plot` models, `Admin\ProjectController` (`store`, `update`), `Admin\PageController` (`update`), `admin/projects/index.blade.php`, and `admin/pages/edit.blade.php` with Latitude & Longitude CMS fields.
+- Created `App\Http\Controllers\MapController` and `resources/views/map/index.blade.php` with MapLibre GL JS (OpenFreeMap Liberty 2D/3D + OSM fallback), category/beds/handover/price/search filters, live `"X of Y projects"` counter, black project labels with price-tier dots (`green`/`orange`/`red`/`grey`), non-clickable white area labels, zoom-out dot collapse, side/bottom project detail card, clickable price legend, mobile 350px horizontal scroll filters + 70vh+ map + bottom card, and SEO title/meta/canonical.
+- Added `/map` route in `routes/web.php`, added `/map` under `pageSitemap()` in `SitemapController.php`, and linked Home page's **View full map** button (`partials/home-area-map.blade.php`) to `/map`.
