@@ -7697,3 +7697,7 @@ php artisan optimize:clear
   - Bottom-right 2×4 D-pad (`◀ ▶ ▲ ▼ + - 2D/3D N`).
   - Bottom action bar (`i`, `Main Roads`, `Cars`, `Shadows`, `Reset view`, `Full screen`).
 - Excluded the new map control button classes in `resources/views/layouts/app.blade.php` so inactive buttons remain white and turn `#BFA16A` golden on hover/active.
+
+## Part 255 — Rotate/Tilt on 2x4 Nav Pad & Single Floating Search Inside /map
+- Updated `resources/views/map/index.blade.php` so the bottom-right `◀`/`▶` buttons rotate the map (`rotateMapBy(±25)`) and `▲`/`▼` adjust 3D tilt (`pitchMapBy(±10)`), matching `homes.me/map`.
+- Removed the duplicate outer `#filterSearch` input from the top filter bar so only the single floating search input (`#floatingMapSearch`) inside the map remains, and collapsed the `Day/Sunset/Night` popover by default until `10:00 AM` is clicked.

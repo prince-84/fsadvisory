@@ -796,9 +796,6 @@
                     <option value="100000000">Up to PKR 10 Crore</option>
                 </select>
 
-                <!-- Search -->
-                <input type="search" id="filterSearch" class="fsMapSearchInput" placeholder="Search project, developer, area..." oninput="applyMapFilters()" aria-label="Search projects">
-
                 <button type="button" id="btnResetFilters" class="fsMapResetBtn" onclick="resetAllMapFilters()">Clear &times;</button>
             </div>
 
@@ -815,7 +812,7 @@
 
         <!-- Floating Top-Left Search (matching reference) -->
         <div class="fsMapFloatingSearch">
-            <input type="search" id="floatingMapSearch" placeholder="Search the projects on this map" oninput="syncSearchFromFloating(this.value)" aria-label="Search projects on map">
+            <input type="search" id="floatingMapSearch" placeholder="Search the projects on this map" oninput="applyMapFilters()" aria-label="Search projects on map">
         </div>
 
         <!-- Floating Top-Right Day / Sunset / Night + Time Slider -->
@@ -824,7 +821,7 @@
                 <span id="timeSunIcon" aria-hidden="true">&#9728;</span>
                 <span id="timePillText">10:00 AM</span>
             </button>
-            <div id="fsMapTimePopover" class="fsMapTimePopover is-open">
+            <div id="fsMapTimePopover" class="fsMapTimePopover">
                 <div class="fsMapDayGroup">
                     <button type="button" class="fsMapDayBtn is-active" data-mode="day" onclick="setLightingMode('day')">Day</button>
                     <button type="button" class="fsMapDayBtn" data-mode="sunset" onclick="setLightingMode('sunset')">Sunset</button>
@@ -835,12 +832,12 @@
             </div>
         </div>
 
-        <!-- Bottom-Right 2x4 Navigation Pad (matching reference) -->
+        <!-- Bottom-Right 2x4 Navigation Pad (matching reference: rotate left/right, tilt up/down) -->
         <div class="fsMapNavPad" aria-label="Map navigation controls">
-            <button type="button" class="fsMapPadBtn" onclick="panMapBy(-120, 0)" title="Pan Left">&#9664;</button>
-            <button type="button" class="fsMapPadBtn" onclick="panMapBy(120, 0)" title="Pan Right">&#9654;</button>
-            <button type="button" class="fsMapPadBtn" onclick="panMapBy(0, -100)" title="Pan Up">&#9650;</button>
-            <button type="button" class="fsMapPadBtn" onclick="panMapBy(0, 100)" title="Pan Down">&#9660;</button>
+            <button type="button" class="fsMapPadBtn" onclick="rotateMapBy(-25)" title="Rotate Left">&#9664;</button>
+            <button type="button" class="fsMapPadBtn" onclick="rotateMapBy(25)" title="Rotate Right">&#9654;</button>
+            <button type="button" class="fsMapPadBtn" onclick="pitchMapBy(10)" title="Tilt Up (3D)">&#9650;</button>
+            <button type="button" class="fsMapPadBtn" onclick="pitchMapBy(-10)" title="Tilt Down (Flat)">&#9660;</button>
             <button type="button" class="fsMapPadBtn" onclick="zoomMapBy(1)" title="Zoom In">+</button>
             <button type="button" class="fsMapPadBtn" onclick="zoomMapBy(-1)" title="Zoom Out">&minus;</button>
             <button type="button" class="fsMapPadBtn" id="padModeBtn" onclick="setMapDimension(window.__fsMapIs3D ? '2d' : '3d')" title="Toggle 2D/3D">2D</button>
@@ -1147,8 +1144,12 @@
         }
     }
 
-    window.panMapBy = function (dx, dy) {
-        map.panBy([dx, dy], { duration: 280 });
+    window.rotateMapBy = function (deg) {
+        map.easeTo({ bearing: map.getBearing() + deg, duration: 350 });
+    };
+    window.pitchMapBy = function (deg) {
+        var nextPitch = Math.max(0, Math.min(75, map.getPitch() + deg));
+        map.easeTo({ pitch: nextPitch, duration: 320 });
     };
     window.zoomMapBy = function (delta) {
         if (delta > 0) map.zoomIn({ duration: 250 });
@@ -1300,7 +1301,6 @@
         document.getElementById('filterBeds').value = '';
         document.getElementById('filterHandover').value = '';
         document.getElementById('filterPrice').value = '';
-        document.getElementById('filterSearch').value = '';
         var fSearch = document.getElementById('floatingMapSearch');
         if (fSearch) fSearch.value = '';
         applyMapFilters();
@@ -1310,11 +1310,8 @@
         var bedsVal = document.getElementById('filterBeds').value;
         var handoverVal = document.getElementById('filterHandover').value;
         var priceMax = document.getElementById('filterPrice').value;
-        var searchVal = (document.getElementById('filterSearch').value || '').trim().toLowerCase();
         var fSearch = document.getElementById('floatingMapSearch');
-        if (fSearch && fSearch.value.trim().toLowerCase() !== searchVal) {
-            fSearch.value = document.getElementById('filterSearch').value;
-        }
+        var searchVal = (fSearch ? fSearch.value : '').trim().toLowerCase();
 
         var hasAnyFilter = (activeCategory !== 'all' || activeTier !== '' || bedsVal !== '' || handoverVal !== '' || priceMax !== '' || searchVal !== '');
         document.getElementById('btnResetFilters').classList.toggle('is-visible', hasAnyFilter);
