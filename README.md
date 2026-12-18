@@ -7592,3 +7592,6 @@ php artisan optimize:clear
 
 ## Part 231 — Watch Stories WhatsApp-Style Progress Fill & Auto-Advance
 - Updated `resources/views/partials/home-watch-stories.blade.php` with real-time `#BFA16A` golden progress bar fill (`hwModalProgressFill`) synced to `<video>` playback (`timeupdate` + `ended`), automatically advancing to the next story when a video completes (and closing after the last story).
+
+## Part 232 — Home Listings Card WhatsApp Button Golden Hover
+- Updated `.homeListingsSection .hlWaBtn:hover` in `resources/views/partials/home-listings.blade.php` from `#16a34a` green to `#BFA16A !important` golden to match project and listing catalog cards across the site.

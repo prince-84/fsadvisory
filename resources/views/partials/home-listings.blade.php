@@ -234,9 +234,14 @@
             transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
         .homeListingsSection .hlWaBtn:hover {
-            background: #16a34a;
-            border-color: #16a34a;
+            background: #BFA16A !important;
+            border-color: #BFA16A !important;
             color: #ffffff !important;
+        }
+        .homeListingsSection .hlWaBtn:hover span,
+        .homeListingsSection .hlWaBtn:hover svg {
+            color: #ffffff !important;
+            fill: #ffffff !important;
         }
         .homeListingsSection .hlShowMoreWrap {
             text-align: center;
