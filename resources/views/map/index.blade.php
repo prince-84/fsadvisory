@@ -179,6 +179,9 @@
         height: 100%;
         transition: filter 0.35s ease;
     }
+    #fsMapPageWrap .maplibregl-ctrl-attrib {
+        display: none !important;
+    }
     .fsMapAtmosphere {
         position: absolute;
         inset: 0;
@@ -969,7 +972,8 @@
         zoom: 12.6,
         pitch: 56,
         bearing: -18,
-        antialias: true
+        antialias: true,
+        attributionControl: false
     });
     window.__fsMapIs3D = true;
 

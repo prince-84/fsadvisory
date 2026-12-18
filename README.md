@@ -7710,3 +7710,6 @@ php artisan optimize:clear
 
 ## Part 258 — Keep Only Reset View & Full Screen in /map Bottom Bar
 - Removed `i`, `Main Roads`, `Cars`, and `Shadows` buttons from `.fsMapActionsBar` in `resources/views/map/index.blade.php` so only **Reset view** and **Full screen** remain below the map.
+
+## Part 259 — Remove MapLibre Attribution Watermark on /map
+- Set `attributionControl: false` on `maplibregl.Map` and hid `.maplibregl-ctrl-attrib` in `resources/views/map/index.blade.php` so the bottom-right MapLibre/OpenFreeMap attribution bar is removed.
