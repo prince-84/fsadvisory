@@ -989,7 +989,7 @@
         add3DBuildingsLayer();
         renderAreaLabels();
         applyMapFilters();
-        startAnimatedCars();
+        // startAnimatedCars(); // Temporarily hidden; code preserved for future work
     });
 
     function renderAreaLabels() {

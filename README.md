@@ -7742,3 +7742,6 @@ php artisan optimize:clear
 
 ## Part 266 — Zoom-Responsive Cars (Dots When Zoomed Out, Rotated Cars When Zoomed In)
 - Upgraded `startAnimatedCars()` in `resources/views/map/index.blade.php` with zoom-interpolated layers: glowing traffic dots (`fs-cars-dots` + `fs-cars-glow`) when zoomed out (`zoom < 14`), seamlessly transitioning into road-bearing-rotated SDF car shapes (`fs-cars-sprites`) when zoomed in (`zoom >= 13.5`).
+
+## Part 267 — Temporarily Hide Animated Cars on /map (Code Preserved)
+- Commented out `startAnimatedCars()` inside `map.on('load')` in `resources/views/map/index.blade.php` so cars are hidden on the map for now while keeping all routes, sprite generator, and animation code preserved for future refinement.
