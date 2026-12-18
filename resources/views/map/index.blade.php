@@ -168,11 +168,20 @@
         box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
         background: #e5e7eb;
     }
-    .fsMapStage:fullscreen {
-        border-radius: 0;
-        border: none;
+    #fsMapFullscreenWrap:fullscreen {
+        background: #ffffff;
+        padding: 12px 18px;
         width: 100vw;
         height: 100vh;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+    #fsMapFullscreenWrap:fullscreen .fsMapStage {
+        flex: 1;
+        height: auto !important;
+        min-height: 0;
     }
     #fsInteractiveMap {
         width: 100%;
@@ -403,33 +412,6 @@
     #fsMapPageWrap button.fsMapFullscreenBtn:hover {
         background: #a58652 !important;
         background-color: #a58652 !important;
-    }
-    #fsMapPageWrap button.fsMapExitFsBtn {
-        display: none !important;
-        position: absolute;
-        bottom: 16px;
-        left: 16px;
-        z-index: 35;
-        align-items: center;
-        gap: 6px;
-        background: #111827 !important;
-        background-color: #111827 !important;
-        color: #ffffff !important;
-        border: 1.5px solid #BFA16A !important;
-        border-radius: 999px !important;
-        padding: 8px 16px !important;
-        font-size: 13px !important;
-        font-weight: 700 !important;
-        cursor: pointer;
-        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35) !important;
-        white-space: nowrap;
-    }
-    #fsMapPageWrap button.fsMapExitFsBtn:hover {
-        background: #BFA16A !important;
-        background-color: #BFA16A !important;
-    }
-    .fsMapStage:fullscreen button.fsMapExitFsBtn {
-        display: inline-flex !important;
     }
 
     /* Project Black Pill Marker */
@@ -780,7 +762,7 @@
 </style>
 
 <div id="fsMapPageWrap" class="fsMapPageWrap">
-  <div class="container">
+  <div class="container" id="fsMapFullscreenWrap">
     <!-- Filter Row -->
     <div class="fsMapFilterBar">
         <div class="fsMapFilterInner">
@@ -874,9 +856,6 @@
             <button type="button" class="fsMapPadBtn" onclick="resetNorthBearing()" title="Reset North">N</button>
         </div>
 
-        <!-- Exit Fullscreen Button (visible only in fullscreen mode) -->
-        <button type="button" class="fsMapExitFsBtn" onclick="toggleMapFullscreen()" aria-label="Exit full screen">&times; Exit Full Screen</button>
-
         <!-- Info Tooltip Box -->
         <div id="fsMapInfoBox" class="fsMapInfoBox">
             <strong>FS Advisory Pakistan Map</strong><br>
@@ -931,7 +910,7 @@
         <div class="fsMapLegendInner">
             <div class="fsMapActionsBar">
                 <button type="button" class="fsMapBottomBtn" onclick="resetMapView()">Reset view</button>
-                <button type="button" class="fsMapFullscreenBtn" onclick="toggleMapFullscreen()">&#x26F6; Full screen</button>
+                <button type="button" id="btnMapFullscreen" class="fsMapFullscreenBtn" onclick="toggleMapFullscreen()">&#x26F6; Full screen</button>
             </div>
         </div>
     </div>
@@ -1276,14 +1255,21 @@
     };
 
     window.toggleMapFullscreen = function () {
-        var stage = document.getElementById('fsMapStage');
-        if (!stage) return;
+        var wrap = document.getElementById('fsMapFullscreenWrap');
+        if (!wrap) return;
         if (!document.fullscreenElement) {
-            stage.requestFullscreen?.();
+            wrap.requestFullscreen?.();
         } else {
             document.exitFullscreen?.();
         }
     };
+    document.addEventListener('fullscreenchange', function () {
+        var btn = document.getElementById('btnMapFullscreen');
+        if (btn) {
+            btn.innerHTML = document.fullscreenElement ? '&#x2715; Exit full screen' : '&#x26F6; Full screen';
+        }
+        setTimeout(function () { map.resize(); }, 80);
+    });
 
     window.setCategoryFilter = function (cat, btnEl) {
         activeCategory = cat;

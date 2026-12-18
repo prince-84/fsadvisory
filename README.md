@@ -7713,3 +7713,6 @@ php artisan optimize:clear
 
 ## Part 259 — Remove MapLibre Attribution Watermark on /map
 - Set `attributionControl: false` on `maplibregl.Map` and hid `.maplibregl-ctrl-attrib` in `resources/views/map/index.blade.php` so the bottom-right MapLibre/OpenFreeMap attribution bar is removed.
+
+## Part 260 — Fullscreen Wrapper & Bottom "Exit full screen" Toggle on /map
+- Updated `resources/views/map/index.blade.php` so `#fsMapFullscreenWrap` (filters + map + bottom bar) enters fullscreen together and `#btnMapFullscreen` switches between `⛶ Full screen` and `✕ Exit full screen` on `fullscreenchange`, matching the `homes.me/map` layout.
