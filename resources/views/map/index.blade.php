@@ -161,16 +161,245 @@
     .fsMapStage {
         position: relative;
         width: 100%;
-        height: 600px;
+        height: 620px;
         border-radius: 16px;
         overflow: hidden;
         border: 1px solid #cbd5e1;
         box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
         background: #e5e7eb;
     }
+    .fsMapStage:fullscreen {
+        border-radius: 0;
+        border: none;
+        width: 100vw;
+        height: 100vh;
+    }
     #fsInteractiveMap {
         width: 100%;
         height: 100%;
+        transition: filter 0.35s ease;
+    }
+    .fsMapAtmosphere {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        transition: background 0.35s ease, opacity 0.35s ease;
+        opacity: 0;
+    }
+    .fsMapFloatingSearch {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 25;
+        width: min(290px, calc(100vw - 150px));
+    }
+    .fsMapFloatingSearch input {
+        width: 100%;
+        height: 40px;
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        background: rgba(255, 255, 255, 0.96);
+        color: #111827;
+        padding: 0 16px;
+        font-size: 13px;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+        outline: none;
+    }
+    .fsMapFloatingSearch input:focus {
+        border-color: #BFA16A;
+    }
+
+    /* Top-Right Day / Sunset / Night Control */
+    .fsMapTimeWrap {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 25;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+    }
+    #fsMapPageWrap button.fsMapTimePillBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid rgba(191, 161, 106, 0.55) !important;
+        border-radius: 999px !important;
+        padding: 7px 14px !important;
+        font-size: 12.5px !important;
+        font-weight: 700 !important;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14) !important;
+        white-space: nowrap;
+    }
+    .fsMapTimePopover {
+        display: none;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.97);
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 8px 12px;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+        backdrop-filter: blur(6px);
+    }
+    .fsMapTimePopover.is-open {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .fsMapDayGroup {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+    #fsMapPageWrap button.fsMapDayBtn {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #374151 !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 8px !important;
+        padding: 5px 10px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        cursor: pointer;
+        box-shadow: none !important;
+        white-space: nowrap;
+    }
+    #fsMapPageWrap button.fsMapDayBtn:hover,
+    #fsMapPageWrap button.fsMapDayBtn.is-active {
+        background: #BFA16A !important;
+        background-color: #BFA16A !important;
+        border-color: #BFA16A !important;
+        color: #ffffff !important;
+    }
+    .fsMapTimeSlider {
+        width: 110px;
+        accent-color: #BFA16A;
+        cursor: pointer;
+    }
+    .fsMapTimeLabel {
+        font-size: 12px;
+        font-weight: 700;
+        color: #111827;
+        min-width: 58px;
+        text-align: right;
+    }
+
+    /* Bottom-Right 2x4 Navigation Pad (matching homes.me/map) */
+    .fsMapNavPad {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        z-index: 25;
+        display: grid;
+        grid-template-columns: repeat(2, 34px);
+        gap: 4px;
+        background: rgba(255, 255, 255, 0.92);
+        padding: 6px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+    }
+    #fsMapPageWrap button.fsMapPadBtn {
+        width: 34px !important;
+        height: 30px !important;
+        padding: 0 !important;
+        border-radius: 7px !important;
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #e2e8f0 !important;
+        font-size: 12px !important;
+        font-weight: 800 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer;
+        box-shadow: none !important;
+    }
+    #fsMapPageWrap button.fsMapPadBtn:hover,
+    #fsMapPageWrap button.fsMapPadBtn.is-active {
+        background: #BFA16A !important;
+        background-color: #BFA16A !important;
+        border-color: #BFA16A !important;
+        color: #ffffff !important;
+    }
+
+    /* Info Box */
+    .fsMapInfoBox {
+        position: absolute;
+        bottom: 14px;
+        left: 14px;
+        z-index: 24;
+        max-width: 300px;
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 12px;
+        color: #334155;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+        display: none;
+    }
+    .fsMapInfoBox.is-open {
+        display: block;
+    }
+
+    /* Bottom Action Buttons Row */
+    .fsMapActionsBar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    #fsMapPageWrap button.fsMapBottomBtn {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px;
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #1f2937 !important;
+        border: 1px solid #d1d5db !important;
+        border-radius: 999px !important;
+        padding: 6px 13px !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: none !important;
+        transition: all 0.2s ease;
+    }
+    #fsMapPageWrap button.fsMapBottomBtn:hover,
+    #fsMapPageWrap button.fsMapBottomBtn.is-active {
+        background: #BFA16A !important;
+        background-color: #BFA16A !important;
+        border-color: #BFA16A !important;
+        color: #ffffff !important;
+    }
+    #fsMapPageWrap button.fsMapFullscreenBtn {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px;
+        background: #BFA16A !important;
+        background-color: #BFA16A !important;
+        color: #ffffff !important;
+        border: 1px solid #BFA16A !important;
+        border-radius: 999px !important;
+        padding: 6px 15px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        cursor: pointer;
+        white-space: nowrap;
+        box-shadow: 0 3px 10px rgba(191, 161, 106, 0.3) !important;
+    }
+    #fsMapPageWrap button.fsMapFullscreenBtn:hover {
+        background: #a58652 !important;
+        background-color: #a58652 !important;
     }
 
     /* Project Black Pill Marker */
@@ -478,6 +707,26 @@
             height: 72vh;
             min-height: 70vh;
         }
+        .fsMapFloatingSearch {
+            width: calc(100% - 135px);
+            top: 10px;
+            left: 10px;
+        }
+        .fsMapFloatingSearch input {
+            height: 36px;
+            font-size: 12px;
+        }
+        .fsMapTimeWrap {
+            top: 10px;
+            right: 10px;
+        }
+        .fsMapTimePopover {
+            max-width: calc(100vw - 40px);
+        }
+        .fsMapNavPad {
+            right: 10px;
+            bottom: 10px;
+        }
         .fsMapDetailCard {
             position: fixed;
             top: auto;
@@ -560,8 +809,49 @@
     </div>
 
     <!-- Interactive Map Stage -->
-    <div class="fsMapStage">
+    <div class="fsMapStage" id="fsMapStage">
         <div id="fsInteractiveMap"></div>
+        <div id="fsMapAtmosphere" class="fsMapAtmosphere"></div>
+
+        <!-- Floating Top-Left Search (matching reference) -->
+        <div class="fsMapFloatingSearch">
+            <input type="search" id="floatingMapSearch" placeholder="Search the projects on this map" oninput="syncSearchFromFloating(this.value)" aria-label="Search projects on map">
+        </div>
+
+        <!-- Floating Top-Right Day / Sunset / Night + Time Slider -->
+        <div class="fsMapTimeWrap">
+            <button type="button" id="btnTimeToggle" class="fsMapTimePillBtn" onclick="toggleTimePopover()">
+                <span id="timeSunIcon" aria-hidden="true">&#9728;</span>
+                <span id="timePillText">10:00 AM</span>
+            </button>
+            <div id="fsMapTimePopover" class="fsMapTimePopover is-open">
+                <div class="fsMapDayGroup">
+                    <button type="button" class="fsMapDayBtn is-active" data-mode="day" onclick="setLightingMode('day')">Day</button>
+                    <button type="button" class="fsMapDayBtn" data-mode="sunset" onclick="setLightingMode('sunset')">Sunset</button>
+                    <button type="button" class="fsMapDayBtn" data-mode="night" onclick="setLightingMode('night')">Night</button>
+                </div>
+                <input type="range" id="fsMapTimeSlider" class="fsMapTimeSlider" min="6" max="22" step="1" value="10" oninput="onTimeSliderChange(this.value)" aria-label="Time of day">
+                <span id="timeSliderLabel" class="fsMapTimeLabel">10:00 AM</span>
+            </div>
+        </div>
+
+        <!-- Bottom-Right 2x4 Navigation Pad (matching reference) -->
+        <div class="fsMapNavPad" aria-label="Map navigation controls">
+            <button type="button" class="fsMapPadBtn" onclick="panMapBy(-120, 0)" title="Pan Left">&#9664;</button>
+            <button type="button" class="fsMapPadBtn" onclick="panMapBy(120, 0)" title="Pan Right">&#9654;</button>
+            <button type="button" class="fsMapPadBtn" onclick="panMapBy(0, -100)" title="Pan Up">&#9650;</button>
+            <button type="button" class="fsMapPadBtn" onclick="panMapBy(0, 100)" title="Pan Down">&#9660;</button>
+            <button type="button" class="fsMapPadBtn" onclick="zoomMapBy(1)" title="Zoom In">+</button>
+            <button type="button" class="fsMapPadBtn" onclick="zoomMapBy(-1)" title="Zoom Out">&minus;</button>
+            <button type="button" class="fsMapPadBtn" id="padModeBtn" onclick="setMapDimension(window.__fsMapIs3D ? '2d' : '3d')" title="Toggle 2D/3D">2D</button>
+            <button type="button" class="fsMapPadBtn" onclick="resetNorthBearing()" title="Reset North">N</button>
+        </div>
+
+        <!-- Info Tooltip Box -->
+        <div id="fsMapInfoBox" class="fsMapInfoBox">
+            <strong>FS Advisory Pakistan Map</strong><br>
+            Pins color price ke hisaab se hain. Kisi bhi black project pin par click karke details aur WhatsApp option dekhen.
+        </div>
 
         <div id="fsMapEmptyToast" class="fsMapEmptyToast">
             @if(count($mapItems) === 0)
@@ -606,7 +896,7 @@
         </aside>
     </div>
 
-    <!-- Price Color Legend -->
+    <!-- Price Legend + Map Action Buttons Bar -->
     <div class="fsMapLegendBar">
         <div class="fsMapLegendInner">
             <div class="fsMapLegendItems">
@@ -627,7 +917,14 @@
                     <span>Grey = Price on request</span>
                 </button>
             </div>
-            <div class="fsMapLegendHint">Legend par click karke price range filter karein</div>
+            <div class="fsMapActionsBar">
+                <button type="button" class="fsMapBottomBtn" id="btnMapInfo" onclick="toggleMapInfoBox(this)" title="Map info">i</button>
+                <button type="button" class="fsMapBottomBtn" id="btnTransitLines" onclick="toggleTransitLines(this)">Main Roads</button>
+                <button type="button" class="fsMapBottomBtn" id="btnCarsAnim" onclick="toggleTrafficCars(this)">Cars</button>
+                <button type="button" class="fsMapBottomBtn is-active" id="btnShadows" onclick="toggleShadows(this)">Shadows</button>
+                <button type="button" class="fsMapBottomBtn" onclick="resetMapView()">Reset view</button>
+                <button type="button" class="fsMapFullscreenBtn" onclick="toggleMapFullscreen()">&#x26F6; Full screen</button>
+            </div>
         </div>
     </div>
   </div>
@@ -669,8 +966,7 @@
         bearing: -18,
         antialias: true
     });
-
-    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+    window.__fsMapIs3D = true;
 
     map.on('error', function (e) {
         if (e && e.error && String(e.error.message || '').toLowerCase().indexOf('style') !== -1) {
@@ -761,8 +1057,11 @@
 
     window.setMapDimension = function (mode) {
         is3D = (mode === '3d');
+        window.__fsMapIs3D = is3D;
         document.getElementById('btnMap2D').classList.toggle('is-active', !is3D);
         document.getElementById('btnMap3D').classList.toggle('is-active', is3D);
+        var padBtn = document.getElementById('padModeBtn');
+        if (padBtn) padBtn.textContent = is3D ? '2D' : '3D';
 
         if (is3D) {
             add3DBuildingsLayer();
@@ -778,6 +1077,198 @@
                 bearing: 0,
                 duration: 600
             });
+        }
+    };
+
+    window.syncSearchFromFloating = function (val) {
+        var topInput = document.getElementById('filterSearch');
+        if (topInput && topInput.value !== val) topInput.value = val;
+        applyMapFilters();
+    };
+
+    window.toggleTimePopover = function () {
+        document.getElementById('fsMapTimePopover')?.classList.toggle('is-open');
+    };
+
+    function formatHourLabel(hour) {
+        var h = parseInt(hour, 10);
+        var suffix = h >= 12 ? 'PM' : 'AM';
+        var h12 = h % 12;
+        if (h12 === 0) h12 = 12;
+        return h12 + ':00 ' + suffix;
+    }
+
+    var currentLightMode = 'day';
+    var shadowsEnabled = true;
+
+    window.setLightingMode = function (mode) {
+        currentLightMode = mode;
+        var slider = document.getElementById('fsMapTimeSlider');
+        var hour = mode === 'day' ? 10 : (mode === 'sunset' ? 18 : 21);
+        if (slider) slider.value = hour;
+        applyAtmosphere(mode, hour);
+    };
+
+    window.onTimeSliderChange = function (val) {
+        var h = parseInt(val, 10);
+        var mode = (h >= 17 && h <= 19) ? 'sunset' : (h >= 20 || h <= 5 ? 'night' : 'day');
+        currentLightMode = mode;
+        applyAtmosphere(mode, h);
+    };
+
+    function applyAtmosphere(mode, hour) {
+        var label = formatHourLabel(hour);
+        document.getElementById('timePillText').textContent = label;
+        document.getElementById('timeSliderLabel').textContent = label;
+        document.getElementById('timeSunIcon').innerHTML = mode === 'night' ? '&#9790;' : '&#9728;';
+        document.querySelectorAll('.fsMapDayBtn').forEach(function (b) {
+            b.classList.toggle('is-active', b.getAttribute('data-mode') === mode);
+        });
+
+        var mapEl = document.getElementById('fsInteractiveMap');
+        var atmo = document.getElementById('fsMapAtmosphere');
+        if (mode === 'day') {
+            mapEl.style.filter = shadowsEnabled ? 'contrast(1.04) saturate(1.05)' : 'none';
+            atmo.style.opacity = '0';
+        } else if (mode === 'sunset') {
+            mapEl.style.filter = 'sepia(0.24) saturate(1.35) brightness(0.95)';
+            atmo.style.background = 'linear-gradient(180deg, rgba(245, 158, 11, 0.22) 0%, rgba(191, 161, 106, 0.08) 100%)';
+            atmo.style.opacity = '1';
+        } else {
+            mapEl.style.filter = 'brightness(0.55) contrast(1.2) saturate(0.75) hue-rotate(190deg)';
+            atmo.style.background = 'linear-gradient(180deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.22) 100%)';
+            atmo.style.opacity = '1';
+        }
+
+        if (map.getLayer('fs-3d-buildings')) {
+            var bColor = mode === 'night' ? '#334155' : (mode === 'sunset' ? '#d6c3a5' : '#cbd5e1');
+            map.setPaintProperty('fs-3d-buildings', 'fill-extrusion-color', bColor);
+            map.setPaintProperty('fs-3d-buildings', 'fill-extrusion-opacity', shadowsEnabled ? 0.84 : 0.45);
+        }
+    }
+
+    window.panMapBy = function (dx, dy) {
+        map.panBy([dx, dy], { duration: 280 });
+    };
+    window.zoomMapBy = function (delta) {
+        if (delta > 0) map.zoomIn({ duration: 250 });
+        else map.zoomOut({ duration: 250 });
+    };
+    window.resetNorthBearing = function () {
+        map.easeTo({ bearing: 0, duration: 400 });
+    };
+
+    window.toggleMapInfoBox = function (btn) {
+        var box = document.getElementById('fsMapInfoBox');
+        var open = box.classList.toggle('is-open');
+        btn.classList.toggle('is-active', open);
+    };
+
+    var transitVisible = false;
+    window.toggleTransitLines = function (btn) {
+        transitVisible = !transitVisible;
+        btn.classList.toggle('is-active', transitVisible);
+        if (transitVisible) {
+            if (!map.getSource('fs-karachi-corridors')) {
+                map.addSource('fs-karachi-corridors', {
+                    type: 'geojson',
+                    data: {
+                        type: 'FeatureCollection',
+                        features: [
+                            { type: 'Feature', geometry: { type: 'LineString', coordinates: [[67.012, 24.849], [67.075, 24.867], [67.160, 24.906], [67.220, 24.915]] } },
+                            { type: 'Feature', geometry: { type: 'LineString', coordinates: [[67.028, 24.814], [67.043, 24.845], [67.042, 24.937], [67.085, 25.008]] } },
+                            { type: 'Feature', geometry: { type: 'LineString', coordinates: [[67.065, 24.892], [67.099, 24.912], [67.145, 24.962], [67.314, 25.036]] } }
+                        ]
+                    }
+                });
+                map.addLayer({
+                    id: 'fs-karachi-corridors-layer',
+                    type: 'line',
+                    source: 'fs-karachi-corridors',
+                    paint: { 'line-color': '#BFA16A', 'line-width': 4, 'line-opacity': 0.9 }
+                });
+            } else {
+                map.setLayoutProperty('fs-karachi-corridors-layer', 'visibility', 'visible');
+            }
+        } else if (map.getLayer('fs-karachi-corridors-layer')) {
+            map.setLayoutProperty('fs-karachi-corridors-layer', 'visibility', 'none');
+        }
+    };
+
+    var carsTimer = null;
+    var carsActive = false;
+    var carProgress = 0;
+    var carRoutes = [
+        [[67.015, 24.850], [67.160, 24.906]],
+        [[67.030, 24.814], [67.042, 24.937]],
+        [[67.090, 24.908], [67.168, 24.972]]
+    ];
+    window.toggleTrafficCars = function (btn) {
+        carsActive = !carsActive;
+        btn.classList.toggle('is-active', carsActive);
+        if (carsActive) {
+            if (!map.getSource('fs-cars-source')) {
+                map.addSource('fs-cars-source', {
+                    type: 'geojson',
+                    data: { type: 'FeatureCollection', features: [] }
+                });
+                map.addLayer({
+                    id: 'fs-cars-layer',
+                    type: 'circle',
+                    source: 'fs-cars-source',
+                    paint: {
+                        'circle-radius': 5,
+                        'circle-color': '#BFA16A',
+                        'circle-stroke-width': 2,
+                        'circle-stroke-color': '#111827'
+                    }
+                });
+            } else {
+                map.setLayoutProperty('fs-cars-layer', 'visibility', 'visible');
+            }
+            carsTimer = setInterval(function () {
+                carProgress = (carProgress + 0.025) % 1;
+                var feats = carRoutes.map(function (r) {
+                    var lng = r[0][0] + (r[1][0] - r[0][0]) * carProgress;
+                    var lat = r[0][1] + (r[1][1] - r[0][1]) * carProgress;
+                    return { type: 'Feature', geometry: { type: 'Point', coordinates: [lng, lat] } };
+                });
+                map.getSource('fs-cars-source')?.setData({ type: 'FeatureCollection', features: feats });
+            }, 90);
+        } else {
+            clearInterval(carsTimer);
+            if (map.getLayer('fs-cars-layer')) {
+                map.setLayoutProperty('fs-cars-layer', 'visibility', 'none');
+            }
+        }
+    };
+
+    window.toggleShadows = function (btn) {
+        shadowsEnabled = !shadowsEnabled;
+        btn.classList.toggle('is-active', shadowsEnabled);
+        var h = document.getElementById('fsMapTimeSlider')?.value || 10;
+        applyAtmosphere(currentLightMode, h);
+    };
+
+    window.resetMapView = function () {
+        setLightingMode('day');
+        setMapDimension('3d');
+        map.easeTo({
+            center: [67.0650, 24.8750],
+            zoom: 12.6,
+            pitch: 56,
+            bearing: -18,
+            duration: 700
+        });
+    };
+
+    window.toggleMapFullscreen = function () {
+        var stage = document.getElementById('fsMapStage');
+        if (!stage) return;
+        if (!document.fullscreenElement) {
+            stage.requestFullscreen?.();
+        } else {
+            document.exitFullscreen?.();
         }
     };
 
@@ -810,6 +1301,8 @@
         document.getElementById('filterHandover').value = '';
         document.getElementById('filterPrice').value = '';
         document.getElementById('filterSearch').value = '';
+        var fSearch = document.getElementById('floatingMapSearch');
+        if (fSearch) fSearch.value = '';
         applyMapFilters();
     };
 
@@ -818,6 +1311,10 @@
         var handoverVal = document.getElementById('filterHandover').value;
         var priceMax = document.getElementById('filterPrice').value;
         var searchVal = (document.getElementById('filterSearch').value || '').trim().toLowerCase();
+        var fSearch = document.getElementById('floatingMapSearch');
+        if (fSearch && fSearch.value.trim().toLowerCase() !== searchVal) {
+            fSearch.value = document.getElementById('filterSearch').value;
+        }
 
         var hasAnyFilter = (activeCategory !== 'all' || activeTier !== '' || bedsVal !== '' || handoverVal !== '' || priceMax !== '' || searchVal !== '');
         document.getElementById('btnResetFilters').classList.toggle('is-visible', hasAnyFilter);

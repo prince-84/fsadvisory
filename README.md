@@ -7689,3 +7689,11 @@ php artisan optimize:clear
 ## Part 253 — Fix Black Pill Z-Index, Dot Overlap & Zoom Threshold on /map
 - Set explicit `z-index` layering (`is-selected: 30`, black pills: `15`, collapsed dots: `4`) in `resources/views/map/index.blade.php` so collapsed dots never render on top of black project labels, and lowered `forceDots` threshold to `zoom < 10.0` so black pills stay visible across Karachi zoom levels.
 - Increased community spiral spread radius in `MapController.php` (`0.0045`–`0.017`) so projects in the same area spread cleanly without clustering.
+
+## Part 254 — Day/Sunset/Night Lighting, 2x4 Nav Pad & Bottom Action Bar on /map
+- Added `homes.me/map`-style controls to `resources/views/map/index.blade.php` in FS Advisory's `#BFA16A` gold & white theme:
+  - Floating top-left map search bar synced with filters.
+  - Top-right `10:00 AM` toggle + `Day | Sunset | Night` & hour slider popover with live atmosphere lighting.
+  - Bottom-right 2×4 D-pad (`◀ ▶ ▲ ▼ + - 2D/3D N`).
+  - Bottom action bar (`i`, `Main Roads`, `Cars`, `Shadows`, `Reset view`, `Full screen`).
+- Excluded the new map control button classes in `resources/views/layouts/app.blade.php` so inactive buttons remain white and turn `#BFA16A` golden on hover/active.
