@@ -7732,3 +7732,6 @@ php artisan optimize:clear
 
 ## Part 263 — Replace Roman Urdu UI Messages on /map with English
 - Replaced Roman Urdu empty/filter toast and info text in `resources/views/map/index.blade.php` with clean English messages (`"No projects match the selected filters."`, `"No projects with map coordinates found."`).
+
+## Part 264 — Remove Hardcoded SEO & Hero Fallbacks on /blogs Main Page
+- Removed hardcoded fallback strings for `meta_title`, `meta_description`, and hero `badge`/`title`/`subtitle` in `resources/views/blogs/index.blade.php` so when any SEO or Hero field is left empty in CMS, it stays empty on `/blogs` instead of rendering fallback text.

@@ -5,8 +5,8 @@
     $heroSec = $page?->sections?->firstWhere('section_key', 'hero');
     $faqSec = $page?->sections?->firstWhere('section_key', 'faq');
 
-    $seoTitle = trim((string) ($page?->meta_title ?? '')) ?: 'Insights & Articles | Blog';
-    $seoDesc = trim((string) ($page?->meta_description ?? '')) ?: 'Explore the latest real estate updates, market insights, and lifestyle blogs.';
+    $seoTitle = trim((string) ($page?->meta_title ?? ''));
+    $seoDesc = trim((string) ($page?->meta_description ?? ''));
     $seoOgImage = trim((string) ($page?->og_image ?? ''));
     if ($seoOgImage !== '' && !str_starts_with($seoOgImage, 'http')) {
         $seoOgImage = asset(ltrim($seoOgImage, '/'));
@@ -14,9 +14,9 @@
 
     $heroActive = $heroSec ? (bool) $heroSec->is_active : true;
     $heroContent = $heroSec?->content ?? [];
-    $heroBadge = trim((string) ($heroContent['badge'] ?? '')) ?: 'Editorial & Insights';
-    $heroTitle = trim((string) ($heroContent['title'] ?? '')) ?: (trim((string) ($page?->title ?? '')) ?: 'Latest Blogs & Articles');
-    $heroSubtitle = trim((string) ($heroContent['subtitle'] ?? '')) ?: 'Stay informed with in-depth analysis, investment opportunities, and property guides.';
+    $heroBadge = trim((string) ($heroContent['badge'] ?? ''));
+    $heroTitle = trim((string) ($heroContent['title'] ?? ''));
+    $heroSubtitle = trim((string) ($heroContent['subtitle'] ?? ''));
     $heroBg = trim((string) ($heroContent['bg_image'] ?? ''));
     if ($heroBg !== '' && !str_starts_with($heroBg, 'http') && !str_starts_with($heroBg, '/')) {
         $heroBg = asset(ltrim($heroBg, '/'));
@@ -32,8 +32,12 @@
     $faqSubtitle = trim((string) ($faqSec?->content['subtitle'] ?? ''));
 @endphp
 
-@section('title', $seoTitle)
-@section('meta_description', $seoDesc)
+@if($seoTitle !== '')
+    @section('title', $seoTitle)
+@endif
+@if($seoDesc !== '')
+    @section('meta_description', $seoDesc)
+@endif
 @if($seoOgImage !== '')
     @section('og_image', $seoOgImage)
 @endif
@@ -241,7 +245,9 @@
             @if($heroBadge !== '')
                 <span class="blogsHeroBadge">{{ $heroBadge }}</span>
             @endif
-            <h1 class="blogsHeroTitle">{{ $heroTitle }}</h1>
+            @if($heroTitle !== '')
+                <h1 class="blogsHeroTitle">{{ $heroTitle }}</h1>
+            @endif
             @if($heroSubtitle !== '')
                 <p class="blogsHeroSubtitle">{{ $heroSubtitle }}</p>
             @endif
