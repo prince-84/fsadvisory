@@ -185,11 +185,11 @@
         background: #ffffff;
     }
     
-    /* 3-Column Grid matching Home page — slightly larger cards */
+    /* 4-Column Grid matching Home page */
     .projGridSection .communitiesGrid {
         display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 30px !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 18px !important;
         width: 100% !important;
     }
 
@@ -316,10 +316,10 @@
     }
 
     /* Responsive Grid */
-    @media (max-width: 991px) {
+    @media (max-width: 1100px) {
         .projGridSection .communitiesGrid {
             grid-template-columns: repeat(2, 1fr) !important;
-            gap: 22px !important;
+            gap: 20px !important;
         }
         .projGridSection .communitiesGrid .cardCustom {
             height: 480px !important;
@@ -500,7 +500,7 @@
         <div class="communitiesGrid" id="communitiesGrid">
             @forelse($displayProjects as $index => $item)
                 @php
-                    $isHidden = $index >= 9;
+                    $isHidden = $index >= 12;
                 @endphp
                 @include('partials.project-card', [
                     'proj'       => $item,
@@ -514,8 +514,8 @@
             @endforelse
         </div>
 
-        <!-- Show More Button (Visible when more than 9 projects exist) -->
-        @if($displayProjects->count() > 9)
+        <!-- Show More Button (Visible when more than 12 projects exist) -->
+        @if($displayProjects->count() > 12)
             <div class="showMoreProjectsContainer" id="showMoreProjectsContainer">
                 <button type="button" id="showMoreProjectsBtn" class="showMoreProjectsBtn" aria-label="Show More Projects">
                     <span>Show More</span>
@@ -571,8 +571,8 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        // Show next 9 cards (3 rows of 3 columns)
-        const batchSize = 9;
+        // Show next 12 cards (3 rows of 4 columns)
+        const batchSize = 12;
         const nextBatch = hiddenCards.slice(0, batchSize);
 
         nextBatch.forEach(function (card) {

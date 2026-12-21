@@ -56,7 +56,7 @@ $hasDbProjects = $dbProjects->isNotEmpty();
             @if($hasDbProjects)
                 @foreach($dbProjects as $index => $item)
                     @php
-                        $isHidden = $index >= 6;
+                        $isHidden = $index >= 8;
                         $itemCategory = strtolower(trim((string) ($item->category ?? '')));
                     @endphp
                     @include('partials.project-card', [
@@ -69,8 +69,8 @@ $hasDbProjects = $dbProjects->isNotEmpty();
             @endif
         </div>
 
-        <!-- Show More Button (Visible when more than 6 projects exist) -->
-        @if($hasDbProjects && $dbProjects->count() > 6)
+        <!-- Show More Button (Visible when more than 8 projects exist) -->
+        @if($hasDbProjects && $dbProjects->count() > 8)
             <div class="showMoreProjectsContainer" id="showMoreProjectsContainer">
                 <button type="button" id="showMoreProjectsBtn" class="showMoreProjectsBtn" aria-label="Show More Projects">
                     <span>Show More</span>
@@ -113,8 +113,8 @@ $hasDbProjects = $dbProjects->isNotEmpty();
 <style>
 .communitiesGrid {
     display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 28px !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 18px !important;
     width: 100%;
 }
 
@@ -122,7 +122,7 @@ $hasDbProjects = $dbProjects->isNotEmpty();
     height: 480px;
 }
 
-@media (max-width: 991px) {
+@media (max-width: 1100px) {
     .communitiesGrid {
         grid-template-columns: repeat(2, 1fr) !important;
         gap: 20px !important;
@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        const batchSize = 6;
+        const batchSize = 8;
         const nextBatch = hiddenCards.slice(0, batchSize);
 
         nextBatch.forEach(function (card) {

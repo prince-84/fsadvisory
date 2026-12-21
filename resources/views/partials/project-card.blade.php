@@ -343,10 +343,10 @@ a.fsProjWaBtn {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 6px;
-    padding: 9px 10px !important;
+    gap: 5px;
+    padding: 8px 8px !important;
     border-radius: 9px !important;
-    font-size: 12.5px !important;
+    font-size: 12px !important;
     font-weight: 700 !important;
     text-decoration: none !important;
     cursor: pointer;
@@ -371,8 +371,8 @@ a.fsProjWaBtn {
     border: 1px solid #15803d !important;
 }
 a.fsProjWaBtn:hover {
-    background: #BFA16A !important;
-    border-color: #BFA16A !important;
+    background: #166534 !important;
+    border-color: #166534 !important;
     color: #ffffff !important;
 }
 button.fsProjEnquireBtn svg,
@@ -654,3 +654,4 @@ document.getElementById('fsEnquireForm')?.addEventListener('submit', function (e
 });
 </script>
 @endonce
+

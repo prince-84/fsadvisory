@@ -7802,3 +7802,7 @@ php artisan optimize:clear
   - Bottom `Enquire Now` (`#BFA16A` golden) + `WhatsApp` buttons.
 - Included a shared responsive `Request a Callback` modal (`#fsEnquireModal`, no dropdown) connected to `POST /api/leads` and redirecting to `/thank-you`.
 - Applied `partials.project-card` across Home (`communities.blade.php`), `/projects`, `/area/*`, `/community/*`, `/developer/*`, `page-communities.blade.php`, and `article.blade.php`, and excluded `.fsEnqCloseBtn` in `layouts/app.blade.php`.
+
+## Part 278 — Keep WhatsApp Button Green on Hover & 4 Cards Per Row on Desktop
+- Updated `a.fsProjWaBtn:hover` in `resources/views/partials/project-card.blade.php` to stay green (`#166534`) instead of turning golden `#BFA16A` on hover, and tightened button padding/font (`12px`) for 4-column rows.
+- Updated `.communitiesGrid` in `resources/views/partials/communities.blade.php` (8 initial cards = 2×4) and `resources/views/projects/index.blade.php` (12 initial cards = 3×4) to display **4 cards per row** (`repeat(4, 1fr)`) on desktop.
