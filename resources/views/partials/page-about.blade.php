@@ -393,7 +393,6 @@
                         <span>Last Checked</span>
                     </div>
                     <div class="fsProjectTrustValue">{{ $updatedDateLabel }}</div>
-                    <p class="fsProjectTrustSub">Price, plan and SBCA approval checked</p>
                 </div>
                 <div class="fsProjectTrustCol">
                     <div class="fsProjectTrustLabel">

@@ -7777,3 +7777,14 @@ php artisan optimize:clear
 
 ## Part 273 — Disable `Product` JSON-LD Schema When Project Price Is Empty or Zero
 - Updated `render_header_schemas()` in `app/helpers.php` so `Product` JSON-LD schema is skipped whenever the project price is empty (`""`), `0`, `Ask for Price`, or `Price on request`, and only emitted when a positive numeric price exists.
+
+## Part 272 — Guard `FAQPage` JSON-LD Schema to Match Visible Page FAQs Only
+- Updated `get_page_faqs()` in `app/helpers.php` so:
+  - When a page's `faq` section is disabled (`is_active = false`) in CMS, or has no visible FAQ items, `FAQPage` JSON-LD schema is NOT emitted.
+  - Non-homepage routes (`/map`, `/blogs` without FAQs, blog posts without FAQs, etc.) no longer fall back to sitewide default FAQs in JSON-LD when no FAQs are visible on the page.
+
+## Part 273 — Disable `Product` JSON-LD Schema When Project Price Is Empty or Zero
+- Updated `render_header_schemas()` in `app/helpers.php` so `Product` JSON-LD schema is skipped whenever the project price is empty (`""`), `0`, `Ask for Price`, or `Price on request`, and only emitted when a positive numeric price exists.
+
+## Part 274 — Remove "Price, plan and SBCA approval checked" Line from Project Trust Card
+- Removed `<p class="fsProjectTrustSub">Price, plan and SBCA approval checked</p>` under **Last Checked** in `resources/views/partials/page-about.blade.php`.
