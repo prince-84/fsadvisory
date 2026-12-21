@@ -7836,3 +7836,6 @@ php artisan optimize:clear
 
 ## Part 284 — Fix FS AI Quick Summary Panel Covering Full Card on Mobile & Desktop
 - Updated `openFsCardAiSummary()` in `resources/views/partials/project-card-ai.blade.php` to move `.fsCardAiPanel` from `.fsProjCardMedia` (`210px`) onto `.cardCustom` (`.fsProjCard`) so the AI summary overlay covers the full card height cleanly on both mobile and desktop instead of clipping inside the image box.
+
+## Part 285 — Native Anchor Link (`fsProjCardLink`) on Project Cards for Hover URL Preview
+- Replaced `onclick="window.location=..."` on `.fsProjCard` in `resources/views/partials/project-card.blade.php` with a full-card stretched `<a href="{{ $targetUrl }}" class="fsProjCardLink">` (`z-index: 3`), keeping `.fsProjBtnRow` (`z-index: 6`), `button.fsCardAiBtn` (`z-index: 12`), and `.fsCardAiPanel` (`z-index: 25`) clickable above it. Hovering any project card now displays its destination URL in the browser's bottom-left preview and supports native middle-click / Ctrl+click / open-in-new-tab.

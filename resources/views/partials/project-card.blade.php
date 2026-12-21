@@ -57,11 +57,8 @@
 
 <div class="cardCustom fsProjCard {{ $extraClass ?? '' }}"
      @if(!empty($dataCategory)) data-category="{{ $dataCategory }}" @endif
-     @if(!empty($extraStyle)) style="{{ $extraStyle }}" @endif
-     onclick="window.location='{{ $targetUrl }}'"
-     role="link"
-     tabindex="0"
-     aria-label="{{ $p->title }}">
+     @if(!empty($extraStyle)) style="{{ $extraStyle }}" @endif>
+    <a href="{{ $targetUrl }}" class="fsProjCardLink" aria-label="{{ $p->title }}"></a>
 
     <!-- Top Photo Area -->
     <div class="fsProjCardMedia">
@@ -166,6 +163,13 @@
     cursor: pointer !important;
     padding: 0 !important;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+a.fsProjCardLink {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    text-decoration: none;
 }
 .cardCustom.fsProjCard.community-card-hidden {
     display: none !important;
@@ -346,6 +350,8 @@
     font-weight: 700;
 }
 .fsProjBtnRow {
+    position: relative;
+    z-index: 6;
     display: flex;
     gap: 10px;
     margin-top: 16px;
