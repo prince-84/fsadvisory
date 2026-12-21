@@ -7774,3 +7774,6 @@ php artisan optimize:clear
 - Updated `get_page_faqs()` in `app/helpers.php` so:
   - When a page's `faq` section is disabled (`is_active = false`) in CMS, or has no visible FAQ items, `FAQPage` JSON-LD schema is NOT emitted.
   - Non-homepage routes (`/map`, `/blogs` without FAQs, blog posts without FAQs, etc.) no longer fall back to sitewide default FAQs in JSON-LD when no FAQs are visible on the page.
+
+## Part 273 — Disable `Product` JSON-LD Schema When Project Price Is Empty or Zero
+- Updated `render_header_schemas()` in `app/helpers.php` so `Product` JSON-LD schema is skipped whenever the project price is empty (`""`), `0`, `Ask for Price`, or `Price on request`, and only emitted when a positive numeric price exists.

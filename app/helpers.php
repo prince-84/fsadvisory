@@ -890,28 +890,29 @@ if (! function_exists('render_header_schemas')) {
                     if ($rawPrice === '') {
                         $rawPrice = trim((string) ($hlContent['highlight_1'] ?? ($hlContent['price'] ?? ($projModel->price ?? ''))));
                     }
-                    $isAskForPrice = ($rawPrice !== '' && stripos($rawPrice, 'ask for price') !== false);
+                    $isAskForPrice = ($rawPrice === '' || stripos($rawPrice, 'ask for price') !== false || stripos($rawPrice, 'price on request') !== false);
+                    $schemaPrice = '0';
 
-                    if (!$isAskForPrice) {
-                        $schemaPrice = '0';
-                        if ($rawPrice !== '' && preg_match('/^(?:PKR|AED|RS\.?|USD|\$)?\s*([\d,]+(?:\.\d+)?)\s*(?!%)(lakh|lakhs|lac|lacs|crore|crores|cr|million|m|thousand|hazar|k)?\b/i', $rawPrice, $pm)) {
-                            $numVal = (float) str_replace(',', '', $pm[1]);
-                            $unit = strtolower($pm[2] ?? '');
-                            $multiplier = match ($unit) {
-                                'lakh', 'lakhs', 'lac', 'lacs' => 100000,
-                                'crore', 'crores', 'cr'        => 10000000,
-                                'million', 'm'                 => 1000000,
-                                'thousand', 'hazar', 'k'       => 1000,
-                                default                        => 1,
-                            };
-                            if ($multiplier > 1) {
-                                $schemaPrice = (string) (int) round($numVal * $multiplier);
-                            } else {
-                                $schemaPrice = fmod($numVal, 1.0) == 0.0
-                                    ? (string) (int) $numVal
-                                    : (string) $numVal;
-                            }
+                    if (!$isAskForPrice && preg_match('/^(?:PKR|AED|RS\.?|USD|\$)?\s*([\d,]+(?:\.\d+)?)\s*(?!%)(lakh|lakhs|lac|lacs|crore|crores|cr|million|m|thousand|hazar|k)?\b/i', $rawPrice, $pm)) {
+                        $numVal = (float) str_replace(',', '', $pm[1]);
+                        $unit = strtolower($pm[2] ?? '');
+                        $multiplier = match ($unit) {
+                            'lakh', 'lakhs', 'lac', 'lacs' => 100000,
+                            'crore', 'crores', 'cr'        => 10000000,
+                            'million', 'm'                 => 1000000,
+                            'thousand', 'hazar', 'k'       => 1000,
+                            default                        => 1,
+                        };
+                        if ($multiplier > 1) {
+                            $schemaPrice = (string) (int) round($numVal * $multiplier);
+                        } else {
+                            $schemaPrice = fmod($numVal, 1.0) == 0.0
+                                ? (string) (int) $numVal
+                                : (string) $numVal;
                         }
+                    }
+
+                    if (!$isAskForPrice && (float) $schemaPrice > 0) {
 
                         $offerData = [
                             '@type' => 'Offer',
