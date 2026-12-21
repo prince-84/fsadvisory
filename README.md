@@ -7788,3 +7788,6 @@ php artisan optimize:clear
 
 ## Part 274 — Remove "Price, plan and SBCA approval checked" Line from Project Trust Card
 - Removed `<p class="fsProjectTrustSub">Price, plan and SBCA approval checked</p>` under **Last Checked** in `resources/views/partials/page-about.blade.php`.
+
+## Part 275 — Set "Price, plan and papers checked." Under Last Checked on Project Trust Card
+- Updated `resources/views/partials/page-about.blade.php` to display `Price, plan and papers checked.` under **Last Checked** as requested.
