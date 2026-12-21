@@ -245,29 +245,7 @@
                                 <h2 style="font-size: 26px; font-weight: 700; color: #BFA16A; margin: 0 0 22px 0;">Featured Projects</h2>
                                 <div class="devProjectsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
                                     @foreach($featuredProjects as $item)
-                                        @php
-                                            $imgSrc   = $item->image_url;
-                                            $cardHref = $item->url;
-                                            $isSoldOut = ($item->status === 'sold_out') || ($item->page?->status === 'sold_out');
-                                        @endphp
-                                        <div class="cardCustom" style="cursor: pointer;" onclick="window.location='{{ $cardHref }}'" role="link" tabindex="0" aria-label="{{ $item->title }}">
-                                            <div class="topTags">
-                                                @if(!empty($item->badges) && is_array($item->badges))
-                                                    @foreach($item->badges as $badge)
-                                                        <span class="badgeTag">{{ $badge }}</span>
-                                                    @endforeach
-                                                @endif
-                                            </div>
-                                            @if($isSoldOut)
-                                                <span class="soldOutBadge">Sold out</span>
-                                            @endif
-                                            <img src="{{ $imgSrc }}" alt="{{ $item->title }}" class="mainImage" loading="lazy">
-                                            <div class="bottomContent">
-                                                <h3 class="cardTitle">{{ $item->title }}</h3>
-                                                <p class="cardLocation">{{ $item->location ?? $community->name }}</p>
-                                                @include('partials.project-card-actions', ['proj' => $item, 'href' => $cardHref])
-                                            </div>
-                                        </div>
+                                        @include('partials.project-card', ['proj' => $item])
                                     @endforeach
                                 </div>
                             </div>

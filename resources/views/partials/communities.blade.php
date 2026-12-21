@@ -56,56 +56,15 @@ $hasDbProjects = $dbProjects->isNotEmpty();
             @if($hasDbProjects)
                 @foreach($dbProjects as $index => $item)
                     @php
-                        $targetUrl = $item->url;
-                        $imgSrc = $item->image_url;
-                        $isSoldOut = ($item->status === 'sold_out') || ($item->page?->status === 'sold_out');
                         $isHidden = $index >= 6;
                         $itemCategory = strtolower(trim((string) ($item->category ?? '')));
-
-                        $rawSlug = $item->slug ?: ($item->page?->slug ?? '');
-                        $cleanSlug = ltrim(preg_replace('#^project/#', '', ltrim($rawSlug, '/')), '/');
-                        $publicDomain = 'https://fsadvisory.pk';
-                        $projectFullUrl = $cleanSlug ? ($publicDomain . '/project/' . $cleanSlug) : $publicDomain;
-                        $waMessage = "Hello FS Advisory, I am interested in {$item->title}. Please share details.\n{$projectFullUrl}";
-                        $waUrl = 'https://wa.me/923322495575?text=' . rawurlencode($waMessage);
                     @endphp
-                    <div class="cardCustom {{ $isHidden ? 'community-card-hidden' : '' }}" data-category="{{ $itemCategory }}" style="{{ $isHidden ? 'display: none;' : '' }}" onclick="window.location='{{ $targetUrl }}'" role="link" tabindex="0">
-                        <!-- Invisible stretch link (pointer-events off — card click handled via JS above) -->
-                        <a href="{{ $targetUrl }}" class="cardStretchLink" aria-label="{{ $item->title }}" tabindex="-1"></a>
-                        <!-- Top-Left Badges (New, Offer, Off plan, Ready) -->
-                        <div class="topTags">
-                            @if(!empty($item->badges) && is_array($item->badges))
-                                @foreach($item->badges as $badge)
-                                    <span class="badgeTag">{{ $badge }}</span>
-                                @endforeach
-                            @endif
-                        </div>
-
-                        <!-- Top-Right Sold out Badge -->
-                        @if($isSoldOut)
-                            <span class="soldOutBadge">Sold out</span>
-                        @endif
-
-                        <!-- Main Community Photo -->
-                        <img src="{{ $imgSrc }}" alt="{{ $item->title }} luxury property" class="mainImage" loading="lazy" decoding="async">
-
-                        @include('partials.project-card-ai', ['aiProj' => $item, 'aiHref' => $targetUrl, 'aiWa' => $waUrl])
-
-                        <!-- Bottom Content Area -->
-                        <div class="bottomContent">
-                            <!-- Community Title -->
-                            <h3 class="cardTitle">{{ $item->title }}</h3>
-
-                            <!-- Location -->
-                            <p class="cardLocation">{{ $item->location ?? 'Karachi, Pakistan' }}</p>
-
-                            <!-- Two Buttons: Details + WhatsApp -->
-                            <div class="cardBtnRow">
-                                <a href="{{ $targetUrl }}" class="cardBookBtn" onclick="event.stopPropagation()">Details</a>
-                                <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="cardBookBtn cardWaBtn" onclick="event.stopPropagation()">WhatsApp</a>
-                            </div>
-                        </div>
-                    </div>
+                    @include('partials.project-card', [
+                        'proj'         => $item,
+                        'extraClass'   => $isHidden ? 'community-card-hidden' : '',
+                        'extraStyle'   => $isHidden ? 'display: none;' : '',
+                        'dataCategory' => $itemCategory,
+                    ])
                 @endforeach
             @endif
         </div>

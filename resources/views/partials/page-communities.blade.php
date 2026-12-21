@@ -99,38 +99,7 @@
 @endif
             @if($hasDbProjects)
                 @foreach($dbProjects as $index => $item)
-                    @php
-                        $imgSrc = $item->image_url;
-                        $cardHref = $item->url;
-                        $isSoldOut = ($item->status === 'sold_out') || ($item->page?->status === 'sold_out');
-                    @endphp
-                    <div class="cardCustom" style="cursor: pointer;" onclick="window.location='{{ $cardHref }}'" role="link" tabindex="0" aria-label="{{ $item->title }}">
-                        <!-- Top-Left Badges (New, Offer, Off plan, Ready) -->
-                        <div class="topTags">
-                            @if(!empty($item->badges) && is_array($item->badges))
-                                @foreach($item->badges as $badge)
-                                    <span class="badgeTag">{{ $badge }}</span>
-                                @endforeach
-                            @endif
-                        </div>
-
-                        <!-- Top-Right Sold out Badge -->
-                        @if($isSoldOut)
-                            <span class="soldOutBadge">Sold out</span>
-                        @endif
-
-                        <!-- Main Image -->
-                        <img src="{{ $imgSrc }}" alt="{{ $item->title }} luxury property" class="mainImage" loading="lazy" decoding="async">
-
-                        <!-- Bottom Content Area -->
-                        <div class="bottomContent">
-                            <h3 class="cardTitle">{{ $item->title }}</h3>
-                            <p class="cardLocation">{{ $item->location ?? 'Saima, Pakistan' }}</p>
-
-                            <!-- Big Green Rounded BOOK NOW Button -->
-                            @include('partials.project-card-actions', ['proj' => $item, 'href' => $cardHref])
-                        </div>
-                    </div>
+                    @include('partials.project-card', ['proj' => $item])
                 @endforeach
             @endif
         </div>

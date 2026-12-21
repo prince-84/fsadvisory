@@ -7794,3 +7794,11 @@ php artisan optimize:clear
 
 ## Part 276 — Auto-Updating Dynamic Copyright Year in Footer
 - Updated `resources/views/partials/footer.blade.php` so any static year (`20xx` or `{year}`) in `$fData->copyright_text` automatically updates to `date('Y')` every year (e.g., `2026` → `2027` automatically on Jan 1).
+
+## Part 277 — Redesigned Compact Project Card (`dxboffplan` Style) & Enquire Now Lead Modal
+- Created `resources/views/partials/project-card.blade.php` with compact white card design (`190px` photo + white body in `#BFA16A` gold theme):
+  - Top-left badges, Sold Out tag, and **✦ AI** quick summary button.
+  - Project title, static `Starting from` label + CMS price (`Price on request` fallback), Location, Developer name, `Handover {year}` & `{Property Type}` pills, and `AVAILABLE UNITS` bedroom chips (`Studio`, `1 BR`, `2 BR`, etc.) parsed from CMS.
+  - Bottom `Enquire Now` (`#BFA16A` golden) + `WhatsApp` buttons.
+- Included a shared responsive `Request a Callback` modal (`#fsEnquireModal`, no dropdown) connected to `POST /api/leads` and redirecting to `/thank-you`.
+- Applied `partials.project-card` across Home (`communities.blade.php`), `/projects`, `/area/*`, `/community/*`, `/developer/*`, `page-communities.blade.php`, and `article.blade.php`, and excluded `.fsEnqCloseBtn` in `layouts/app.blade.php`.

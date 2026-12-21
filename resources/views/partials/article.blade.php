@@ -890,25 +890,7 @@ html, body {
                                 <div class="communitiesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;">
                                     @if($pcDbProjects->isNotEmpty())
                                         @foreach($pcDbProjects as $pcItem)
-                                            @php
-                                                $pcImgSrc  = $pcItem->image_url;
-                                                $pcHref    = $pcItem->url;
-                                                $pcSoldOut = ($pcItem->status === 'sold_out') || ($pcItem->page?->status === 'sold_out');
-                                            @endphp
-                                            <div class="cardCustom" style="cursor: pointer;" onclick="window.location='{{ $pcHref }}'" role="link" tabindex="0" aria-label="{{ $pcItem->title }}">
-                                                <div class="topTags">
-                                                    @if(!empty($pcItem->badges) && is_array($pcItem->badges))
-                                                        @foreach($pcItem->badges as $badge)<span class="badgeTag">{{ $badge }}</span>@endforeach
-                                                    @endif
-                                                </div>
-                                                @if($pcSoldOut)<span class="soldOutBadge">Sold out</span>@endif
-                                                <img src="{{ $pcImgSrc }}" alt="{{ $pcItem->title }} luxury property" class="mainImage" loading="lazy">
-                                                <div class="bottomContent">
-                                                    <h3 class="cardTitle">{{ $pcItem->title }}</h3>
-                                                    <p class="cardLocation">{{ $pcItem->location ?? 'Saima, Pakistan' }}</p>
-                                                    @include('partials.project-card-actions', ['proj' => $pcItem, 'href' => $pcHref])
-                                                </div>
-                                            </div>
+                                            @include('partials.project-card', ['proj' => $pcItem])
                                         @endforeach
                                     @endif
                                 </div>

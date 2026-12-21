@@ -500,55 +500,13 @@
         <div class="communitiesGrid" id="communitiesGrid">
             @forelse($displayProjects as $index => $item)
                 @php
-                    $targetUrl = $item->url;
-                    $imgSrc = $item->image_url;
-                    $isSoldOut = ($item->status === 'sold_out') || ($item->page?->status === 'sold_out');
                     $isHidden = $index >= 9;
-
-                    $rawSlug = $item->slug ?: ($item->page?->slug ?? '');
-                    $cleanSlug = ltrim(preg_replace('#^project/#', '', ltrim($rawSlug, '/')), '/');
-                    $publicDomain = 'https://fsadvisory.pk';
-                    $projectFullUrl = $cleanSlug ? ($publicDomain . '/project/' . $cleanSlug) : $publicDomain;
-                    $waMessage = "Hello FS Advisory, I am interested in {$item->title}. Please share details.\n{$projectFullUrl}";
-                    $waUrl = 'https://wa.me/923322495575?text=' . rawurlencode($waMessage);
                 @endphp
-                <div class="cardCustom {{ $isHidden ? 'community-card-hidden' : '' }}" style="{{ $isHidden ? 'display: none;' : '' }}" onclick="window.location='{{ $targetUrl }}'" role="link" tabindex="0">
-                    <!-- Invisible stretch link -->
-                    <a href="{{ $targetUrl }}" class="cardStretchLink" aria-label="{{ $item->title }}" tabindex="-1"></a>
-
-                    <!-- Top-Left Badges (New, Offer, Off plan, Ready) -->
-                    <div class="topTags">
-                        @if(!empty($item->badges) && is_array($item->badges))
-                            @foreach($item->badges as $badge)
-                                <span class="badgeTag">{{ $badge }}</span>
-                            @endforeach
-                        @endif
-                    </div>
-
-                    <!-- Top-Right Sold out Badge -->
-                    @if($isSoldOut)
-                        <span class="soldOutBadge">Sold out</span>
-                    @endif
-
-                    <!-- Main Project Photo -->
-                    <img src="{{ $imgSrc }}" alt="{{ $item->title }} luxury property" class="mainImage" loading="lazy">
-
-                    <!-- Bottom Content Area -->
-                    <div class="bottomContent">
-                        <!-- Project Title -->
-                        <h3 class="cardTitle">{{ $item->title }}</h3>
-
-                        <!-- Location -->
-                        <p class="cardLocation">{{ $item->location ?? 'Karachi, Pakistan' }}</p>
-
-                        <!-- Two Buttons SIDE-BY-SIDE: Details + WhatsApp -->
-                        <div class="cardBtnRow">
-                            <a href="{{ $targetUrl }}" class="cardBookBtn" onclick="event.stopPropagation()">Details</a>
-                            <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="cardBookBtn cardWaBtn" onclick="event.stopPropagation()">WhatsApp</a>
-                        </div>
-                    </div>
-                    @include('partials.project-card-ai', ['aiProj' => $item, 'aiHref' => $targetUrl, 'aiWa' => $waUrl])
-                </div>
+                @include('partials.project-card', [
+                    'proj'       => $item,
+                    'extraClass' => $isHidden ? 'community-card-hidden' : '',
+                    'extraStyle' => $isHidden ? 'display: none;' : '',
+                ])
             @empty
                 <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: #94a3b8;">
                     <p style="font-size: 16px; margin: 0;">No active projects available at the moment.</p>
