@@ -7829,3 +7829,7 @@ php artisan optimize:clear
 ## Part 282 — Universal Country Flag Phone Dropdown, Validation & Lead Connection in Enquire Modal
 - Added `.phoneUnifiedContainer` with `fsEnqCountryBtn`, `fsEnqCountryDropdown`, `fsEnqFlagSlot`, and `fsEnqPhone` inside `#fsEnquireModal` in `resources/views/partials/project-card.blade.php`, wired to `window.setupPhoneSelector` (`public/js/universal-phone-selector.js`) for automatic country flag selection and per-country digit validation.
 - Updated `#fsEnquireForm` submit handler to enforce HTML5/phone custom validity (`reportValidity()`), submit full lead fields (`source`, `sub_source`, `project`, `page_url`, `campaign_url`, `utm_campaign`, `activity_description`) to `POST /api/leads`, surface validation errors if any, and redirect to `/thank-you` on success.
+
+## Part 283 — Consistent Horizontal Pills & Balanced Card Spacing
+- Updated `.fsProjPills` and `.fsProjPill` in `resources/views/partials/project-card.blade.php` to stay strictly horizontal (`flex-wrap: nowrap`) on a single line with `text-overflow: ellipsis` and `title` tooltip so long property-type text never stacks pills vertically.
+- Increased card breathing room (`.fsProjCardMedia` `210px`, `.fsProjCardBody` `18px 20px 20px`, cleaner spacing between title, price, meta rows, pills, unit chips, and action buttons).

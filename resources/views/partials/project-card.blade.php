@@ -106,13 +106,13 @@
             @if($handoverBadge !== '' || $propType !== '')
             <div class="fsProjPills">
                 @if($handoverBadge !== '')
-                    <span class="fsProjPill">
+                    <span class="fsProjPill" title="{{ $handoverBadge }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                         <span>{{ $handoverBadge }}</span>
                     </span>
                 @endif
                 @if($propType !== '')
-                    <span class="fsProjPill">
+                    <span class="fsProjPill" title="{{ $propType }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                         <span>{{ $propType }}</span>
                     </span>
@@ -182,7 +182,7 @@
 .fsProjCardMedia {
     position: relative;
     width: 100%;
-    height: 190px;
+    height: 210px;
     overflow: hidden;
     background: #e2e8f0;
     flex-shrink: 0;
@@ -237,15 +237,15 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 14px 16px 16px;
+    padding: 18px 20px 20px;
     text-align: left;
     background: #ffffff;
 }
 .fsProjTitle {
-    font-size: 16.5px !important;
+    font-size: 17.5px !important;
     font-weight: 800 !important;
     color: #111827 !important;
-    margin: 0 0 6px 0 !important;
+    margin: 0 0 8px 0 !important;
     line-height: 1.3 !important;
     text-shadow: none !important;
     display: -webkit-box;
@@ -260,20 +260,20 @@
     line-height: 1.2;
 }
 .fsProjPrice {
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 800;
     color: #BFA16A;
-    margin: 2px 0 9px 0;
+    margin: 3px 0 12px 0;
     line-height: 1.25;
 }
 .fsProjMetaRow {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
+    gap: 7px;
+    font-size: 13px;
     color: #475569;
-    margin-bottom: 5px;
-    line-height: 1.35;
+    margin-bottom: 7px;
+    line-height: 1.4;
 }
 .fsProjMetaRow svg {
     width: 14px;
@@ -289,29 +289,39 @@
 .fsProjPills {
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 8px;
+    gap: 8px;
+    flex-wrap: nowrap;
+    margin-top: 12px;
+    overflow: hidden;
 }
 .fsProjPill {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     color: #334155;
     border-radius: 7px;
-    padding: 4px 8px;
-    font-size: 11.5px;
+    padding: 5px 10px;
+    font-size: 12px;
     font-weight: 600;
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 1 auto;
 }
 .fsProjPill svg {
     width: 12px;
     height: 12px;
     color: #BFA16A;
+    flex-shrink: 0;
+}
+.fsProjPill span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .fsProjUnitsWrap {
-    margin-top: 10px;
+    margin-top: 14px;
 }
 .fsProjUnitsLbl {
     font-size: 10px;
@@ -319,11 +329,11 @@
     letter-spacing: 0.6px;
     text-transform: uppercase;
     color: #94a3b8;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
 }
 .fsProjUnitsChips {
     display: flex;
-    gap: 5px;
+    gap: 6px;
     flex-wrap: wrap;
 }
 .fsProjUnitChip {
@@ -331,14 +341,14 @@
     border: 1px solid #e2e8f0;
     color: #334155;
     border-radius: 6px;
-    padding: 2px 8px;
+    padding: 3px 9px;
     font-size: 11px;
     font-weight: 700;
 }
 .fsProjBtnRow {
     display: flex;
-    gap: 8px;
-    margin-top: 13px;
+    gap: 10px;
+    margin-top: 16px;
 }
 button.fsProjEnquireBtn,
 a.fsProjWaBtn {
@@ -347,9 +357,9 @@ a.fsProjWaBtn {
     align-items: center !important;
     justify-content: center !important;
     gap: 5px;
-    padding: 8px 8px !important;
+    padding: 10px 10px !important;
     border-radius: 9px !important;
-    font-size: 12px !important;
+    font-size: 12.5px !important;
     font-weight: 700 !important;
     text-decoration: none !important;
     cursor: pointer;
