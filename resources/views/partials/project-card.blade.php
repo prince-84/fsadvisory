@@ -20,13 +20,16 @@
     $devName = trim((string) ($p->developer ?? ($p->developerRel?->name ?? '')));
 
     $rawHandover = trim((string) ($p->delivery_date ?? ''));
-    $handoverBadge = '';
     if ($rawHandover !== '') {
         if (preg_match('/\b(202[4-9]|203[0-5])\b/', $rawHandover, $hm)) {
             $handoverBadge = 'Handover ' . $hm[1];
+        } elseif (stripos($rawHandover, 'handover') === 0) {
+            $handoverBadge = \Illuminate\Support\Str::limit($rawHandover, 26);
         } else {
-            $handoverBadge = \Illuminate\Support\Str::limit($rawHandover, 20);
+            $handoverBadge = 'Handover: ' . \Illuminate\Support\Str::limit($rawHandover, 22);
         }
+    } else {
+        $handoverBadge = 'Handover: Not announced';
     }
 
     $propType = trim((string) ($p->getHighlightValue(['property type', 'type']) ?? ($p->category ?? '')));
@@ -429,13 +432,24 @@ a.fsProjWaBtn svg {
 
             <div class="fsEnqField">
                 <label for="fsEnqPhone">Phone Number <span style="color:#dc2626;">*</span></label>
-                <input type="tel" id="fsEnqPhone" name="phone" placeholder="+92 300 0000000" required>
+                <div class="phoneUnifiedContainer" style="height: 42px !important;">
+                    <div class="countryTriggerWrapper">
+                        <button type="button" class="countryTriggerBtn" id="fsEnqCountryBtn" aria-label="Country selector">
+                            <span class="flagSlot" id="fsEnqFlagSlot">
+                                <img src="https://flagcdn.com/w40/pk.png" srcset="https://flagcdn.com/w80/pk.png 2x" width="22" height="15" alt="Pakistan" class="flagImgUniversal" style="border-radius:2px;object-fit:cover;display:inline-block;vertical-align:middle;box-shadow:0 1px 2px rgba(0,0,0,0.18);flex-shrink:0;">
+                            </span>
+                            <span class="caretDown"></span>
+                        </button>
+                        <ul class="countryDropdownMenu" id="fsEnqCountryDropdown" style="display: none;"></ul>
+                    </div>
+                    <input type="tel" id="fsEnqPhone" name="phone" class="phoneInputField" value="+92 " placeholder="+92 300 0000000" required>
+                </div>
                 <small class="fsEnqHelp">We'll use your number only to contact you about your request.</small>
             </div>
 
             <div class="fsEnqField">
                 <label for="fsEnqComment">Message</label>
-                <textarea id="fsEnqComment" name="comment" rows="3" placeholder="Your message (optional)"></textarea>
+                <textarea id="fsEnqComment" name="comment" rows="2" placeholder="Your message (optional)"></textarea>
             </div>
 
             <button type="submit" id="fsEnqSubmitBtn" class="fsEnqSubmitBtn">REQUEST A CALLBACK</button>
@@ -461,11 +475,11 @@ a.fsProjWaBtn svg {
 .fsEnqBox {
     position: relative;
     width: min(440px, 100%);
-    max-height: 90vh;
+    max-height: calc(100vh - 32px);
     overflow-y: auto;
     background: #ffffff;
     border-radius: 18px;
-    padding: 24px 24px 22px;
+    padding: 20px 22px 18px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     text-align: center;
 }
@@ -535,7 +549,7 @@ button.fsEnqCloseBtn:hover {
     text-align: left;
 }
 .fsEnqField {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 .fsEnqField label {
     display: block;
@@ -560,6 +574,26 @@ button.fsEnqCloseBtn:hover {
 .fsEnqField input:focus,
 .fsEnqField textarea:focus {
     border-color: #BFA16A;
+}
+.fsEnqBox .phoneUnifiedContainer {
+    width: 100%;
+    height: 42px !important;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+}
+.fsEnqBox .phoneUnifiedContainer:focus-within {
+    border-color: #BFA16A;
+}
+.fsEnqBox .phoneUnifiedContainer .phoneInputField {
+    border: none !important;
+    height: 100% !important;
+    padding: 8px 10px !important;
+    font-size: 13.5px !important;
+    box-shadow: none !important;
+}
+.fsEnqBox .countryDropdownMenu {
+    z-index: 100020 !important;
 }
 .fsEnqHelp {
     display: block;
@@ -598,13 +632,29 @@ button.fsEnqCloseBtn:hover {
 window.openFsEnquireModal = function (title, url) {
     var modal = document.getElementById('fsEnquireModal');
     if (!modal) return;
+    if (modal.parentNode !== document.body) {
+        document.body.appendChild(modal);
+    }
     document.getElementById('fsEnqProjectInput').value = title || '';
     document.getElementById('fsEnqUrlInput').value = url || window.location.href;
     document.getElementById('fsEnqProjectTag').textContent = title || 'FS Advisory Project';
+    if (typeof window.setupPhoneSelector === 'function') {
+        window.setupPhoneSelector('fsEnqCountryBtn', 'fsEnqCountryDropdown', 'fsEnqFlagSlot', 'fsEnqPhone');
+    }
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
 };
+
+document.addEventListener('DOMContentLoaded', function () {
+    var modal = document.getElementById('fsEnquireModal');
+    if (modal && modal.parentNode !== document.body) {
+        document.body.appendChild(modal);
+    }
+    if (typeof window.setupPhoneSelector === 'function') {
+        window.setupPhoneSelector('fsEnqCountryBtn', 'fsEnqCountryDropdown', 'fsEnqFlagSlot', 'fsEnqPhone');
+    }
+});
 
 window.closeFsEnquireModal = function () {
     var modal = document.getElementById('fsEnquireModal');
@@ -616,19 +666,34 @@ window.closeFsEnquireModal = function () {
 
 document.getElementById('fsEnquireForm')?.addEventListener('submit', function (e) {
     e.preventDefault();
+    var phoneEl = document.getElementById('fsEnqPhone');
+    if (phoneEl && typeof phoneEl.reportValidity === 'function' && !phoneEl.reportValidity()) {
+        return;
+    }
+    if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+    }
+
     var btn = document.getElementById('fsEnqSubmitBtn');
     var orig = btn.textContent;
     btn.textContent = 'SENDING...';
     btn.disabled = true;
 
+    var projectTitle = document.getElementById('fsEnqProjectInput').value || 'Project Card Enquiry';
+    var pageUrl = document.getElementById('fsEnqUrlInput').value || window.location.href;
     var payload = {
         name: document.getElementById('fsEnqName').value.trim(),
         email: document.getElementById('fsEnqEmail').value.trim(),
-        phone: document.getElementById('fsEnqPhone').value.trim(),
+        phone: phoneEl ? phoneEl.value.trim() : '',
         comment: document.getElementById('fsEnqComment').value.trim(),
-        project: document.getElementById('fsEnqProjectInput').value || 'Project Card Enquiry',
-        page_url: document.getElementById('fsEnqUrlInput').value || window.location.href,
-        source: 'Project Card Enquire: ' + (document.getElementById('fsEnqProjectInput').value || ''),
+        project: projectTitle,
+        page_url: pageUrl,
+        campaign_url: window.location.href,
+        utm_campaign: new URLSearchParams(window.location.search).get('utm_campaign') || '',
+        source: 'Website',
+        sub_source: 'fsadvisory.pk',
+        activity_description: 'Project Card Enquire: ' + projectTitle,
         _token: document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '{{ csrf_token() }}'
     };
 
@@ -641,15 +706,23 @@ document.getElementById('fsEnquireForm')?.addEventListener('submit', function (e
         },
         body: JSON.stringify(payload)
     })
-    .then(function (r) { return r.json(); })
-    .then(function () {
+    .then(async function (r) {
+        var data = {};
+        try { data = await r.json(); } catch (_) {}
+        if (!r.ok) {
+            var errMsg = data.message || 'Please check your details and try again.';
+            if (data.errors) {
+                var firstErr = Object.values(data.errors)[0];
+                if (Array.isArray(firstErr) && firstErr[0]) errMsg = firstErr[0];
+            }
+            throw new Error(errMsg);
+        }
         window.location.href = '/thank-you';
     })
-    .catch(function () {
+    .catch(function (err) {
         btn.textContent = orig;
         btn.disabled = false;
-        alert('Thank you! Your enquiry has been received.');
-        closeFsEnquireModal();
+        alert(err.message || 'Error submitting request. Please try again.');
     });
 });
 </script>

@@ -7806,3 +7806,26 @@ php artisan optimize:clear
 ## Part 278 — Keep WhatsApp Button Green on Hover & 4 Cards Per Row on Desktop
 - Updated `a.fsProjWaBtn:hover` in `resources/views/partials/project-card.blade.php` to stay green (`#166534`) instead of turning golden `#BFA16A` on hover, and tightened button padding/font (`12px`) for 4-column rows.
 - Updated `.communitiesGrid` in `resources/views/partials/communities.blade.php` (8 initial cards = 2×4) and `resources/views/projects/index.blade.php` (12 initial cards = 3×4) to display **4 cards per row** (`repeat(4, 1fr)`) on desktop.
+
+## Part 279 — Center `Request a Callback` Popup Cleanly in Viewport
+- Updated `resources/views/partials/project-card.blade.php` so `#fsEnquireModal` is moved directly onto `document.body` (`document.body.appendChild(modal)` on `DOMContentLoaded` and inside `openFsEnquireModal`), preventing section ancestors from trapping `position: fixed` and clipping the modal.
+- Tightened `.fsEnqBox` padding (`20px 22px 18px`), `max-height: calc(100vh - 32px)`, `.fsEnqField` spacing (`margin-bottom: 10px`), and textarea `rows="2"` so the entire form opens centered in the viewport.
+
+## Part 280 — 3 Cards Per Row on Project Grids
+- Updated `.communitiesGrid` in `resources/views/partials/communities.blade.php` back to `repeat(3, 1fr)` with `gap: 24px`, 6 initial cards (2×3), and Show More batch size `6`.
+- Updated `.projGridSection .communitiesGrid` in `resources/views/projects/index.blade.php` back to `repeat(3, 1fr)` with `gap: 24px`, 9 initial cards (3×3), and Show More batch size `9`.
+
+## Part 279 — Center `Request a Callback` Popup Cleanly in Viewport
+- Updated `resources/views/partials/project-card.blade.php` so `#fsEnquireModal` is moved directly onto `document.body` (`document.body.appendChild(modal)` on `DOMContentLoaded` and inside `openFsEnquireModal`), preventing section ancestors from trapping `position: fixed` and clipping the modal.
+- Tightened `.fsEnqBox` padding (`20px 22px 18px`), `max-height: calc(100vh - 32px)`, `.fsEnqField` spacing (`margin-bottom: 10px`), and textarea `rows="2"` so the entire form opens centered in the viewport.
+
+## Part 280 — 3 Cards Per Row on Project Grids
+- Updated `.communitiesGrid` in `resources/views/partials/communities.blade.php` back to `repeat(3, 1fr)` with `gap: 24px`, 6 initial cards (2×3), and Show More batch size `6`.
+- Updated `.projGridSection .communitiesGrid` in `resources/views/projects/index.blade.php` back to `repeat(3, 1fr)` with `gap: 24px`, 9 initial cards (3×3), and Show More batch size `9`.
+
+## Part 281 — Always Show `Handover` Key on All Project Cards
+- Updated `$handoverBadge` in `resources/views/partials/project-card.blade.php` so every project card always displays the `Handover` prefix (e.g., `Handover 2030`, `Handover: Not announced yet`, `Handover: Ready to Move`, or `Handover: Not announced` when empty).
+
+## Part 282 — Universal Country Flag Phone Dropdown, Validation & Lead Connection in Enquire Modal
+- Added `.phoneUnifiedContainer` with `fsEnqCountryBtn`, `fsEnqCountryDropdown`, `fsEnqFlagSlot`, and `fsEnqPhone` inside `#fsEnquireModal` in `resources/views/partials/project-card.blade.php`, wired to `window.setupPhoneSelector` (`public/js/universal-phone-selector.js`) for automatic country flag selection and per-country digit validation.
+- Updated `#fsEnquireForm` submit handler to enforce HTML5/phone custom validity (`reportValidity()`), submit full lead fields (`source`, `sub_source`, `project`, `page_url`, `campaign_url`, `utm_campaign`, `activity_description`) to `POST /api/leads`, surface validation errors if any, and redirect to `/thank-you` on success.

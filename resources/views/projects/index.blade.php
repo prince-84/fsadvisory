@@ -185,11 +185,11 @@
         background: #ffffff;
     }
     
-    /* 4-Column Grid matching Home page */
+    /* 3-Column Grid matching Home page */
     .projGridSection .communitiesGrid {
         display: grid !important;
-        grid-template-columns: repeat(4, 1fr) !important;
-        gap: 18px !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 24px !important;
         width: 100% !important;
     }
 
@@ -500,7 +500,7 @@
         <div class="communitiesGrid" id="communitiesGrid">
             @forelse($displayProjects as $index => $item)
                 @php
-                    $isHidden = $index >= 12;
+                    $isHidden = $index >= 9;
                 @endphp
                 @include('partials.project-card', [
                     'proj'       => $item,
@@ -514,8 +514,8 @@
             @endforelse
         </div>
 
-        <!-- Show More Button (Visible when more than 12 projects exist) -->
-        @if($displayProjects->count() > 12)
+        <!-- Show More Button (Visible when more than 9 projects exist) -->
+        @if($displayProjects->count() > 9)
             <div class="showMoreProjectsContainer" id="showMoreProjectsContainer">
                 <button type="button" id="showMoreProjectsBtn" class="showMoreProjectsBtn" aria-label="Show More Projects">
                     <span>Show More</span>
@@ -571,8 +571,8 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        // Show next 12 cards (3 rows of 4 columns)
-        const batchSize = 12;
+        // Show next 9 cards (3 rows of 3 columns)
+        const batchSize = 9;
         const nextBatch = hiddenCards.slice(0, batchSize);
 
         nextBatch.forEach(function (card) {
