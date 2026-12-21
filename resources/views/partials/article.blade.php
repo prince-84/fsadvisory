@@ -34,7 +34,7 @@
 
     $isNewPage = !$isProperty && !$isCity && !$isCommunity && ((isset($isNewPage) && $isNewPage) || (isset($page) && $page->id) || request()->routeIs('pages.dynamic'));
     $isSaimaMangrove = str_contains($articleSlug, 'saima-mangrove') || str_contains($cleanSlug, 'saima-mangrove');
-    $shortContentHtml = page_section('content', 'intro', null, $articleSlug);
+    $shortContentHtml = null;
     $longContentHtml = (isset($page) && !empty($page->body)) ? $page->body : (page_section('content', 'html', null, $articleSlug) ?: page_section('content', 'body', null, $articleSlug));
     $tocCollection = $isSaimaMangrove ? toc_items() : collect();
     $hasRealToc = !empty($tocCollection) && $tocCollection->isNotEmpty();

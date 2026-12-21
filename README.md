@@ -7766,3 +7766,6 @@ php artisan optimize:clear
 ## Part 270 — Larger Font Sizes & Balanced Vertical Fill on FS AI Quick Summary Card
 - Increased `.fsCardAiPanel` typography (`20px` title, `14.5px` lead, `14px` bullets with `11px` gap, `12.5px` disclaimer, `13.5px` action buttons) and overview excerpt length (`185` chars) in `resources/views/partials/project-card-ai.blade.php`.
 - Distributed `.fsCardAiBody` vertically (`flex-direction: column; justify-content: space-between`) so there is no awkward blank gap at the bottom of the card on desktop or mobile.
+
+## Part 271 — Remove Legacy `content['intro']` Rendering in `partials/article.blade.php`
+- Disabled rendering of the hidden legacy `content['intro']` field (`$shortContentHtml = null;`) in `resources/views/partials/article.blade.php` so old seeded intro paragraphs no longer appear below the Floor Plan section on project and dynamic pages (`saima-mangroves`, `pidc`, etc.).
