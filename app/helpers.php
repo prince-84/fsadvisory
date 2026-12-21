@@ -521,30 +521,34 @@ if (! function_exists('get_page_faqs')) {
     {
         $faqs = [];
 
-        // 1. If blog is provided or available in view shared data
+        // 1. Blog detail page: only return blog's own visible FAQs (never fall back to sitewide FAQs)
         $blogInstance = $blog ?? view()->shared('blog');
-        if ($blogInstance && is_array($blogInstance->faqs) && !empty($blogInstance->faqs)) {
-            foreach ($blogInstance->faqs as $f) {
-                $q = trim((string)($f['question'] ?? ($f['q'] ?? '')));
-                $a = trim((string)($f['answer'] ?? ($f['a'] ?? '')));
-                if ($q !== '' && $a !== '') {
-                    $faqs[] = ['question' => $q, 'answer' => strip_tags($a)];
+        if ($blogInstance) {
+            if (is_array($blogInstance->faqs) && !empty($blogInstance->faqs)) {
+                foreach ($blogInstance->faqs as $f) {
+                    $q = trim((string)($f['question'] ?? ($f['q'] ?? '')));
+                    $a = trim((string)($f['answer'] ?? ($f['a'] ?? '')));
+                    if ($q !== '' && $a !== '') {
+                        $faqs[] = ['question' => $q, 'answer' => strip_tags($a)];
+                    }
                 }
             }
-            if (!empty($faqs)) {
-                return $faqs;
-            }
+            return $faqs;
         }
 
-        // 2. If page or activePage has database FAQ section
+        // 2. CMS Page: only return FAQs if the faq section is active AND has visible Q&A items
         $pageInstance = $page ?? view()->shared('page') ?? page_data();
-
         if ($pageInstance) {
-            $rawFaqs = $pageInstance->sectionField('faq', 'items');
-            if (empty($rawFaqs)) {
-                $rawFaqs = page_section('faq', 'items', null, $pageInstance->slug);
+            $faqSec = $pageInstance->relationLoaded('sections')
+                ? $pageInstance->sections->firstWhere('section_key', 'faq')
+                : $pageInstance->sections()->where('section_key', 'faq')->first();
+
+            // If FAQ section is explicitly disabled in CMS, do not output FAQPage schema
+            if ($faqSec && !$faqSec->is_active) {
+                return [];
             }
 
+            $rawFaqs = $faqSec?->content['items'] ?? null;
             if (is_array($rawFaqs) && !empty($rawFaqs)) {
                 foreach ($rawFaqs as $f) {
                     $q = trim((string)($f['question'] ?? ($f['q'] ?? '')));
@@ -553,13 +557,25 @@ if (! function_exists('get_page_faqs')) {
                         $faqs[] = ['question' => $q, 'answer' => strip_tags($a)];
                     }
                 }
-                if (!empty($faqs)) {
-                    return $faqs;
-                }
+            }
+
+            if (!empty($faqs)) {
+                return $faqs;
+            }
+
+            // Only Homepage falls back to default visible FAQs when DB faq items are empty (matching partials/faq.blade.php)
+            $isHomeSlug = in_array(trim((string) $pageInstance->slug, '/'), ['', 'home'], true);
+            if (!$isHomeSlug) {
+                return [];
+            }
+        } else {
+            // Routes with no CMS page (e.g. /map) only show FAQs on homepage
+            if (!request()->is('/')) {
+                return [];
             }
         }
 
-        // 3. Sitewide fallback default FAQs
+        // 3. Homepage fallback default FAQs (matches partials/faq.blade.php $faqsDefault)
         return [
             [
                 'question' => "What is Saima?",

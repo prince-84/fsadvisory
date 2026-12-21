@@ -7769,3 +7769,8 @@ php artisan optimize:clear
 
 ## Part 271 — Remove Legacy `content['intro']` Rendering in `partials/article.blade.php`
 - Disabled rendering of the hidden legacy `content['intro']` field (`$shortContentHtml = null;`) in `resources/views/partials/article.blade.php` so old seeded intro paragraphs no longer appear below the Floor Plan section on project and dynamic pages (`saima-mangroves`, `pidc`, etc.).
+
+## Part 272 — Guard `FAQPage` JSON-LD Schema to Match Visible Page FAQs Only
+- Updated `get_page_faqs()` in `app/helpers.php` so:
+  - When a page's `faq` section is disabled (`is_active = false`) in CMS, or has no visible FAQ items, `FAQPage` JSON-LD schema is NOT emitted.
+  - Non-homepage routes (`/map`, `/blogs` without FAQs, blog posts without FAQs, etc.) no longer fall back to sitewide default FAQs in JSON-LD when no FAQs are visible on the page.
