@@ -7791,3 +7791,6 @@ php artisan optimize:clear
 
 ## Part 275 — Set "Price, plan and papers checked." Under Last Checked on Project Trust Card
 - Updated `resources/views/partials/page-about.blade.php` to display `Price, plan and papers checked.` under **Last Checked** as requested.
+
+## Part 276 — Auto-Updating Dynamic Copyright Year in Footer
+- Updated `resources/views/partials/footer.blade.php` so any static year (`20xx` or `{year}`) in `$fData->copyright_text` automatically updates to `date('Y')` every year (e.g., `2026` → `2027` automatically on Jan 1).

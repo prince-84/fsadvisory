@@ -505,8 +505,14 @@
 
         <!-- Bottom Bar: Copyright -->
         <div class="bottomBar Footer-module__S6Hkya__bottomBar">
+            @php
+                $rawCopyright = trim((string) ($fData->copyright_text ?? ''));
+                $copyrightDisplay = $rawCopyright !== ''
+                    ? preg_replace('/\b20\d{2}\b/', date('Y'), str_replace('{year}', date('Y'), $rawCopyright))
+                    : ('© ' . date('Y') . ' FS Real Estate Advisory. All Rights Reserved.');
+            @endphp
             <p class="copyrightText Footer-module__S6Hkya__copyrightText">
-                {{ $fData->copyright_text ?: '© ' . date('Y') . ' FS Real Estate Advisory. All Rights Reserved.' }}
+                {{ $copyrightDisplay }}
             </p>
         </div>
     </div>
