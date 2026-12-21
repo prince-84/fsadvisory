@@ -7833,3 +7833,6 @@ php artisan optimize:clear
 ## Part 283 — Consistent Horizontal Pills & Balanced Card Spacing
 - Updated `.fsProjPills` and `.fsProjPill` in `resources/views/partials/project-card.blade.php` to stay strictly horizontal (`flex-wrap: nowrap`) on a single line with `text-overflow: ellipsis` and `title` tooltip so long property-type text never stacks pills vertically.
 - Increased card breathing room (`.fsProjCardMedia` `210px`, `.fsProjCardBody` `18px 20px 20px`, cleaner spacing between title, price, meta rows, pills, unit chips, and action buttons).
+
+## Part 284 — Fix FS AI Quick Summary Panel Covering Full Card on Mobile & Desktop
+- Updated `openFsCardAiSummary()` in `resources/views/partials/project-card-ai.blade.php` to move `.fsCardAiPanel` from `.fsProjCardMedia` (`210px`) onto `.cardCustom` (`.fsProjCard`) so the AI summary overlay covers the full card height cleanly on both mobile and desktop instead of clipping inside the image box.

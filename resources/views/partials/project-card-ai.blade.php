@@ -319,6 +319,9 @@ if (typeof window.openFsCardAiSummary !== 'function') {
         });
         var panel = card.querySelector('.fsCardAiPanel');
         if (panel) {
+            if (panel.parentNode !== card) {
+                card.appendChild(panel);
+            }
             panel.classList.add('is-open');
             panel.setAttribute('aria-hidden', 'false');
         }
