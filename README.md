@@ -7930,3 +7930,6 @@ is bi
 
 ## Part 300 — Keep Mobile Project Detail Card Inside Map Container with Internal Scrollbar
 - Changed mobile `.fsMapDetailCard` in `resources/views/map/index.blade.php` from `position: fixed` to `position: absolute` inside `#fsMapStage` (`max-height: 48%`, `overflow-y: auto`, `scrollbar-width: thin`) so the card stays neatly inside the bottom of the map with its own scrollbar while keeping the upper map and page controls unobstructed.
+
+## Part 301 — Add `llms.txt` for AI Search Engines & LLM Crawlers
+- Added `public/llms.txt` (`https://fsadvisory.pk/llms.txt`) containing structured key facts, main pages, Karachi area pages, guides, blog articles, and optional policy/Dubai links for AI assistants and crawlers.
