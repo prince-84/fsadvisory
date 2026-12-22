@@ -11,6 +11,13 @@
         background: #ffffff;
         padding: 22px 0 42px;
     }
+    #fsMapFullscreenWrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 24px;
+        box-sizing: border-box;
+        width: 100%;
+    }
 
     /* Filter Toolbar inside container (matching homes.me/map) */
     .fsMapFilterBar {
@@ -62,37 +69,43 @@
         box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
         margin-left: auto;
     }
-    .fsMapViewBtn {
-        border: none;
-        background: transparent;
-        color: #334155;
-        font-size: 13px;
-        font-weight: 700;
-        padding: 7px 18px;
-        border-radius: 999px;
+    button.fsMapViewBtn {
+        border: none !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        color: #334155 !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        padding: 7px 18px !important;
+        border-radius: 999px !important;
         cursor: pointer;
         transition: all 0.2s ease;
         white-space: nowrap;
+        box-shadow: none !important;
     }
-    .fsMapViewBtn:hover {
-        color: #111827;
-    }
-    .fsMapViewBtn.is-active {
-        background: #BFA16A;
-        color: #ffffff;
-        box-shadow: 0 2px 8px rgba(191, 161, 106, 0.35);
+    button.fsMapViewBtn:hover,
+    button.fsMapViewBtn.is-active {
+        background: #BFA16A !important;
+        background-color: #BFA16A !important;
+        color: #ffffff !important;
+        box-shadow: 0 2px 8px rgba(191, 161, 106, 0.35) !important;
     }
     .fsMapGridView {
         display: none;
         margin-top: 8px;
+        width: 100%;
     }
     .fsMapGridView.is-active {
         display: block;
     }
     .fsMapGridWrap {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 24px;
+        width: 100%;
+    }
+    .fsMapGridItem {
+        min-width: 0;
         width: 100%;
     }
     .fsMapGridItem.is-filtered-out {
@@ -125,11 +138,12 @@
     }
     .fsMapListMedia {
         position: relative;
-        width: 310px;
-        min-width: 310px;
-        height: 225px;
+        width: 300px;
+        min-width: 300px;
+        min-height: 220px;
         background: #e2e8f0;
         flex-shrink: 0;
+        overflow: hidden;
     }
     .fsMapListMedia img {
         width: 100%;
@@ -206,17 +220,18 @@
         font-size: 13px;
         color: #475569;
     }
-    .fsMapListTitle {
+    a.fsMapListTitle {
         font-size: 19px;
         font-weight: 800;
-        color: #111827;
-        margin: 0;
+        color: #111827 !important;
+        margin: 0 0 4px 0;
         line-height: 1.25;
-        text-decoration: none;
+        text-decoration: none !important;
         display: inline-block;
     }
-    .fsMapListTitle:hover {
-        color: #BFA16A;
+    a.fsMapListTitle:hover {
+        color: #BFA16A !important;
+        text-decoration: none !important;
     }
     .fsMapListLocRow {
         display: flex;
@@ -226,20 +241,23 @@
         font-size: 13px;
         color: #64748b;
     }
-    .fsMapSeeOnMapBtn {
-        border: 1px solid #cbd5e1;
-        background: #ffffff;
-        color: #111827;
-        font-size: 12px;
-        font-weight: 700;
-        padding: 4px 12px;
-        border-radius: 999px;
+    button.fsMapSeeOnMapBtn {
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #111827 !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        padding: 4px 12px !important;
+        border-radius: 999px !important;
         cursor: pointer;
         transition: all 0.2s ease;
+        box-shadow: none !important;
     }
-    .fsMapSeeOnMapBtn:hover {
-        border-color: #BFA16A;
-        color: #BFA16A;
+    button.fsMapSeeOnMapBtn:hover {
+        border-color: #BFA16A !important;
+        background: #BFA16A !important;
+        color: #ffffff !important;
     }
     .fsMapListActions {
         display: flex;
@@ -247,6 +265,7 @@
         justify-content: space-between;
         gap: 10px;
         flex-wrap: wrap;
+        padding-top: 4px;
     }
     .fsMapListLeftBtns {
         display: flex;
@@ -254,52 +273,61 @@
         gap: 8px;
         flex-wrap: wrap;
     }
-    .fsMapListWaBtn {
-        display: inline-flex;
-        align-items: center;
+    a.fsMapListWaBtn {
+        display: inline-flex !important;
+        align-items: center !important;
         gap: 6px;
-        background: #16a34a;
+        background: #16a34a !important;
+        background-color: #16a34a !important;
         color: #ffffff !important;
-        padding: 9px 18px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 700;
+        padding: 9px 18px !important;
+        border-radius: 999px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
         text-decoration: none !important;
+        border: none !important;
     }
-    .fsMapListWaBtn:hover {
-        background: #15803d;
+    a.fsMapListWaBtn:hover {
+        background: #15803d !important;
+        color: #ffffff !important;
     }
-    .fsMapListEnqBtn {
-        display: inline-flex;
-        align-items: center;
+    button.fsMapListEnqBtn {
+        display: inline-flex !important;
+        align-items: center !important;
         gap: 6px;
-        background: #ffffff;
-        color: #111827;
-        border: 1px solid #cbd5e1;
-        padding: 9px 18px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 700;
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #cbd5e1 !important;
+        padding: 9px 18px !important;
+        border-radius: 999px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
         cursor: pointer;
+        box-shadow: none !important;
     }
-    .fsMapListEnqBtn:hover {
-        border-color: #BFA16A;
-        color: #BFA16A;
-    }
-    .fsMapListViewBtn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        background: #BFA16A;
+    button.fsMapListEnqBtn:hover {
+        border-color: #BFA16A !important;
+        background: #BFA16A !important;
         color: #ffffff !important;
-        padding: 9px 20px;
-        border-radius: 999px;
-        font-size: 13px;
-        font-weight: 700;
-        text-decoration: none !important;
     }
-    .fsMapListViewBtn:hover {
-        background: #aa8d58;
+    a.fsMapListViewBtn {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px;
+        background: #BFA16A !important;
+        background-color: #BFA16A !important;
+        color: #ffffff !important;
+        padding: 9px 20px !important;
+        border-radius: 999px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        border: none !important;
+    }
+    a.fsMapListViewBtn:hover {
+        background: #aa8d58 !important;
+        color: #ffffff !important;
     }
     .fsMapEmptyBlock {
         text-align: center;
@@ -312,7 +340,7 @@
     }
     @media (max-width: 1100px) {
         .fsMapGridWrap {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 20px;
         }
     }
@@ -330,8 +358,11 @@
         }
     }
     @media (max-width: 640px) {
+        #fsMapFullscreenWrap {
+            padding: 0 14px;
+        }
         .fsMapGridWrap {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             max-width: 400px;
             margin: 0 auto;
         }
@@ -1946,9 +1977,6 @@
                 item.badges.slice(0, 2).forEach(function (b) {
                     badgesHtml += '<span class="fsMapListBadge">' + escapeHtml(b) + '</span>';
                 });
-            }
-            if (item.handover_label) {
-                badgesHtml += '<span class="fsMapListBadge is-white">Handover ' + escapeHtml(item.handover_label) + '</span>';
             }
 
             var statsHtml = '<div class="fsMapListStatBox"><div class="fsMapListStatLbl">From</div><div class="fsMapListStatVal is-gold">' + escapeHtml(item.price_label || 'Price on request') + '</div></div>';

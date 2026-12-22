@@ -7679,7 +7679,7 @@ php artisan optimize:clear
 
 ## Part 250 — Show Only Projects on /map (Remove Listings & Plots from Map & Filters)
 - Removed `Listing` and `Plot` queries/items from `MapController.php` and removed the `Plots` and `Listings` filter buttons from `resources/views/map/index.blade.php` so `/map` displays only Project detail pages.
-
+is bi
 ## Part 251 — Full Date on Page Created & Light White/Gold Theme on Project Trust Card
 - Updated `resources/views/partials/page-about.blade.php` so **Page Created** renders the full date (`d M Y`, e.g. `18 Dec 2026`) and styled `.fsProjectTrustCard` in FS Advisory's clean white + `#BFA16A` golden accent + `#0f172a` dark text theme matching the surrounding project detail cards.
 
@@ -7858,3 +7858,28 @@ php artisan optimize:clear
 ## Part 289 — Cap Map MaxZoom (`18.2`) & 3D Red Building Highlight Anchored to Ground
 - Added `minZoom: 5` and `maxZoom: 18.2` to `maplibregl.Map` in `resources/views/map/index.blade.php` (and capped `flyTo` zoom to `16.8–17.6`) so zooming never clips inside 3D building walls.
 - Added `fs-selected-building-3d` `fill-extrusion` layer that highlights the nearest 3D building polygon (or fallback 3D podium at project coordinates) in solid red (`#ef4444`) anchored to the map, and anchored markers with `anchor: 'bottom'` + `offset: [0, -6]` so pins stay steady on pan.
+
+## Part 286 — Map Selected Red Highlight, Auto-Zoom & Click-to-Activate Scroll Zoom
+- Updated `resources/views/map/index.blade.php`:
+  - Clicking any project pin now highlights the selected pill in red (`#ef4444`) with a pulsing red halo (`fsPinPulseRed`) + GeoJSON spot highlight (`fs-selected-spot-glow`) and smoothly auto-zooms (`map.flyTo` to zoom `16.0`) onto that project's coordinates.
+  - Disabled `map.scrollZoom` by default so mouse wheel scrolls the page normally; clicking inside `#fsInteractiveMap` enables `map.scrollZoom`, and clicking outside disables it again.
+
+## Part 287 — Mobile Slim Scrollbar on `/map` Filter Bar
+- Enabled a slim `4px` golden (`#BFA16A`) horizontal scrollbar on `.fsMapFilterScroll` under `@media (max-width: 768px)` in `resources/views/map/index.blade.php` so mobile visitors can see and scroll through remaining category/filter pills.
+
+## Part 288 — List / Grid / Map View Switcher on `/map`
+- Updated `app/Http/Controllers/MapController.php` to pass `$projects` and enrich `$mapItems` with `property_type`, `badges`, and `payment_plan`.
+- Updated `resources/views/map/index.blade.php` with a top-right `List | Grid | Map` view switcher (matching `homes.me/map` in FS Advisory `#BFA16A` gold theme):
+  - **Map**: Interactive 2D/3D MapLibre map (default).
+  - **Grid**: 3-column Home-page style project cards (`partials.project-card`) synced live with all filters & search.
+  - **List**: Wide horizontal project cards displaying available CMS details (`price`, `developer`/`payment plan`, `handover`, `property type`, `beds`, `location`), a **See in 3D map** jump button, `WhatsApp`, `Enquire Now` modal, and `View Project`.
+
+## Part 289 — Cap Map MaxZoom (`18.2`) & 3D Red Building Highlight Anchored to Ground
+- Added `minZoom: 5` and `maxZoom: 18.2` to `maplibregl.Map` in `resources/views/map/index.blade.php` (and capped `flyTo` zoom to `16.8–17.6`) so zooming never clips inside 3D building walls.
+- Added `fs-selected-building-3d` `fill-extrusion` layer that highlights the nearest 3D building polygon (or fallback 3D podium at project coordinates) in solid red (`#ef4444`) anchored to the map, and anchored markers with `anchor: 'bottom'` + `offset: [0, -6]` so pins stay steady on pan.
+
+## Part 290 — Fix `/map` Grid Overflow, List Styling & View Switcher Button Colors
+- Updated `resources/views/map/index.blade.php`:
+  - Added `min-width: 0` on `.fsMapGridItem`, `minmax(0, 1fr)` on `.fsMapGridWrap`, and `#fsMapFullscreenWrap` container sizing (`max-width: 1280px`) so Grid view matches Home page cleanly on desktop, laptop, and mobile without right-edge overflow.
+  - Overrode global button styles with `!important` so `List | Grid | Map` buttons stay clean transparent/white when inactive and turn golden (`#BFA16A`) only on hover or active state.
+  - Cleaned List view cards: kept only CMS attribute badges on the image (`item.badges`), removed underline on `a.fsMapListTitle`, and fixed `See in 3D map`, `Enquire Now`, `WhatsApp`, and `View Project` button contrast.
