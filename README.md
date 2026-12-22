@@ -7927,3 +7927,6 @@ is bi
 
 ## Part 299 — Fix `applyMapFilters` Execution Order on `/map`
 - Moved the immediate `renderAreaLabels()` and `window.applyMapFilters()` invocation to the end of the IIFE in `resources/views/map/index.blade.php` (after all `window.*` handlers are defined) so no `ReferenceError` aborts map buttons, pins, or view-switcher handlers.
+
+## Part 300 — Keep Mobile Project Detail Card Inside Map Container with Internal Scrollbar
+- Changed mobile `.fsMapDetailCard` in `resources/views/map/index.blade.php` from `position: fixed` to `position: absolute` inside `#fsMapStage` (`max-height: 48%`, `overflow-y: auto`, `scrollbar-width: thin`) so the card stays neatly inside the bottom of the map with its own scrollbar while keeping the upper map and page controls unobstructed.

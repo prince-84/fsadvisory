@@ -1209,18 +1209,20 @@
             bottom: 10px;
         }
         .fsMapDetailCard {
-            position: fixed;
+            position: absolute;
             top: auto;
             left: 10px;
             right: 10px;
             bottom: 10px;
             width: auto;
             max-width: calc(100% - 20px);
-            border-radius: 16px;
-            z-index: 100002;
-            max-height: 48vh;
+            border-radius: 14px;
+            z-index: 45;
+            max-height: 48%;
             overflow-y: auto;
-            box-shadow: 0 12px 34px rgba(15, 23, 42, 0.32);
+            scrollbar-width: thin;
+            scrollbar-color: #cbd5e1 transparent;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
         }
         .fsMapCardMedia {
             height: 92px;
