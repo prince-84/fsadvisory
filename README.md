@@ -7839,3 +7839,8 @@ php artisan optimize:clear
 
 ## Part 285 — Native Anchor Link (`fsProjCardLink`) on Project Cards for Hover URL Preview
 - Replaced `onclick="window.location=..."` on `.fsProjCard` in `resources/views/partials/project-card.blade.php` with a full-card stretched `<a href="{{ $targetUrl }}" class="fsProjCardLink">` (`z-index: 3`), keeping `.fsProjBtnRow` (`z-index: 6`), `button.fsCardAiBtn` (`z-index: 12`), and `.fsCardAiPanel` (`z-index: 25`) clickable above it. Hovering any project card now displays its destination URL in the browser's bottom-left preview and supports native middle-click / Ctrl+click / open-in-new-tab.
+
+## Part 286 — Map Selected Red Highlight, Auto-Zoom & Click-to-Activate Scroll Zoom
+- Updated `resources/views/map/index.blade.php`:
+  - Clicking any project pin now highlights the selected pill in red (`#ef4444`) with a pulsing red halo (`fsPinPulseRed`) + GeoJSON spot highlight (`fs-selected-spot-glow`) and smoothly auto-zooms (`map.flyTo` to zoom `16.0`) onto that project's coordinates.
+  - Disabled `map.scrollZoom` by default so mouse wheel scrolls the page normally; clicking inside `#fsInteractiveMap` enables `map.scrollZoom`, and clicking outside disables it again.

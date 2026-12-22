@@ -442,12 +442,41 @@
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
         transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    .fsMapPinPill:hover,
-    .fsMapPinWrap.is-selected .fsMapPinPill {
+    .fsMapPinPill:hover {
         background: #000000;
         border-color: #BFA16A;
         transform: scale(1.06);
         z-index: 20;
+    }
+    .fsMapPinWrap.is-selected .fsMapPinPill {
+        background: #ef4444;
+        color: #ffffff;
+        border-color: #ffffff;
+        box-shadow: 0 8px 24px rgba(239, 68, 68, 0.58);
+        transform: scale(1.1);
+        z-index: 30;
+    }
+    .fsMapPinWrap.is-selected .fsMapPinPrice {
+        color: #ffffff;
+    }
+    .fsMapPinWrap.is-selected::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 44px;
+        height: 44px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: rgba(239, 68, 68, 0.28);
+        border: 2px solid rgba(239, 68, 68, 0.85);
+        z-index: -1;
+        pointer-events: none;
+        animation: fsPinPulseRed 1.6s ease-out infinite;
+    }
+    @keyframes fsPinPulseRed {
+        0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.95; }
+        100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
     }
     .fsMapPinDot {
         width: 10px;
@@ -955,6 +984,29 @@
         attributionControl: false
     });
     window.__fsMapIs3D = true;
+
+    // Default: wheel scrolls the page, NOT the map. Click inside map to activate map wheel zoom.
+    map.scrollZoom.disable();
+    var mapEl = document.getElementById('fsInteractiveMap');
+    if (mapEl) {
+        mapEl.addEventListener('click', function () {
+            if (!map.scrollZoom.isEnabled()) {
+                map.scrollZoom.enable();
+            }
+        });
+        document.addEventListener('click', function (ev) {
+            if (!mapEl.contains(ev.target) && !document.fullscreenElement) {
+                map.scrollZoom.disable();
+            }
+        });
+    }
+    document.addEventListener('fullscreenchange', function () {
+        if (document.fullscreenElement) {
+            map.scrollZoom.enable();
+        } else {
+            map.scrollZoom.disable();
+        }
+    });
 
     map.on('error', function (e) {
         if (e && e.error && String(e.error.message || '').toLowerCase().indexOf('style') !== -1) {
@@ -1528,11 +1580,63 @@
         setTimeout(updatePinCollisionState, 50);
     }
 
+    function ensureSelectedHighlightLayer() {
+        if (!map.getSource('fs-selected-spot')) {
+            map.addSource('fs-selected-spot', {
+                type: 'geojson',
+                data: { type: 'FeatureCollection', features: [] }
+            });
+        }
+        if (!map.getLayer('fs-selected-spot-glow')) {
+            map.addLayer({
+                id: 'fs-selected-spot-glow',
+                type: 'circle',
+                source: 'fs-selected-spot',
+                paint: {
+                    'circle-radius': 28,
+                    'circle-color': '#ef4444',
+                    'circle-opacity': 0.28,
+                    'circle-stroke-width': 2.5,
+                    'circle-stroke-color': '#ef4444'
+                }
+            });
+        }
+    }
+
+    function setSelectedSpotHighlight(item) {
+        ensureSelectedHighlightLayer();
+        var src = map.getSource('fs-selected-spot');
+        if (!src) return;
+        if (item && typeof item.lng === 'number' && typeof item.lat === 'number') {
+            src.setData({
+                type: 'FeatureCollection',
+                features: [{
+                    type: 'Feature',
+                    geometry: { type: 'Point', coordinates: [item.lng, item.lat] }
+                }]
+            });
+        } else {
+            src.setData({ type: 'FeatureCollection', features: [] });
+        }
+    }
+
     window.openMapDetailCard = function (item) {
         selectedItemId = item.id;
         projectMarkers.forEach(function (entry) {
             entry.el.classList.toggle('is-selected', entry.item.id === item.id);
         });
+
+        try { setSelectedSpotHighlight(item); } catch (e) {}
+
+        if (typeof item.lng === 'number' && typeof item.lat === 'number') {
+            map.flyTo({
+                center: [item.lng, item.lat],
+                zoom: Math.max(map.getZoom(), 16.0),
+                pitch: window.__fsMapIs3D ? 58 : 0,
+                duration: 900,
+                essential: true
+            });
+        }
 
         document.getElementById('mcImage').src = item.image || '';
         document.getElementById('mcImage').alt = item.title || '';
@@ -1555,6 +1659,7 @@
         projectMarkers.forEach(function (entry) {
             entry.el.classList.remove('is-selected');
         });
+        try { setSelectedSpotHighlight(null); } catch (e) {}
         updatePinCollisionState();
     };
 
