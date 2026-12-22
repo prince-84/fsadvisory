@@ -7854,3 +7854,7 @@ php artisan optimize:clear
   - **Map**: Interactive 2D/3D MapLibre map (default).
   - **Grid**: 3-column Home-page style project cards (`partials.project-card`) synced live with all filters & search.
   - **List**: Wide horizontal project cards displaying available CMS details (`price`, `developer`/`payment plan`, `handover`, `property type`, `beds`, `location`), a **See in 3D map** jump button, `WhatsApp`, `Enquire Now` modal, and `View Project`.
+
+## Part 289 — Cap Map MaxZoom (`18.2`) & 3D Red Building Highlight Anchored to Ground
+- Added `minZoom: 5` and `maxZoom: 18.2` to `maplibregl.Map` in `resources/views/map/index.blade.php` (and capped `flyTo` zoom to `16.8–17.6`) so zooming never clips inside 3D building walls.
+- Added `fs-selected-building-3d` `fill-extrusion` layer that highlights the nearest 3D building polygon (or fallback 3D podium at project coordinates) in solid red (`#ef4444`) anchored to the map, and anchored markers with `anchor: 'bottom'` + `offset: [0, -6]` so pins stay steady on pan.

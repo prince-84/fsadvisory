@@ -1343,6 +1343,8 @@
         style: 'https://tiles.openfreemap.org/styles/liberty',
         center: [67.0650, 24.8750],
         zoom: 12.6,
+        minZoom: 5,
+        maxZoom: 18.2,
         pitch: 56,
         bearing: -18,
         antialias: true,
@@ -2077,7 +2079,7 @@
                 openMapDetailCard(item);
             });
 
-            var marker = new maplibregl.Marker({ element: wrap, anchor: 'center' })
+            var marker = new maplibregl.Marker({ element: wrap, anchor: 'bottom', offset: [0, -6] })
                 .setLngLat([item.lng, item.lat])
                 .addTo(map);
 
@@ -2100,35 +2102,135 @@
                 type: 'circle',
                 source: 'fs-selected-spot',
                 paint: {
-                    'circle-radius': 28,
+                    'circle-radius': 24,
                     'circle-color': '#ef4444',
-                    'circle-opacity': 0.28,
+                    'circle-opacity': 0.25,
                     'circle-stroke-width': 2.5,
                     'circle-stroke-color': '#ef4444'
                 }
             });
         }
+        if (!map.getSource('fs-selected-building')) {
+            map.addSource('fs-selected-building', {
+                type: 'geojson',
+                data: { type: 'FeatureCollection', features: [] }
+            });
+        }
+        if (!map.getLayer('fs-selected-building-3d')) {
+            map.addLayer({
+                id: 'fs-selected-building-3d',
+                type: 'fill-extrusion',
+                source: 'fs-selected-building',
+                paint: {
+                    'fill-extrusion-color': '#ef4444',
+                    'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 22],
+                    'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+                    'fill-extrusion-opacity': 0.92
+                }
+            });
+        }
+    }
+
+    function buildFallbackBuildingFeature(lng, lat) {
+        var dLng = 0.00014;
+        var dLat = 0.00012;
+        return {
+            type: 'Feature',
+            properties: { render_height: 24, render_min_height: 0 },
+            geometry: {
+                type: 'Polygon',
+                coordinates: [[
+                    [lng - dLng, lat - dLat],
+                    [lng + dLng, lat - dLat],
+                    [lng + dLng, lat + dLat],
+                    [lng - dLng, lat + dLat],
+                    [lng - dLng, lat - dLat]
+                ]]
+            }
+        };
+    }
+
+    function highlightNearest3DBuilding(item) {
+        ensureSelectedHighlightLayer();
+        var bSrc = map.getSource('fs-selected-building');
+        if (!bSrc) return;
+        if (!item || typeof item.lng !== 'number' || typeof item.lat !== 'number') {
+            bSrc.setData({ type: 'FeatureCollection', features: [] });
+            return;
+        }
+        var pt = map.project([item.lng, item.lat]);
+        var pad = 28;
+        var features = [];
+        try {
+            if (map.getLayer('fs-3d-buildings')) {
+                features = map.queryRenderedFeatures(
+                    [[pt.x - pad, pt.y - pad], [pt.x + pad, pt.y + pad]],
+                    { layers: ['fs-3d-buildings'] }
+                ) || [];
+            }
+        } catch (e) {}
+
+        if (features.length > 0) {
+            var best = null;
+            var bestDist = Infinity;
+            features.forEach(function (f) {
+                var geom = f.geometry;
+                if (!geom || !geom.coordinates) return;
+                var ring = geom.type === 'Polygon' ? geom.coordinates[0] : (geom.type === 'MultiPolygon' ? geom.coordinates[0][0] : null);
+                if (!ring || !ring.length) return;
+                var sx = 0, sy = 0;
+                ring.forEach(function (c) { sx += c[0]; sy += c[1]; });
+                var cx = sx / ring.length, cy = sy / ring.length;
+                var d = Math.hypot(cx - item.lng, cy - item.lat);
+                if (d < bestDist) {
+                    bestDist = d;
+                    best = {
+                        type: 'Feature',
+                        properties: {
+                            render_height: (f.properties && f.properties.render_height) ? f.properties.render_height + 0.5 : 18,
+                            render_min_height: (f.properties && f.properties.render_min_height) ? f.properties.render_min_height : 0
+                        },
+                        geometry: geom
+                    };
+                }
+            });
+            if (best) {
+                bSrc.setData({ type: 'FeatureCollection', features: [best] });
+                return;
+            }
+        }
+        bSrc.setData({ type: 'FeatureCollection', features: [buildFallbackBuildingFeature(item.lng, item.lat)] });
     }
 
     function setSelectedSpotHighlight(item) {
         ensureSelectedHighlightLayer();
         var src = map.getSource('fs-selected-spot');
-        if (!src) return;
-        if (item && typeof item.lng === 'number' && typeof item.lat === 'number') {
-            src.setData({
-                type: 'FeatureCollection',
-                features: [{
-                    type: 'Feature',
-                    geometry: { type: 'Point', coordinates: [item.lng, item.lat] }
-                }]
-            });
-        } else {
-            src.setData({ type: 'FeatureCollection', features: [] });
+        if (src) {
+            if (item && typeof item.lng === 'number' && typeof item.lat === 'number') {
+                src.setData({
+                    type: 'FeatureCollection',
+                    features: [{
+                        type: 'Feature',
+                        geometry: { type: 'Point', coordinates: [item.lng, item.lat] }
+                    }]
+                });
+            } else {
+                src.setData({ type: 'FeatureCollection', features: [] });
+            }
         }
+        highlightNearest3DBuilding(item);
     }
+
+    var activeSelectedItem = null;
+    map.on('idle', function () {
+        if (activeSelectedItem) {
+            try { highlightNearest3DBuilding(activeSelectedItem); } catch (e) {}
+        }
+    });
 
     window.openMapDetailCard = function (item) {
         selectedItemId = item.id;
+        activeSelectedItem = item;
         projectMarkers.forEach(function (entry) {
             entry.el.classList.toggle('is-selected', entry.item.id === item.id);
         });
@@ -2138,7 +2240,7 @@
         if (typeof item.lng === 'number' && typeof item.lat === 'number') {
             map.flyTo({
                 center: [item.lng, item.lat],
-                zoom: Math.max(map.getZoom(), 16.0),
+                zoom: Math.min(Math.max(map.getZoom(), 16.8), 17.6),
                 pitch: window.__fsMapIs3D ? 58 : 0,
                 duration: 900,
                 essential: true
@@ -2162,6 +2264,7 @@
 
     window.closeMapDetailCard = function () {
         selectedItemId = null;
+        activeSelectedItem = null;
         document.getElementById('fsMapDetailCard').classList.remove('is-open');
         projectMarkers.forEach(function (entry) {
             entry.el.classList.remove('is-selected');
