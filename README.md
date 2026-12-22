@@ -7924,3 +7924,6 @@ is bi
 ## Part 298 — Immediate Mobile Marker Rendering, Mobile Initial Zoom (`11.4`) & Compact Mobile Controls
 - Updated `resources/views/map/index.blade.php` to call `renderAreaLabels()` and `applyMapFilters()` immediately on map initialization (as well as on `load`), preventing missing pins when tiles load slowly or DevTools toggles responsive mode.
 - Set mobile initial/reset zoom to `11.4` (`<= 768px`) so all Karachi project areas fit inside narrow mobile viewports (`375px`), and tightened mobile `.fsMapPinPill`, `.fsMapNavPad`, and `.fsMapFloatingSearch` sizing.
+
+## Part 299 — Fix `applyMapFilters` Execution Order on `/map`
+- Moved the immediate `renderAreaLabels()` and `window.applyMapFilters()` invocation to the end of the IIFE in `resources/views/map/index.blade.php` (after all `window.*` handlers are defined) so no `ReferenceError` aborts map buttons, pins, or view-switcher handlers.

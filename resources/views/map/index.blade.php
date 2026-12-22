@@ -1537,10 +1537,6 @@
         } catch (err) {}
     }
 
-    // Render project & area markers immediately so they are visible even before tiles finish loading
-    renderAreaLabels();
-    applyMapFilters();
-
     map.on('load', function () {
         add3DBuildingsLayer();
         renderAreaLabels();
@@ -2429,6 +2425,11 @@
         return String(str || '').replace(/[&<>"']/g, function (c) {
             return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
         });
+    }
+    // Render project & area markers immediately after all functions are defined
+    renderAreaLabels();
+    if (typeof window.applyMapFilters === 'function') {
+        window.applyMapFilters();
     }
 })();
 </script>
