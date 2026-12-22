@@ -7886,3 +7886,6 @@ is bi
 
 ## Part 291 — Equal Card Height Across All Project Grids
 - Updated `.cardCustom.fsProjCard` in `resources/views/partials/project-card.blade.php` from `height: auto !important` to `height: 100% !important; width: 100% !important;` and set `.fsMapGridItem { display: flex; }` in `resources/views/map/index.blade.php` so every card in a row stretches to the exact same height with bottom-aligned `Enquire Now` & `WhatsApp` buttons across all pages.
+
+## Part 292 — Exclude `/map` View Switcher & List Action Buttons from Global Golden Button Rule
+- Added `:not(.fsMapViewBtn):not(.fsMapSeeOnMapBtn):not(.fsMapListEnqBtn)` to the global `button` and `button:hover` selectors in `resources/views/layouts/app.blade.php` so inactive `List | Grid | Map` buttons stay white/transparent and smoothly turn golden (`#BFA16A`) only on hover or when active.
