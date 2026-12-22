@@ -7911,3 +7911,6 @@ is bi
 
 ## Part 296 — Fix List View `Enquire Now` Modal Trigger
 - Fixed `onclick` attribute quoting in `/map` List view (`resources/views/map/index.blade.php`) by passing project title and URL via `data-enq-title` / `data-enq-url` attributes instead of unescaped `JSON.stringify` inside double-quoted `onclick="..."`, so clicking `Enquire Now` in List view opens `#fsEnquireModal` cleanly.
+
+## Part 297 — Compact Floating Mobile Card on `/map`
+- Updated `.fsMapDetailCard` under `@media (max-width: 768px)` in `resources/views/map/index.blade.php` to a compact floating card (`max-height: 48vh`, `left/right/bottom: 10px`, `border-radius: 16px`, `92px` media height, tighter padding/typography) so the map and red-highlighted project remain clearly visible above the card on mobile.

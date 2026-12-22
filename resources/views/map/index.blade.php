@@ -1189,18 +1189,45 @@
         .fsMapDetailCard {
             position: fixed;
             top: auto;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            width: 100%;
-            max-width: 100%;
-            border-radius: 18px 18px 0 0;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            width: auto;
+            max-width: calc(100% - 20px);
+            border-radius: 16px;
             z-index: 100002;
-            max-height: 82vh;
+            max-height: 48vh;
             overflow-y: auto;
+            box-shadow: 0 12px 34px rgba(15, 23, 42, 0.32);
         }
         .fsMapCardMedia {
-            height: 150px;
+            height: 92px;
+        }
+        .fsMapCardBody {
+            padding: 10px 12px 12px;
+        }
+        .fsMapCardTitle {
+            font-size: 15px;
+            margin: 0 0 2px;
+        }
+        .fsMapCardLoc {
+            font-size: 11.5px;
+            margin: 0 0 8px;
+        }
+        .fsMapCardMeta {
+            padding: 7px 9px;
+            gap: 6px 10px;
+            margin-bottom: 10px;
+        }
+        .fsMapMetaLbl {
+            font-size: 9.5px;
+        }
+        .fsMapMetaVal {
+            font-size: 11.5px;
+        }
+        .fsMapCardBtn {
+            padding: 8px 10px;
+            font-size: 12px;
         }
         .fsMapLegendBar {
             padding: 10px 12px 72px;
