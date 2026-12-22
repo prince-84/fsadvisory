@@ -128,8 +128,9 @@
         display: flex;
         background: #ffffff;
         border: 1px solid #e2e8f0;
-        border-radius: 18px;
+        border-radius: 16px;
         overflow: hidden;
+        height: 210px;
         box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
         transition: box-shadow 0.25s ease, border-color 0.25s ease;
     }
@@ -141,10 +142,15 @@
         position: relative;
         width: 300px;
         min-width: 300px;
-        min-height: 220px;
+        height: 210px;
         background: #e2e8f0;
         flex-shrink: 0;
         overflow: hidden;
+    }
+    .fsMapListMedia a {
+        display: block;
+        width: 100%;
+        height: 100%;
     }
     .fsMapListMedia img {
         width: 100%;
@@ -176,11 +182,11 @@
     .fsMapListBody {
         flex: 1;
         min-width: 0;
-        padding: 18px 22px;
+        padding: 14px 18px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 10px;
+        gap: 6px;
     }
     .fsMapListStats {
         display: grid;
@@ -348,6 +354,7 @@
     @media (max-width: 900px) {
         .fsMapListCard {
             flex-direction: column;
+            height: auto;
         }
         .fsMapListMedia {
             width: 100%;
@@ -1998,7 +2005,7 @@
             var locText = [item.area, item.city].filter(Boolean).join(', ') || 'Pakistan';
             var devInline = item.developer ? ' &middot; by ' + escapeHtml(item.developer) : '';
 
-            return '<article class="fsMapListCard">' +
+            return '<div class="fsMapListCard">' +
                 '<div class="fsMapListMedia">' +
                     '<a href="' + escapeHtml(item.url || '#') + '"><img src="' + escapeHtml(item.image || '') + '" alt="' + escapeHtml(item.title || '') + '" loading="lazy"></a>' +
                     '<div class="fsMapListBadges">' + badgesHtml + '</div>' +
@@ -2021,7 +2028,7 @@
                         '<a href="' + escapeHtml(item.url || '#') + '" class="fsMapListViewBtn">View Project &rarr;</a>' +
                     '</div>' +
                 '</div>' +
-            '</article>';
+            '</div>';
         }).join('');
     }
 
