@@ -19,6 +19,323 @@
         position: relative;
         z-index: 40;
     }
+    .fsMapTopSwitchRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+    }
+    .fsMapTopSearchWrap {
+        flex: 1;
+        min-width: 220px;
+        max-width: 340px;
+        display: none;
+    }
+    .fsMapTopSearchWrap.is-visible {
+        display: block;
+    }
+    .fsMapTopSearchInput {
+        width: 100%;
+        height: 40px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid #d1d5db;
+        background: #ffffff;
+        font-size: 13px;
+        color: #111827;
+        outline: none;
+        box-sizing: border-box;
+    }
+    .fsMapTopSearchInput:focus {
+        border-color: #BFA16A;
+    }
+    .fsMapViewSwitcher {
+        display: inline-flex;
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+        padding: 4px;
+        gap: 2px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        margin-left: auto;
+    }
+    .fsMapViewBtn {
+        border: none;
+        background: transparent;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 7px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+    .fsMapViewBtn:hover {
+        color: #111827;
+    }
+    .fsMapViewBtn.is-active {
+        background: #BFA16A;
+        color: #ffffff;
+        box-shadow: 0 2px 8px rgba(191, 161, 106, 0.35);
+    }
+    .fsMapGridView {
+        display: none;
+        margin-top: 8px;
+    }
+    .fsMapGridView.is-active {
+        display: block;
+    }
+    .fsMapGridWrap {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        width: 100%;
+    }
+    .fsMapGridItem.is-filtered-out {
+        display: none !important;
+    }
+    .fsMapListView {
+        display: none;
+        margin-top: 8px;
+    }
+    .fsMapListView.is-active {
+        display: block;
+    }
+    .fsMapListStack {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+    .fsMapListCard {
+        display: flex;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+        transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .fsMapListCard:hover {
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
+        border-color: rgba(191, 161, 106, 0.55);
+    }
+    .fsMapListMedia {
+        position: relative;
+        width: 310px;
+        min-width: 310px;
+        height: 225px;
+        background: #e2e8f0;
+        flex-shrink: 0;
+    }
+    .fsMapListMedia img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .fsMapListBadges {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+    .fsMapListBadge {
+        background: #BFA16A;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .fsMapListBadge.is-white {
+        background: rgba(255,255,255,0.95);
+        color: #111827;
+    }
+    .fsMapListBody {
+        flex: 1;
+        min-width: 0;
+        padding: 18px 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+    }
+    .fsMapListStats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .fsMapListStatBox {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 8px 12px;
+        background: #f8fafc;
+        min-width: 0;
+    }
+    .fsMapListStatLbl {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #64748b;
+        margin-bottom: 2px;
+    }
+    .fsMapListStatVal {
+        font-size: 13.5px;
+        font-weight: 800;
+        color: #111827;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .fsMapListStatVal.is-gold {
+        color: #BFA16A;
+    }
+    .fsMapListMeta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-size: 13px;
+        color: #475569;
+    }
+    .fsMapListTitle {
+        font-size: 19px;
+        font-weight: 800;
+        color: #111827;
+        margin: 0;
+        line-height: 1.25;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .fsMapListTitle:hover {
+        color: #BFA16A;
+    }
+    .fsMapListLocRow {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 13px;
+        color: #64748b;
+    }
+    .fsMapSeeOnMapBtn {
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+        color: #111827;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .fsMapSeeOnMapBtn:hover {
+        border-color: #BFA16A;
+        color: #BFA16A;
+    }
+    .fsMapListActions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .fsMapListLeftBtns {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .fsMapListWaBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #16a34a;
+        color: #ffffff !important;
+        padding: 9px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none !important;
+    }
+    .fsMapListWaBtn:hover {
+        background: #15803d;
+    }
+    .fsMapListEnqBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #ffffff;
+        color: #111827;
+        border: 1px solid #cbd5e1;
+        padding: 9px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .fsMapListEnqBtn:hover {
+        border-color: #BFA16A;
+        color: #BFA16A;
+    }
+    .fsMapListViewBtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #BFA16A;
+        color: #ffffff !important;
+        padding: 9px 20px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none !important;
+    }
+    .fsMapListViewBtn:hover {
+        background: #aa8d58;
+    }
+    .fsMapEmptyBlock {
+        text-align: center;
+        padding: 50px 20px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        color: #64748b;
+        font-size: 15px;
+    }
+    @media (max-width: 1100px) {
+        .fsMapGridWrap {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+    }
+    @media (max-width: 900px) {
+        .fsMapListCard {
+            flex-direction: column;
+        }
+        .fsMapListMedia {
+            width: 100%;
+            min-width: 0;
+            height: 210px;
+        }
+        .fsMapListStats {
+            grid-template-columns: 1fr;
+        }
+    }
+    @media (max-width: 640px) {
+        .fsMapGridWrap {
+            grid-template-columns: 1fr;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+    }
     .fsMapFilterInner {
         display: flex;
         align-items: center;
@@ -810,6 +1127,18 @@
 
 <div id="fsMapPageWrap" class="fsMapPageWrap">
   <div class="container" id="fsMapFullscreenWrap">
+    <!-- Top Right View Switcher (List / Grid / Map) -->
+    <div class="fsMapTopSwitchRow">
+        <div class="fsMapTopSearchWrap" id="fsMapTopSearchWrap">
+            <input type="search" id="topViewSearch" class="fsMapTopSearchInput" placeholder="Search projects, developer or area..." oninput="syncTopSearch(this.value)" aria-label="Search projects">
+        </div>
+        <div class="fsMapViewSwitcher" role="group" aria-label="View Mode">
+            <button type="button" class="fsMapViewBtn" id="btnViewList" onclick="setMapPageView('list')">List</button>
+            <button type="button" class="fsMapViewBtn" id="btnViewGrid" onclick="setMapPageView('grid')">Grid</button>
+            <button type="button" class="fsMapViewBtn is-active" id="btnViewMap" onclick="setMapPageView('map')">Map</button>
+        </div>
+    </div>
+
     <!-- Filter Row -->
     <div class="fsMapFilterBar">
         <div class="fsMapFilterInner">
@@ -953,13 +1282,31 @@
     </div>
 
     <!-- Map Action Buttons Bar -->
-    <div class="fsMapLegendBar">
+    <div class="fsMapLegendBar" id="fsMapLegendBar">
         <div class="fsMapLegendInner">
             <div class="fsMapActionsBar">
                 <button type="button" class="fsMapBottomBtn" onclick="resetMapView()">Reset view</button>
                 <button type="button" id="btnMapFullscreen" class="fsMapFullscreenBtn" onclick="toggleMapFullscreen()">&#x26F6; Full screen</button>
             </div>
         </div>
+    </div>
+
+    <!-- Grid View (Identical to Home Page Cards) -->
+    <div class="fsMapGridView" id="fsMapGridView">
+        <div class="fsMapGridWrap communitiesGrid" id="fsMapGridWrap">
+            @foreach($projects as $proj)
+                <div class="fsMapGridItem" data-map-id="project-{{ $proj->id }}">
+                    @include('partials.project-card', ['proj' => $proj])
+                </div>
+            @endforeach
+        </div>
+        <div class="fsMapEmptyBlock" id="fsMapGridEmpty" style="display: none;">No projects match the selected filters.</div>
+    </div>
+
+    <!-- List View (Horizontal Wide Cards) -->
+    <div class="fsMapListView" id="fsMapListView">
+        <div class="fsMapListStack" id="fsMapListStack"></div>
+        <div class="fsMapEmptyBlock" id="fsMapListEmpty" style="display: none;">No projects match the selected filters.</div>
     </div>
   </div>
 </div>
@@ -1510,12 +1857,153 @@
         applyMapFilters();
     };
 
+    var activeViewMode = 'map';
+
+    window.syncTopSearch = function (val) {
+        var fSearch = document.getElementById('floatingMapSearch');
+        if (fSearch && fSearch.value !== val) fSearch.value = val;
+        applyMapFilters();
+    };
+
+    window.setMapPageView = function (mode) {
+        activeViewMode = mode;
+        document.getElementById('btnViewList').classList.toggle('is-active', mode === 'list');
+        document.getElementById('btnViewGrid').classList.toggle('is-active', mode === 'grid');
+        document.getElementById('btnViewMap').classList.toggle('is-active', mode === 'map');
+
+        var mapStage = document.getElementById('fsMapStage');
+        var legendBar = document.getElementById('fsMapLegendBar');
+        var gridView = document.getElementById('fsMapGridView');
+        var listView = document.getElementById('fsMapListView');
+        var topSearchWrap = document.getElementById('fsMapTopSearchWrap');
+
+        if (mode === 'map') {
+            mapStage.style.display = '';
+            if (legendBar) legendBar.style.display = '';
+            gridView.classList.remove('is-active');
+            listView.classList.remove('is-active');
+            if (topSearchWrap) topSearchWrap.classList.remove('is-visible');
+            setTimeout(function () { if (map && map.resize) map.resize(); }, 60);
+        } else if (mode === 'grid') {
+            mapStage.style.display = 'none';
+            if (legendBar) legendBar.style.display = 'none';
+            gridView.classList.add('is-active');
+            listView.classList.remove('is-active');
+            if (topSearchWrap) topSearchWrap.classList.add('is-visible');
+        } else if (mode === 'list') {
+            mapStage.style.display = 'none';
+            if (legendBar) legendBar.style.display = 'none';
+            gridView.classList.remove('is-active');
+            listView.classList.add('is-active');
+            if (topSearchWrap) topSearchWrap.classList.add('is-visible');
+        }
+    };
+
+    window.seeProjectOn3DMap = function (itemId) {
+        var found = ALL_ITEMS.find(function (i) { return i.id === itemId; });
+        setMapPageView('map');
+        if (found) {
+            setTimeout(function () {
+                openMapDetailCard(found);
+            }, 120);
+        }
+    };
+
+    function renderGridAndListViews(filtered) {
+        var allowedIds = {};
+        filtered.forEach(function (item) { allowedIds[item.id] = true; });
+
+        var gridItems = document.querySelectorAll('#fsMapGridWrap .fsMapGridItem');
+        var visibleGridCount = 0;
+        gridItems.forEach(function (el) {
+            var id = el.getAttribute('data-map-id');
+            if (allowedIds[id]) {
+                el.classList.remove('is-filtered-out');
+                visibleGridCount++;
+            } else {
+                el.classList.add('is-filtered-out');
+            }
+        });
+        var gridEmpty = document.getElementById('fsMapGridEmpty');
+        if (gridEmpty) gridEmpty.style.display = visibleGridCount === 0 ? 'block' : 'none';
+
+        var listStack = document.getElementById('fsMapListStack');
+        var listEmpty = document.getElementById('fsMapListEmpty');
+        if (!listStack) return;
+
+        if (filtered.length === 0) {
+            listStack.innerHTML = '';
+            if (listEmpty) listEmpty.style.display = 'block';
+            return;
+        }
+        if (listEmpty) listEmpty.style.display = 'none';
+
+        listStack.innerHTML = filtered.map(function (item) {
+            var badgesHtml = '';
+            if (Array.isArray(item.badges)) {
+                item.badges.slice(0, 2).forEach(function (b) {
+                    badgesHtml += '<span class="fsMapListBadge">' + escapeHtml(b) + '</span>';
+                });
+            }
+            if (item.handover_label) {
+                badgesHtml += '<span class="fsMapListBadge is-white">Handover ' + escapeHtml(item.handover_label) + '</span>';
+            }
+
+            var statsHtml = '<div class="fsMapListStatBox"><div class="fsMapListStatLbl">From</div><div class="fsMapListStatVal is-gold">' + escapeHtml(item.price_label || 'Price on request') + '</div></div>';
+            if (item.payment_plan) {
+                statsHtml += '<div class="fsMapListStatBox"><div class="fsMapListStatLbl">Payment Plan</div><div class="fsMapListStatVal">' + escapeHtml(item.payment_plan) + '</div></div>';
+            } else if (item.developer) {
+                statsHtml += '<div class="fsMapListStatBox"><div class="fsMapListStatLbl">Developer</div><div class="fsMapListStatVal">' + escapeHtml(item.developer) + '</div></div>';
+            }
+            if (item.handover_label) {
+                statsHtml += '<div class="fsMapListStatBox"><div class="fsMapListStatLbl">Handover</div><div class="fsMapListStatVal">' + escapeHtml(item.handover_label) + '</div></div>';
+            }
+
+            var metaParts = [];
+            if (item.property_type) metaParts.push('<span>&#127968; ' + escapeHtml(item.property_type) + '</span>');
+            if (item.beds_label) metaParts.push('<span>&#128716; ' + escapeHtml(item.beds_label) + '</span>');
+            var metaHtml = metaParts.length ? '<div class="fsMapListMeta">' + metaParts.join('') + '</div>' : '';
+
+            var locText = [item.area, item.city].filter(Boolean).join(', ') || 'Pakistan';
+            var devInline = item.developer ? ' &middot; by ' + escapeHtml(item.developer) : '';
+
+            return '<article class="fsMapListCard">' +
+                '<div class="fsMapListMedia">' +
+                    '<a href="' + escapeHtml(item.url || '#') + '"><img src="' + escapeHtml(item.image || '') + '" alt="' + escapeHtml(item.title || '') + '" loading="lazy"></a>' +
+                    '<div class="fsMapListBadges">' + badgesHtml + '</div>' +
+                '</div>' +
+                '<div class="fsMapListBody">' +
+                    '<div class="fsMapListStats">' + statsHtml + '</div>' +
+                    metaHtml +
+                    '<div>' +
+                        '<a href="' + escapeHtml(item.url || '#') + '" class="fsMapListTitle">' + escapeHtml(item.title || '') + '</a>' +
+                        '<div class="fsMapListLocRow">' +
+                            '<span>&#128205; ' + escapeHtml(locText) + devInline + '</span>' +
+                            '<button type="button" class="fsMapSeeOnMapBtn" onclick="seeProjectOn3DMap(\'' + escapeHtml(item.id) + '\')">See in 3D map</button>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="fsMapListActions">' +
+                        '<div class="fsMapListLeftBtns">' +
+                            '<a href="' + escapeHtml(item.whatsapp_url || '#') + '" target="_blank" rel="noopener" class="fsMapListWaBtn">WhatsApp</a>' +
+                            '<button type="button" class="fsMapListEnqBtn" onclick="openFsEnquireModal(' + JSON.stringify(item.title || '') + ', ' + JSON.stringify(item.url || '') + ')">Enquire Now</button>' +
+                        '</div>' +
+                        '<a href="' + escapeHtml(item.url || '#') + '" class="fsMapListViewBtn">View Project &rarr;</a>' +
+                    '</div>' +
+                '</div>' +
+            '</article>';
+        }).join('');
+    }
+
     window.applyMapFilters = function () {
         var bedsVal = document.getElementById('filterBeds').value;
         var handoverVal = document.getElementById('filterHandover').value;
         var priceMax = document.getElementById('filterPrice').value;
         var fSearch = document.getElementById('floatingMapSearch');
         var searchVal = (fSearch ? fSearch.value : '').trim().toLowerCase();
+        var topSearchEl = document.getElementById('topViewSearch');
+        if (topSearchEl && topSearchEl.value !== (fSearch ? fSearch.value : '')) {
+            topSearchEl.value = fSearch ? fSearch.value : '';
+        }
 
         var hasAnyFilter = (activeCategory !== 'all' || activeTier !== '' || bedsVal !== '' || handoverVal !== '' || priceMax !== '' || searchVal !== '');
         document.getElementById('btnResetFilters').classList.toggle('is-visible', hasAnyFilter);
@@ -1549,6 +2037,7 @@
         });
 
         renderProjectMarkers(filtered);
+        renderGridAndListViews(filtered);
 
         var countText = filtered.length + ' of ' + TOTAL_DB_PROJECTS + ' projects';
         document.getElementById('mapProjectCount').textContent = countText;

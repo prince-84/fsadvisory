@@ -81,6 +81,9 @@ class MapController extends Controller
                 'area'           => $areaName,
                 'city'           => $cityName,
                 'developer'      => $devName,
+                'property_type'  => $p->getHighlightValue(['property type', 'type']) ?? ($p->category ?? ''),
+                'badges'         => is_array($p->badges) ? array_values(array_slice($p->badges, 0, 2)) : [],
+                'payment_plan'   => trim((string) ($p->payment_plan ?? '')),
                 'lat'            => $lat,
                 'lng'            => $lng,
                 'whatsapp_url'   => $this->buildWhatsappUrl($p->title, $p->url),
@@ -93,6 +96,7 @@ class MapController extends Controller
         $mappedProjectsCount = count(array_filter($mapItems, fn ($i) => $i['source_type'] === 'project'));
 
         return view('map.index', [
+            'projects'              => $projects,
             'mapItems'              => $mapItems,
             'areaLabels'            => $areaLabels,
             'totalDatabaseProjects' => $totalDatabaseProjects,

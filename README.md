@@ -7847,3 +7847,10 @@ php artisan optimize:clear
 
 ## Part 287 — Mobile Slim Scrollbar on `/map` Filter Bar
 - Enabled a slim `4px` golden (`#BFA16A`) horizontal scrollbar on `.fsMapFilterScroll` under `@media (max-width: 768px)` in `resources/views/map/index.blade.php` so mobile visitors can see and scroll through remaining category/filter pills.
+
+## Part 288 — List / Grid / Map View Switcher on `/map`
+- Updated `app/Http/Controllers/MapController.php` to pass `$projects` and enrich `$mapItems` with `property_type`, `badges`, and `payment_plan`.
+- Updated `resources/views/map/index.blade.php` with a top-right `List | Grid | Map` view switcher (matching `homes.me/map` in FS Advisory `#BFA16A` gold theme):
+  - **Map**: Interactive 2D/3D MapLibre map (default).
+  - **Grid**: 3-column Home-page style project cards (`partials.project-card`) synced live with all filters & search.
+  - **List**: Wide horizontal project cards displaying available CMS details (`price`, `developer`/`payment plan`, `handover`, `property type`, `beds`, `location`), a **See in 3D map** jump button, `WhatsApp`, `Enquire Now` modal, and `View Project`.
