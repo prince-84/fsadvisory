@@ -7904,3 +7904,7 @@ is bi
 ## Part 294 — Smooth Line SVG Icons & Border-Only Click/Hover Highlight on `/map` List Buttons
 - Replaced chunky HTML emojis (`🏠`, `🛏`, `📍`) in `/map` List view (`resources/views/map/index.blade.php`) with smooth, light stroke SVG icons (`homeSvg`, `bedSvg`, `pinSvg`) plus crisp `WhatsApp` and `Enquire Now` SVG icons.
 - Updated `See in 3D map`, `Enquire Now`, `WhatsApp`, and `View Project` buttons so clicking or hovering keeps the button background intact and applies a subtle border/ring highlight (`box-shadow: 0 0 0 2px ...`).
+
+## Part 295 — Increase List Card Height (`232px`) & Auto-Switch List → Grid on Mobile
+- Increased `.fsMapListCard` and `.fsMapListMedia` height to `232px` (`.fsMapListBody` padding `16px 20px 18px`) in `resources/views/map/index.blade.php` so bottom action buttons have comfortable breathing room above the card border.
+- Hid `#btnViewList` and `#fsMapListView` at `<= 768px` and added automatic `List → Grid` fallback in `setMapPageView()` and on `window` `resize` when switching to mobile width.

@@ -130,7 +130,7 @@
         border: 1px solid #e2e8f0;
         border-radius: 16px;
         overflow: hidden;
-        height: 210px;
+        height: 232px;
         box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
         transition: box-shadow 0.25s ease, border-color 0.25s ease;
     }
@@ -142,7 +142,7 @@
         position: relative;
         width: 300px;
         min-width: 300px;
-        height: 210px;
+        height: 232px;
         background: #e2e8f0;
         flex-shrink: 0;
         overflow: hidden;
@@ -182,11 +182,11 @@
     .fsMapListBody {
         flex: 1;
         min-width: 0;
-        padding: 14px 18px;
+        padding: 16px 20px 18px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 6px;
+        gap: 8px;
     }
     .fsMapListStats {
         display: grid;
@@ -401,6 +401,12 @@
         }
         .fsMapListStats {
             grid-template-columns: 1fr;
+        }
+    }
+    @media (max-width: 768px) {
+        #btnViewList,
+        #fsMapListView {
+            display: none !important;
         }
     }
     @media (max-width: 640px) {
@@ -1945,6 +1951,9 @@
     };
 
     window.setMapPageView = function (mode) {
+        if (mode === 'list' && window.innerWidth <= 768) {
+            mode = 'grid';
+        }
         activeViewMode = mode;
         document.getElementById('btnViewList').classList.toggle('is-active', mode === 'list');
         document.getElementById('btnViewGrid').classList.toggle('is-active', mode === 'grid');
@@ -1977,6 +1986,12 @@
             if (topSearchWrap) topSearchWrap.classList.add('is-visible');
         }
     };
+
+    window.addEventListener('resize', function () {
+        if (window.innerWidth <= 768 && activeViewMode === 'list') {
+            setMapPageView('grid');
+        }
+    });
 
     window.seeProjectOn3DMap = function (itemId) {
         var found = ALL_ITEMS.find(function (i) { return i.id === itemId; });
