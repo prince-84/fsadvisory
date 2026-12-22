@@ -7908,3 +7908,6 @@ is bi
 ## Part 295 — Increase List Card Height (`232px`) & Auto-Switch List → Grid on Mobile
 - Increased `.fsMapListCard` and `.fsMapListMedia` height to `232px` (`.fsMapListBody` padding `16px 20px 18px`) in `resources/views/map/index.blade.php` so bottom action buttons have comfortable breathing room above the card border.
 - Hid `#btnViewList` and `#fsMapListView` at `<= 768px` and added automatic `List → Grid` fallback in `setMapPageView()` and on `window` `resize` when switching to mobile width.
+
+## Part 296 — Fix List View `Enquire Now` Modal Trigger
+- Fixed `onclick` attribute quoting in `/map` List view (`resources/views/map/index.blade.php`) by passing project title and URL via `data-enq-title` / `data-enq-url` attributes instead of unescaped `JSON.stringify` inside double-quoted `onclick="..."`, so clicking `Enquire Now` in List view opens `#fsEnquireModal` cleanly.

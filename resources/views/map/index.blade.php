@@ -2082,7 +2082,7 @@
                     '<div class="fsMapListActions">' +
                         '<div class="fsMapListLeftBtns">' +
                             '<a href="' + escapeHtml(item.whatsapp_url || '#') + '" target="_blank" rel="noopener" class="fsMapListWaBtn">' + waSvg + '<span>WhatsApp</span></a>' +
-                            '<button type="button" class="fsMapListEnqBtn" onclick="openFsEnquireModal(' + JSON.stringify(item.title || '') + ', ' + JSON.stringify(item.url || '') + ')">' + msgSvg + '<span>Enquire Now</span></button>' +
+                            '<button type="button" class="fsMapListEnqBtn" data-enq-title="' + escapeHtml(item.title || '') + '" data-enq-url="' + escapeHtml(item.url || '') + '" onclick="openFsEnquireModal(this.getAttribute(\'data-enq-title\'), this.getAttribute(\'data-enq-url\'))">' + msgSvg + '<span>Enquire Now</span></button>' +
                         '</div>' +
                         '<a href="' + escapeHtml(item.url || '#') + '" class="fsMapListViewBtn">View Project &rarr;</a>' +
                     '</div>' +
