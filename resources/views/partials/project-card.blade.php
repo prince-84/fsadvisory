@@ -155,7 +155,8 @@
     border: 1px solid #e2e8f0 !important;
     border-radius: 16px !important;
     overflow: hidden !important;
-    height: auto !important;
+    height: 100% !important;
+    width: 100% !important;
     min-height: 0 !important;
     display: flex !important;
     flex-direction: column !important;

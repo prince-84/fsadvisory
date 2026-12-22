@@ -107,6 +107,7 @@
     .fsMapGridItem {
         min-width: 0;
         width: 100%;
+        display: flex;
     }
     .fsMapGridItem.is-filtered-out {
         display: none !important;

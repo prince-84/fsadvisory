@@ -7883,3 +7883,6 @@ is bi
   - Added `min-width: 0` on `.fsMapGridItem`, `minmax(0, 1fr)` on `.fsMapGridWrap`, and `#fsMapFullscreenWrap` container sizing (`max-width: 1280px`) so Grid view matches Home page cleanly on desktop, laptop, and mobile without right-edge overflow.
   - Overrode global button styles with `!important` so `List | Grid | Map` buttons stay clean transparent/white when inactive and turn golden (`#BFA16A`) only on hover or active state.
   - Cleaned List view cards: kept only CMS attribute badges on the image (`item.badges`), removed underline on `a.fsMapListTitle`, and fixed `See in 3D map`, `Enquire Now`, `WhatsApp`, and `View Project` button contrast.
+
+## Part 291 — Equal Card Height Across All Project Grids
+- Updated `.cardCustom.fsProjCard` in `resources/views/partials/project-card.blade.php` from `height: auto !important` to `height: 100% !important; width: 100% !important;` and set `.fsMapGridItem { display: flex; }` in `resources/views/map/index.blade.php` so every card in a row stretches to the exact same height with bottom-aligned `Enquire Now` & `WhatsApp` buttons across all pages.
