@@ -7844,3 +7844,6 @@ php artisan optimize:clear
 - Updated `resources/views/map/index.blade.php`:
   - Clicking any project pin now highlights the selected pill in red (`#ef4444`) with a pulsing red halo (`fsPinPulseRed`) + GeoJSON spot highlight (`fs-selected-spot-glow`) and smoothly auto-zooms (`map.flyTo` to zoom `16.0`) onto that project's coordinates.
   - Disabled `map.scrollZoom` by default so mouse wheel scrolls the page normally; clicking inside `#fsInteractiveMap` enables `map.scrollZoom`, and clicking outside disables it again.
+
+## Part 287 — Mobile Slim Scrollbar on `/map` Filter Bar
+- Enabled a slim `4px` golden (`#BFA16A`) horizontal scrollbar on `.fsMapFilterScroll` under `@media (max-width: 768px)` in `resources/views/map/index.blade.php` so mobile visitors can see and scroll through remaining category/filter pills.

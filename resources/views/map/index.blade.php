@@ -731,6 +731,24 @@
         .fsMapFilterBar {
             padding: 0 0 10px;
         }
+        .fsMapFilterScroll {
+            scrollbar-width: thin;
+            scrollbar-color: #BFA16A #f1f5f9;
+            -ms-overflow-style: auto;
+            padding: 2px 0 8px;
+        }
+        .fsMapFilterScroll::-webkit-scrollbar {
+            display: block;
+            height: 4px;
+        }
+        .fsMapFilterScroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 999px;
+        }
+        .fsMapFilterScroll::-webkit-scrollbar-thumb {
+            background: #BFA16A;
+            border-radius: 999px;
+        }
         .fsMapFilterInner {
             flex-direction: column;
             align-items: stretch;
