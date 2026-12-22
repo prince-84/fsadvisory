@@ -227,6 +227,23 @@
         font-size: 13px;
         color: #475569;
     }
+    .fsMapListMetaItem {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .fsMapListMetaItem svg,
+    .fsMapListLocItem svg {
+        width: 14px;
+        height: 14px;
+        color: #64748b;
+        flex-shrink: 0;
+    }
+    .fsMapListLocItem {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
     a.fsMapListTitle {
         font-size: 19px;
         font-weight: 800;
@@ -254,17 +271,21 @@
         background-color: #ffffff !important;
         color: #111827 !important;
         font-size: 12px !important;
-        font-weight: 700 !important;
+        font-weight: 600 !important;
         padding: 4px 12px !important;
         border-radius: 999px !important;
         cursor: pointer;
-        transition: all 0.2s ease;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
         box-shadow: none !important;
     }
-    button.fsMapSeeOnMapBtn:hover {
+    button.fsMapSeeOnMapBtn:hover,
+    button.fsMapSeeOnMapBtn:active,
+    button.fsMapSeeOnMapBtn:focus {
         border-color: #BFA16A !important;
-        background: #BFA16A !important;
-        color: #ffffff !important;
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #111827 !important;
+        box-shadow: 0 0 0 2px rgba(191, 161, 106, 0.16) !important;
     }
     .fsMapListActions {
         display: flex;
@@ -287,16 +308,22 @@
         background: #16a34a !important;
         background-color: #16a34a !important;
         color: #ffffff !important;
-        padding: 9px 18px !important;
+        padding: 8px 16px !important;
         border-radius: 999px !important;
         font-size: 13px !important;
         font-weight: 700 !important;
         text-decoration: none !important;
-        border: none !important;
+        border: 1px solid #16a34a !important;
+        transition: border-color 0.2s ease, opacity 0.2s ease;
     }
-    a.fsMapListWaBtn:hover {
-        background: #15803d !important;
+    a.fsMapListWaBtn:hover,
+    a.fsMapListWaBtn:active,
+    a.fsMapListWaBtn:focus {
+        background: #16a34a !important;
+        background-color: #16a34a !important;
         color: #ffffff !important;
+        border-color: #15803d !important;
+        box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2) !important;
     }
     button.fsMapListEnqBtn {
         display: inline-flex !important;
@@ -306,17 +333,22 @@
         background-color: #ffffff !important;
         color: #111827 !important;
         border: 1px solid #cbd5e1 !important;
-        padding: 9px 18px !important;
+        padding: 8px 16px !important;
         border-radius: 999px !important;
         font-size: 13px !important;
         font-weight: 700 !important;
         cursor: pointer;
         box-shadow: none !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    button.fsMapListEnqBtn:hover {
+    button.fsMapListEnqBtn:hover,
+    button.fsMapListEnqBtn:active,
+    button.fsMapListEnqBtn:focus {
         border-color: #BFA16A !important;
-        background: #BFA16A !important;
-        color: #ffffff !important;
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #111827 !important;
+        box-shadow: 0 0 0 2px rgba(191, 161, 106, 0.16) !important;
     }
     a.fsMapListViewBtn {
         display: inline-flex !important;
@@ -325,16 +357,22 @@
         background: #BFA16A !important;
         background-color: #BFA16A !important;
         color: #ffffff !important;
-        padding: 9px 20px !important;
+        padding: 8px 18px !important;
         border-radius: 999px !important;
         font-size: 13px !important;
         font-weight: 700 !important;
         text-decoration: none !important;
-        border: none !important;
+        border: 1px solid #BFA16A !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    a.fsMapListViewBtn:hover {
-        background: #aa8d58 !important;
+    a.fsMapListViewBtn:hover,
+    a.fsMapListViewBtn:active,
+    a.fsMapListViewBtn:focus {
+        background: #BFA16A !important;
+        background-color: #BFA16A !important;
         color: #ffffff !important;
+        border-color: #8f7240 !important;
+        box-shadow: 0 0 0 2px rgba(191, 161, 106, 0.25) !important;
     }
     .fsMapEmptyBlock {
         text-align: center;
@@ -1997,9 +2035,15 @@
                 statsHtml += '<div class="fsMapListStatBox"><div class="fsMapListStatLbl">Handover</div><div class="fsMapListStatVal">' + escapeHtml(item.handover_label) + '</div></div>';
             }
 
+            var homeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>';
+            var bedSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>';
+            var pinSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
+            var waSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2a9.97 9.97 0 0 0-8.44 15.27L2 22l4.86-1.56A9.97 9.97 0 1 0 12.03 2zm5.82 14.11c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.48-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>';
+            var msgSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
+
             var metaParts = [];
-            if (item.property_type) metaParts.push('<span>&#127968; ' + escapeHtml(item.property_type) + '</span>');
-            if (item.beds_label) metaParts.push('<span>&#128716; ' + escapeHtml(item.beds_label) + '</span>');
+            if (item.property_type) metaParts.push('<span class="fsMapListMetaItem">' + homeSvg + '<span>' + escapeHtml(item.property_type) + '</span></span>');
+            if (item.beds_label) metaParts.push('<span class="fsMapListMetaItem">' + bedSvg + '<span>' + escapeHtml(item.beds_label) + '</span></span>');
             var metaHtml = metaParts.length ? '<div class="fsMapListMeta">' + metaParts.join('') + '</div>' : '';
 
             var locText = [item.area, item.city].filter(Boolean).join(', ') || 'Pakistan';
@@ -2016,14 +2060,14 @@
                     '<div>' +
                         '<a href="' + escapeHtml(item.url || '#') + '" class="fsMapListTitle">' + escapeHtml(item.title || '') + '</a>' +
                         '<div class="fsMapListLocRow">' +
-                            '<span>&#128205; ' + escapeHtml(locText) + devInline + '</span>' +
+                            '<span class="fsMapListLocItem">' + pinSvg + '<span>' + escapeHtml(locText) + devInline + '</span></span>' +
                             '<button type="button" class="fsMapSeeOnMapBtn" onclick="seeProjectOn3DMap(\'' + escapeHtml(item.id) + '\')">See in 3D map</button>' +
                         '</div>' +
                     '</div>' +
                     '<div class="fsMapListActions">' +
                         '<div class="fsMapListLeftBtns">' +
-                            '<a href="' + escapeHtml(item.whatsapp_url || '#') + '" target="_blank" rel="noopener" class="fsMapListWaBtn">WhatsApp</a>' +
-                            '<button type="button" class="fsMapListEnqBtn" onclick="openFsEnquireModal(' + JSON.stringify(item.title || '') + ', ' + JSON.stringify(item.url || '') + ')">Enquire Now</button>' +
+                            '<a href="' + escapeHtml(item.whatsapp_url || '#') + '" target="_blank" rel="noopener" class="fsMapListWaBtn">' + waSvg + '<span>WhatsApp</span></a>' +
+                            '<button type="button" class="fsMapListEnqBtn" onclick="openFsEnquireModal(' + JSON.stringify(item.title || '') + ', ' + JSON.stringify(item.url || '') + ')">' + msgSvg + '<span>Enquire Now</span></button>' +
                         '</div>' +
                         '<a href="' + escapeHtml(item.url || '#') + '" class="fsMapListViewBtn">View Project &rarr;</a>' +
                     '</div>' +

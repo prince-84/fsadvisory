@@ -7893,3 +7893,14 @@ is bi
 ## Part 293 — Fixed Compact Height (`210px`) & Clean Link/Button Colors on `/map` List Cards
 - Updated `.fsMapListCard` and `.fsMapListMedia` in `resources/views/map/index.blade.php` to a fixed compact `210px` height on desktop (auto-stacking on mobile) so portrait photos no longer stretch list cards vertically.
 - Replaced `<article class="fsMapListCard">` with `<div class="fsMapListCard">` so the global `article a:not(.btn)` rule in `layouts/app.blade.php` no longer underlines or turns `WhatsApp`, `View Project →`, and card titles golden.
+
+## Part 292 — Exclude `/map` View Switcher & List Action Buttons from Global Golden Button Rule
+- Added `:not(.fsMapViewBtn):not(.fsMapSeeOnMapBtn):not(.fsMapListEnqBtn)` to the global `button` and `button:hover` selectors in `resources/views/layouts/app.blade.php` so inactive `List | Grid | Map` buttons stay white/transparent and smoothly turn golden (`#BFA16A`) only on hover or when active.
+
+## Part 293 — Fixed Compact Height (`210px`) & Clean Link/Button Colors on `/map` List Cards
+- Updated `.fsMapListCard` and `.fsMapListMedia` in `resources/views/map/index.blade.php` to a fixed compact `210px` height on desktop (auto-stacking on mobile) so portrait photos no longer stretch list cards vertically.
+- Replaced `<article class="fsMapListCard">` with `<div class="fsMapListCard">` so the global `article a:not(.btn)` rule in `layouts/app.blade.php` no longer underlines or turns `WhatsApp`, `View Project →`, and card titles golden.
+
+## Part 294 — Smooth Line SVG Icons & Border-Only Click/Hover Highlight on `/map` List Buttons
+- Replaced chunky HTML emojis (`🏠`, `🛏`, `📍`) in `/map` List view (`resources/views/map/index.blade.php`) with smooth, light stroke SVG icons (`homeSvg`, `bedSvg`, `pinSvg`) plus crisp `WhatsApp` and `Enquire Now` SVG icons.
+- Updated `See in 3D map`, `Enquire Now`, `WhatsApp`, and `View Project` buttons so clicking or hovering keeps the button background intact and applies a subtle border/ring highlight (`box-shadow: 0 0 0 2px ...`).
