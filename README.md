@@ -7914,3 +7914,13 @@ is bi
 
 ## Part 297 — Compact Floating Mobile Card on `/map`
 - Updated `.fsMapDetailCard` under `@media (max-width: 768px)` in `resources/views/map/index.blade.php` to a compact floating card (`max-height: 48vh`, `left/right/bottom: 10px`, `border-radius: 16px`, `92px` media height, tighter padding/typography) so the map and red-highlighted project remain clearly visible above the card on mobile.
+
+## Part 296 — Fix List View `Enquire Now` Modal Trigger
+- Fixed `onclick` attribute quoting in `/map` List view (`resources/views/map/index.blade.php`) by passing project title and URL via `data-enq-title` / `data-enq-url` attributes instead of unescaped `JSON.stringify` inside double-quoted `onclick="..."`, so clicking `Enquire Now` in List view opens `#fsEnquireModal` cleanly.
+
+## Part 297 — Compact Floating Mobile Card on `/map`
+- Updated `.fsMapDetailCard` under `@media (max-width: 768px)` in `resources/views/map/index.blade.php` to a compact floating card (`max-height: 48vh`, `left/right/bottom: 10px`, `border-radius: 16px`, `92px` media height, tighter padding/typography) so the map and red-highlighted project remain clearly visible above the card on mobile.
+
+## Part 298 — Immediate Mobile Marker Rendering, Mobile Initial Zoom (`11.4`) & Compact Mobile Controls
+- Updated `resources/views/map/index.blade.php` to call `renderAreaLabels()` and `applyMapFilters()` immediately on map initialization (as well as on `load`), preventing missing pins when tiles load slowly or DevTools toggles responsive mode.
+- Set mobile initial/reset zoom to `11.4` (`<= 768px`) so all Karachi project areas fit inside narrow mobile viewports (`375px`), and tightened mobile `.fsMapPinPill`, `.fsMapNavPad`, and `.fsMapFloatingSearch` sizing.

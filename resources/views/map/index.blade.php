@@ -1166,8 +1166,30 @@
             height: 72vh;
             min-height: 70vh;
         }
+        .fsMapPageWrap {
+            padding: 12px 0 24px;
+        }
+        .fsMapPinPill {
+            font-size: 10.5px;
+            padding: 4px 8px 4px 6px;
+            gap: 5px;
+        }
+        .fsMapPinPrice {
+            font-size: 10px;
+        }
+        .fsMapNavPad {
+            right: 8px;
+            bottom: 8px;
+            padding: 4px;
+            gap: 3px;
+        }
+        #fsMapPageWrap button.fsMapPadBtn {
+            width: 28px !important;
+            height: 28px !important;
+            font-size: 11px !important;
+        }
         .fsMapFloatingSearch {
-            width: calc(100% - 135px);
+            width: calc(100% - 126px);
             top: 10px;
             left: 10px;
         }
@@ -1448,11 +1470,12 @@
         layers: [{ id: 'osm-tiles', type: 'raster', source: 'osm' }]
     };
 
+    var initialMapZoom = window.innerWidth <= 768 ? 11.4 : 12.6;
     var map = new maplibregl.Map({
         container: 'fsInteractiveMap',
         style: 'https://tiles.openfreemap.org/styles/liberty',
         center: [67.0650, 24.8750],
-        zoom: 12.6,
+        zoom: initialMapZoom,
         minZoom: 5,
         maxZoom: 18.2,
         pitch: 56,
@@ -1514,11 +1537,18 @@
         } catch (err) {}
     }
 
+    // Render project & area markers immediately so they are visible even before tiles finish loading
+    renderAreaLabels();
+    applyMapFilters();
+
     map.on('load', function () {
         add3DBuildingsLayer();
         renderAreaLabels();
         applyMapFilters();
         // startAnimatedCars(); // Temporarily hidden; code preserved for future work
+    });
+    map.on('style.load', function () {
+        add3DBuildingsLayer();
     });
 
     function renderAreaLabels() {
@@ -1912,7 +1942,7 @@
         setMapDimension('3d');
         map.easeTo({
             center: [67.0650, 24.8750],
-            zoom: 12.6,
+            zoom: window.innerWidth <= 768 ? 11.4 : 12.6,
             pitch: 56,
             bearing: -18,
             duration: 700
