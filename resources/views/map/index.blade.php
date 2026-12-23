@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Interactive Property & Projects Map of Pakistan | FS Real Estate Advisory')
-@section('meta_description', 'Explore verified off-plan projects, commercial properties, residential plots, and listings across Karachi and Pakistan on FS Real Estate Advisory interactive 2D/3D map.')
+@section('title', 'Karachi Projects Map: Off Plan Projects by Area')
+@section('meta_description', 'Explore Karachi off plan projects on map by area, price and beds. Scheme 33, Gulistan-e-Johar, Clifton, DHA Phase 8 and North Nazimabad projects checked Dec 2026.')
 @section('canonical', url('/map'))
 
 @section('content')
@@ -10,6 +10,26 @@
     .fsMapPageWrap {
         background: #ffffff;
         padding: 22px 0 42px;
+    }
+    .fsMapIntroHeader {
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+    .fsMapIntroH1 {
+        font-size: 30px;
+        font-weight: 800;
+        color: #111827;
+        margin: 0 0 6px 0;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+    .fsMapIntroPara {
+        font-size: 14.5px;
+        color: #475569;
+        line-height: 1.6;
+        margin: 0;
+        max-width: 920px;
     }
     #fsMapFullscreenWrap {
         max-width: 1280px;
@@ -1169,6 +1189,18 @@
         .fsMapPageWrap {
             padding: 12px 0 24px;
         }
+        .fsMapIntroHeader {
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+        }
+        .fsMapIntroH1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        .fsMapIntroPara {
+            font-size: 13px;
+            line-height: 1.5;
+        }
         .fsMapPinPill {
             font-size: 10.5px;
             padding: 4px 8px 4px 6px;
@@ -1261,6 +1293,12 @@
 
 <div id="fsMapPageWrap" class="fsMapPageWrap">
   <div class="container" id="fsMapFullscreenWrap">
+    <!-- SEO H1 & Intro Paragraph below Navbar -->
+    <div class="fsMapIntroHeader">
+        <h1 class="fsMapIntroH1">Karachi Projects Map</h1>
+        <p class="fsMapIntroPara">Explore Karachi off plan and ready projects on one map. Filter by area, price and bedrooms, then open any project for payment plan, approval status and December 2026 prices. FS Advisory checks papers in writing before you pay any token.</p>
+    </div>
+
     <!-- Top Right View Switcher (List / Grid / Map) -->
     <div class="fsMapTopSwitchRow">
         <div class="fsMapTopSearchWrap" id="fsMapTopSearchWrap">

@@ -7933,3 +7933,9 @@ is bi
 
 ## Part 301 — Add `llms.txt` for AI Search Engines & LLM Crawlers
 - Added `public/llms.txt` (`https://fsadvisory.pk/llms.txt`) containing structured key facts, main pages, Karachi area pages, guides, blog articles, and optional policy/Dubai links for AI assistants and crawlers.
+
+## Part 302 — Update `/map` SEO Title, Meta Description, H1 & Intro Paragraph
+- Updated `resources/views/map/index.blade.php`:
+  - `@section('title')`: `Karachi Projects Map: Off Plan Projects by Area`
+  - `@section('meta_description')`: `Explore Karachi off plan projects on map by area, price and beds. Scheme 33, Gulistan-e-Johar, Clifton, DHA Phase 8 and North Nazimabad projects checked Dec 2026.`
+  - Added responsive `<h1>Karachi Projects Map</h1>` and intro paragraph directly below the navbar inside `#fsMapFullscreenWrap`.
