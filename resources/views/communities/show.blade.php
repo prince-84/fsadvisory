@@ -414,7 +414,7 @@
                         @if($featuredProjects->isNotEmpty())
                             <div id="projects" style="margin-top: 15px;">
                                 <h2 style="font-size: 26px; font-weight: 700; color: #BFA16A; margin: 0 0 22px 0;">Featured Projects</h2>
-                                <div class="devProjectsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
+                                <div class="devProjectsGrid fsSidebarProjectsGrid">
                                     @foreach($featuredProjects as $item)
                                         @include('partials.project-card', ['proj' => $item])
                                     @endforeach

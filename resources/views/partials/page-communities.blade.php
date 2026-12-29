@@ -86,7 +86,7 @@
         </div>
 
         <!-- Communities Grid -->
-        <div class="communitiesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 26px;">
+        <div class="communitiesGrid fsFullProjectsGrid">
 @else
 <div id="communities" class="saimaInlineProjectsArea" style="margin-bottom: 24px;">
     @if(!empty($secHeading))
@@ -95,7 +95,7 @@
     @if(!empty($secSubtitle))
         <p style="font-size: 14.5px; color: #6b7280; margin: 0 0 14px 0; line-height: 1.5; text-align: left;">{{ $secSubtitle }}</p>
     @endif
-    <div class="communitiesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;">
+    <div class="communitiesGrid fsSidebarProjectsGrid">
 @endif
             @if($hasDbProjects)
                 @foreach($dbProjects as $index => $item)

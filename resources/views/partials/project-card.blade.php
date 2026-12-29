@@ -401,7 +401,34 @@ a.fsProjWaBtn svg {
     height: 14px;
     flex-shrink: 0;
 }
+.fsSidebarProjectsGrid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    align-items: stretch !important;
+    width: 100%;
+}
+.fsFullProjectsGrid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+    align-items: stretch !important;
+    width: 100%;
+}
+@media (max-width: 1100px) {
+    .fsFullProjectsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+    }
+}
 @media (max-width: 640px) {
+    .fsSidebarProjectsGrid,
+    .fsFullProjectsGrid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        max-width: 400px !important;
+        margin: 0 auto !important;
+        gap: 20px !important;
+    }
     .fsProjCardMedia {
         height: 175px;
     }

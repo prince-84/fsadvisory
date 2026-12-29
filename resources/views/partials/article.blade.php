@@ -887,7 +887,7 @@ html, body {
                                     @endif
                                 @endif
 
-                                <div class="communitiesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;">
+                                <div class="communitiesGrid fsSidebarProjectsGrid">
                                     @if($pcDbProjects->isNotEmpty())
                                         @foreach($pcDbProjects as $pcItem)
                                             @include('partials.project-card', ['proj' => $pcItem])

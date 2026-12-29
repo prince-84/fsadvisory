@@ -7939,3 +7939,7 @@ is bi
   - `@section('title')`: `Karachi Projects Map: Off Plan Projects by Area`
   - `@section('meta_description')`: `Explore Karachi off plan projects on map by area, price and beds. Scheme 33, Gulistan-e-Johar, Clifton, DHA Phase 8 and North Nazimabad projects checked Dec 2026.`
   - Added responsive `<h1>Karachi Projects Map</h1>` and intro paragraph directly below the navbar inside `#fsMapFullscreenWrap`.
+
+## Part 303 — Uniform Home-Page Card Width Across All Sidebar & Full-Width Project Grids
+- Added shared `.fsSidebarProjectsGrid` (`repeat(2, minmax(0, 1fr))` on desktop, `1fr` on mobile) and `.fsFullProjectsGrid` (`repeat(3, minmax(0, 1fr))` on desktop, `2` on tablet, `1fr` on mobile) in `resources/views/partials/project-card.blade.php`.
+- Applied `.fsSidebarProjectsGrid` to `areas/show.blade.php`, `communities/show.blade.php`, `developers/show.blade.php`, `partials/article.blade.php`, and embedded `partials/page-communities.blade.php` (`.fsFullProjectsGrid` for full-width) so every project card matches the exact Home-page card size even on pages with a right sidebar form.
