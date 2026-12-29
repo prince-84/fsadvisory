@@ -47,9 +47,9 @@
 @endphp
 
 @if($__aiP)
-<button type="button" class="fsCardAiBtn" onclick="event.stopPropagation(); openFsCardAiSummary(this)" aria-label="AI Quick Summary for {{ $__aiTitle }}">
-    <span aria-hidden="true">&#10022;</span>
-    <span>AI</span>
+<button type="button" class="fsCardAiBtn" style="color: #ffffff !important;" onclick="event.stopPropagation(); openFsCardAiSummary(this)" aria-label="AI Quick Summary for {{ $__aiTitle }}">
+    <span aria-hidden="true" style="color: #ffffff !important;">&#10022;</span>
+    <span style="color: #ffffff !important;">AI</span>
 </button>
 
 <div class="fsCardAiPanel" onclick="event.stopPropagation()" aria-hidden="true">

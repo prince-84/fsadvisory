@@ -7956,3 +7956,6 @@ is bi
 ## Part 307 — Fix Project Card Text & Button Colors Inside Article / Sidebar Pages
 - Excluded `.fsProjWaBtn`, `.fsProjCardLink`, `.fsCardAiActionWa`, `.fsCardAiActionOpen` from `article a:not(...)` underline/gold rule in `resources/views/layouts/app.blade.php`.
 - Excluded `.fsProjBadge`, `.fsProjSoldOut`, `.fsProjUnitChip` from `.saimaContentCol span` `#2B2B2B` override in `resources/views/partials/article.blade.php`, and added high-specificity white-text / no-underline rules for `.fsProjBadge`, `button.fsCardAiBtn`, `button.fsProjEnquireBtn`, and `a.fsProjWaBtn` inside `#saimaInlineProjectsArea` and `article` in `resources/views/partials/project-card.blade.php`.
+
+## Part 308 — Inline `!important` White Text & No-Underline on Project Card Badges/Buttons
+- Added inline `style="color: #ffffff !important; text-decoration: none !important;"` on `.fsProjBadge`, `button.fsProjEnquireBtn`, `a.fsProjWaBtn` (`resources/views/partials/project-card.blade.php`) and `button.fsCardAiBtn` (`resources/views/partials/project-card-ai.blade.php`) so article/dynamic-page `.saimaContentCol` / `.saimaDynamicArticleContent` rules can never turn card button/badge labels dark or underlined.

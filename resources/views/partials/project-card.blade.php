@@ -68,7 +68,7 @@
         <div class="fsProjBadges">
             @if(!empty($p->badges) && is_array($p->badges))
                 @foreach(array_slice($p->badges, 0, 2) as $badge)
-                    <span class="fsProjBadge">{{ $badge }}</span>
+                    <span class="fsProjBadge" style="color: #ffffff !important;">{{ $badge }}</span>
                 @endforeach
             @endif
         </div>
@@ -133,13 +133,14 @@
         <div class="fsProjBtnRow">
             <button type="button"
                     class="fsProjEnquireBtn"
+                    style="color: #ffffff !important;"
                     onclick="event.stopPropagation(); openFsEnquireModal(@js($p->title), @js($projectFullUrl))">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                <span>Enquire Now</span>
+                <span style="color: #ffffff !important;">Enquire Now</span>
             </button>
-            <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="fsProjWaBtn" onclick="event.stopPropagation()">
+            <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="fsProjWaBtn" style="color: #ffffff !important; text-decoration: none !important;" onclick="event.stopPropagation()">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.03 2a9.97 9.97 0 0 0-8.44 15.27L2 22l4.86-1.56A9.97 9.97 0 1 0 12.03 2zm5.82 14.11c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.48-.15.17-.31.38-.44.51-.14.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
-                <span>WhatsApp</span>
+                <span style="color: #ffffff !important; text-decoration: none !important;">WhatsApp</span>
             </a>
         </div>
     </div>
