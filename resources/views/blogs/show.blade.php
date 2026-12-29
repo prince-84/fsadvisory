@@ -11,7 +11,7 @@ html, body {
 .blogDetailWrapper {
     width: 100%;
     background-color: #ffffff;
-    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'Ubuntu', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: #2b2b2b;
     line-height: 1.8;
 }
@@ -105,8 +105,9 @@ html, body {
 
 /* Short Content Lead Paragraphs (Above Long Content - matching site standards) */
 .blogShortContentLead {
+    font-family: 'Ubuntu', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.65;
     color: #111111;
     margin-top: 18px;
     margin-bottom: 14px;

@@ -7949,3 +7949,6 @@ is bi
 
 ## Part 305 — Pixel-Exact `433px × 532px` Card Size Match Across Sidebar & Full-Width Grids
 - Updated `.fsSidebarProjectsGrid` to `repeat(2, minmax(0, 433px))` and `.cardCustom.fsProjCard` desktop `min-height: 532px` (`min-height: 0` on mobile `<= 640px`) in `resources/views/partials/project-card.blade.php` so cards on sidebar pages (e.g. `/off-plan-projects-in-karachi`, `/area/*`) match the exact `433px × 532px` Home page card dimensions.
+
+## Part 306 — Unify Blog Detail Short Content & Body Font (`Ubuntu`)
+- Updated `.blogDetailWrapper` and `.blogShortContentLead` in `resources/views/blogs/show.blade.php` from `'Open Sans'` to `'Ubuntu'` (matching `public/css/hudayriyat.css` and `.blogArticleContent p`) so the short intro text below the Table of Contents renders in the exact same `15px Ubuntu` font as the rest of the blog article.
