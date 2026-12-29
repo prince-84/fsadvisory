@@ -625,7 +625,7 @@
     .saimaSummernoteBodyContent a,
     .saimaSummernoteExpanded a,
     .GolfAboutVideo-module__mC9tiq__description a,
-    article a:not(.btn):not(.saimaTocLink) {
+    article a:not(.btn):not(.saimaTocLink):not(.fsProjWaBtn):not(.fsProjCardLink):not(.fsCardAiActionWa):not(.fsCardAiActionOpen) {
         color: #BFA16A !important;
         text-decoration: underline !important;
         font-weight: 600 !important;

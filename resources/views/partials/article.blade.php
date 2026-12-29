@@ -524,7 +524,7 @@ html, body {
 .saimaContentCol strong,
 .saimaContentCol i,
 .saimaContentCol em,
-.saimaContentCol span:not(.saimaTocTitle):not(.badgeTag):not(.soldOutBadge):not(#saimaTocToggleText),
+.saimaContentCol span:not(.saimaTocTitle):not(.badgeTag):not(.soldOutBadge):not(#saimaTocToggleText):not(.fsProjBadge):not(.fsProjSoldOut):not(.fsProjUnitChip):not(.fsProjWhiteTxt),
 .saimaDynamicArticleContent,
 .saimaDynamicArticleContent p,
 .saimaDynamicArticleContent li,

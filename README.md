@@ -7952,3 +7952,7 @@ is bi
 
 ## Part 306 — Unify Blog Detail Short Content & Body Font (`Ubuntu`)
 - Updated `.blogDetailWrapper` and `.blogShortContentLead` in `resources/views/blogs/show.blade.php` from `'Open Sans'` to `'Ubuntu'` (matching `public/css/hudayriyat.css` and `.blogArticleContent p`) so the short intro text below the Table of Contents renders in the exact same `15px Ubuntu` font as the rest of the blog article.
+
+## Part 307 — Fix Project Card Text & Button Colors Inside Article / Sidebar Pages
+- Excluded `.fsProjWaBtn`, `.fsProjCardLink`, `.fsCardAiActionWa`, `.fsCardAiActionOpen` from `article a:not(...)` underline/gold rule in `resources/views/layouts/app.blade.php`.
+- Excluded `.fsProjBadge`, `.fsProjSoldOut`, `.fsProjUnitChip` from `.saimaContentCol span` `#2B2B2B` override in `resources/views/partials/article.blade.php`, and added high-specificity white-text / no-underline rules for `.fsProjBadge`, `button.fsCardAiBtn`, `button.fsProjEnquireBtn`, and `a.fsProjWaBtn` inside `#saimaInlineProjectsArea` and `article` in `resources/views/partials/project-card.blade.php`.

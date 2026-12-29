@@ -401,6 +401,38 @@ a.fsProjWaBtn svg {
     height: 14px;
     flex-shrink: 0;
 }
+.saimaContentCol .fsProjCard .fsProjBadge,
+.saimaContentCol .fsProjCard button.fsCardAiBtn,
+.saimaContentCol .fsProjCard button.fsCardAiBtn span,
+.saimaContentCol .fsProjCard button.fsProjEnquireBtn,
+.saimaContentCol .fsProjCard button.fsProjEnquireBtn span,
+.saimaContentCol .fsProjCard a.fsProjWaBtn,
+.saimaContentCol .fsProjCard a.fsProjWaBtn span,
+#saimaInlineProjectsArea .fsProjCard .fsProjBadge,
+#saimaInlineProjectsArea .fsProjCard button.fsCardAiBtn,
+#saimaInlineProjectsArea .fsProjCard button.fsCardAiBtn span,
+#saimaInlineProjectsArea .fsProjCard button.fsProjEnquireBtn,
+#saimaInlineProjectsArea .fsProjCard button.fsProjEnquireBtn span,
+#saimaInlineProjectsArea .fsProjCard a.fsProjWaBtn,
+#saimaInlineProjectsArea .fsProjCard a.fsProjWaBtn span,
+article .fsProjCard .fsProjBadge,
+article .fsProjCard button.fsCardAiBtn,
+article .fsProjCard button.fsCardAiBtn span,
+article .fsProjCard button.fsProjEnquireBtn,
+article .fsProjCard button.fsProjEnquireBtn span,
+article .fsProjCard a.fsProjWaBtn,
+article .fsProjCard a.fsProjWaBtn span {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+#saimaInlineProjectsArea .fsProjCard .fsProjPrice,
+article .fsProjCard .fsProjPrice {
+    color: #BFA16A !important;
+}
+#saimaInlineProjectsArea .fsProjCard .fsProjTitle,
+article .fsProjCard .fsProjTitle {
+    color: #111827 !important;
+}
 .fsSidebarProjectsGrid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 433px)) !important;
