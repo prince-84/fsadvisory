@@ -457,7 +457,7 @@
 <!-- 1. HERO SECTION (Left-Aligned, NO Form) -->
 <section class="projMainHero">
     <div class="projMainHeroOverlay"></div>
-    <div class="container" style="max-width: 1280px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; width: 100%;">
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; width: 100%;">
         <div class="projMainHeroContent">
             <h1 class="projMainHeroH1">{{ $heroTitle }}</h1>
             @if(!empty($heroSubtitle))
@@ -470,7 +470,7 @@
 <!-- 2. SHORT CONTENT SECTION (Left-Aligned with Seamless Inline Read More) -->
 @if(!empty($shortContent))
 <section class="projShortContentSection">
-    <div class="container" style="max-width: 1280px; margin: 0 auto; padding: 0 24px;">
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 24px;">
         <div class="projShortContentArea">
             @php
                 $inlineReadMoreHtml = '<a href="#projectsOverviewSection" class="projInlineReadMoreLink" onclick="event.preventDefault(); document.getElementById(\'projectsOverviewSection\')?.scrollIntoView({behavior:\'smooth\'});" style="display: inline; color: #BFA16A; font-weight: 700; text-decoration: none; margin-left: 6px; cursor: pointer; white-space: nowrap; font-size: 15.5px;">Read More &darr;</a>';
@@ -490,7 +490,7 @@
 
 <!-- 3. PROJECT CARDS SECTION (Same Home Page Styling & Side-by-Side Buttons) -->
 <section class="projGridSection" id="projCardsGridSection">
-    <div class="container" style="max-width: 1280px; margin: 0 auto; padding: 0 24px;">
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 24px;">
         <!-- Section Header with — Projects — styling -->
         <div class="section-header" style="padding-bottom: 36px;">
             <h2>{{ $cardsHeading }}</h2>
@@ -531,7 +531,7 @@
 <!-- 4. LONG CONTENT SECTION (Informational / SEO Content) -->
 @if(!empty($longContent))
 <section id="projectsOverviewSection" class="projLongContentSection">
-    <div class="container" style="max-width: 1280px; margin: 0 auto; padding: 0 24px;">
+    <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 24px;">
         <div class="projLongContentCard">
             <div class="projLongContentBody">
                 {!! $longContent !!}

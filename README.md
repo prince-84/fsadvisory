@@ -7943,3 +7943,6 @@ is bi
 ## Part 303 — Uniform Home-Page Card Width Across All Sidebar & Full-Width Project Grids
 - Added shared `.fsSidebarProjectsGrid` (`repeat(2, minmax(0, 1fr))` on desktop, `1fr` on mobile) and `.fsFullProjectsGrid` (`repeat(3, minmax(0, 1fr))` on desktop, `2` on tablet, `1fr` on mobile) in `resources/views/partials/project-card.blade.php`.
 - Applied `.fsSidebarProjectsGrid` to `areas/show.blade.php`, `communities/show.blade.php`, `developers/show.blade.php`, `partials/article.blade.php`, and embedded `partials/page-communities.blade.php` (`.fsFullProjectsGrid` for full-width) so every project card matches the exact Home-page card size even on pages with a right sidebar form.
+
+## Part 304 — Match `1400px` Home Page Container Width on `/map` & `/projects`
+- Updated `#fsMapFullscreenWrap` in `resources/views/map/index.blade.php` and `.container` wrappers in `resources/views/projects/index.blade.php` from `max-width: 1280px` to `max-width: 1400px` (matching `public/css/hudayriyat.css`) so 3-column project cards have the exact same pixel width as the Home page.

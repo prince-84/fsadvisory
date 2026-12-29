@@ -32,7 +32,7 @@
         max-width: 920px;
     }
     #fsMapFullscreenWrap {
-        max-width: 1280px;
+        max-width: 1400px;
         margin: 0 auto;
         padding: 0 24px;
         box-sizing: border-box;
