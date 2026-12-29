@@ -157,7 +157,7 @@
     overflow: hidden !important;
     height: 100% !important;
     width: 100% !important;
-    min-height: 0 !important;
+    min-height: 532px !important;
     display: flex !important;
     flex-direction: column !important;
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
@@ -403,7 +403,7 @@ a.fsProjWaBtn svg {
 }
 .fsSidebarProjectsGrid {
     display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 433px)) !important;
     gap: 24px !important;
     align-items: stretch !important;
     width: 100%;
@@ -422,6 +422,11 @@ a.fsProjWaBtn svg {
     }
 }
 @media (max-width: 640px) {
+    .cardCustom.fsProjCard,
+    .projGridSection .communitiesGrid .cardCustom.fsProjCard,
+    .communitiesGrid .cardCustom.fsProjCard {
+        min-height: 0 !important;
+    }
     .fsSidebarProjectsGrid,
     .fsFullProjectsGrid {
         grid-template-columns: minmax(0, 1fr) !important;

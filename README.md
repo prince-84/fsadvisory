@@ -7946,3 +7946,6 @@ is bi
 
 ## Part 304 — Match `1400px` Home Page Container Width on `/map` & `/projects`
 - Updated `#fsMapFullscreenWrap` in `resources/views/map/index.blade.php` and `.container` wrappers in `resources/views/projects/index.blade.php` from `max-width: 1280px` to `max-width: 1400px` (matching `public/css/hudayriyat.css`) so 3-column project cards have the exact same pixel width as the Home page.
+
+## Part 305 — Pixel-Exact `433px × 532px` Card Size Match Across Sidebar & Full-Width Grids
+- Updated `.fsSidebarProjectsGrid` to `repeat(2, minmax(0, 433px))` and `.cardCustom.fsProjCard` desktop `min-height: 532px` (`min-height: 0` on mobile `<= 640px`) in `resources/views/partials/project-card.blade.php` so cards on sidebar pages (e.g. `/off-plan-projects-in-karachi`, `/area/*`) match the exact `433px × 532px` Home page card dimensions.
