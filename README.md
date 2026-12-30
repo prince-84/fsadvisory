@@ -7974,3 +7974,6 @@ is bi
 
 ## Part 311 — Auto SEO `alt` & `loading="lazy"` Fallback for Blog Body Images
 - Updated `resources/views/blogs/show.blade.php` to automatically inject a clean descriptive `alt` attribute (derived from the image filename slug or `$blog->title`) and `loading="lazy"` onto any `<img>` inside `$blog->content` that lacks an `alt` attribute, while preserving any custom `alt` set in the admin editor.
+
+## Part 312 — Semantic Hero `<img>` with `alt` on Project Detail Pages
+- Replaced `<div class="fsProjectHeroBg" style="background-image: ...">` in `resources/views/partials/project-hero.blade.php` with `<img src="{{ $heroBgUrl }}" alt="{{ $heroAltText }}" class="fsProjectHeroBg" fetchpriority="high" decoding="async">` (`object-fit: cover; object-position: center right`) so every project page hero image renders a real `alt` attribute (from CMS `bg_image_alt` / `image_alt` or project title fallback).

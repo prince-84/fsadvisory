@@ -41,8 +41,14 @@
 @endphp
 
 <section id="hero" class="fsProjectHeroSection">
+    @php
+        $heroAltText = page_section('hero', 'bg_image_alt', page_section('hero', 'image_alt', $projectTitle, $page->slug), $page->slug);
+        if (empty(trim((string) $heroAltText))) {
+            $heroAltText = $projectTitle;
+        }
+    @endphp
     <!-- Background image on right with half-white fade overlay on left (Image 1 Parity) -->
-    <div class="fsProjectHeroBg" style="background-image: url('{{ $heroBgUrl }}');"></div>
+    <img src="{{ $heroBgUrl }}" alt="{{ $heroAltText }}" class="fsProjectHeroBg" fetchpriority="high" decoding="async">
     <div class="fsProjectHeroOverlay"></div>
 
     <div class="container fsProjectHeroContainer">
@@ -155,9 +161,11 @@
 .fsProjectHeroBg {
     position: absolute;
     inset: 0;
-    background-size: cover;
-    background-position: center right;
-    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center right;
+    display: block;
     z-index: 1;
 }
 .fsProjectHeroOverlay {
