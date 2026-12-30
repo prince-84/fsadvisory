@@ -63,7 +63,7 @@
     <meta name="twitter:description" content="{{ $dpDesc }}">
     <meta name="twitter:image" content="{{ $dpOgImage }}">
 
-    <!-- Header Schemas: Organization, Dynamic FAQPage & RealEstateAgent (JSON-LD) -->
+    <!-- Header Structured Data (JSON-LD) -->
     {!! render_header_schemas($page ?? null, null) !!}
 
     @include('partials.seo-head-scripts')

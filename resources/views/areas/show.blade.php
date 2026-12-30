@@ -53,7 +53,7 @@
     <meta name="twitter:description" content="{{ $commOgDesc }}">
     <meta name="twitter:image" content="{{ $commOgImg }}">
 
-    <!-- Header Schemas: Organization, Dynamic FAQPage & RealEstateAgent (JSON-LD) -->
+    <!-- Header Structured Data (JSON-LD) -->
     {!! render_header_schemas($community->page ?? ($page ?? null), null, is_array($community->faqs ?? null) ? $community->faqs : null) !!}
 
     @include('partials.seo-head-scripts')
