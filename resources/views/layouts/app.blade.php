@@ -44,7 +44,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
 
-    <!-- Header Schemas: Organization, Dynamic FAQPage & RealEstateAgent (JSON-LD) -->
+    <!-- Header Structured Data (JSON-LD) -->
     {!! render_header_schemas($activePage ?? null, $blog ?? null) !!}
 
     @include('partials.seo-head-scripts')

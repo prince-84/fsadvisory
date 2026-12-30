@@ -7979,3 +7979,6 @@ is bi
 ## Part 313 — Skip `FAQPage` Schema on Disclaimer/Thank-You & Show Dynamic `Last updated:` on Project Pages
 - Added `disclaimer` and `thank-you` to the `render_header_schemas()` exclusion in `app/helpers.php` so `FAQPage` JSON-LD is never output on those two pages while `RealEstateAgent` schema remains intact.
 - Updated `resources/views/partials/page-about.blade.php` to compute the latest `updated_at` across `$projectObj` and `$page` and render `Last updated: [j F Y]` dynamically on every project detail page.
+
+## Part 314 — Remove `FAQPage` Word from HTML Comment in `layouts/app.blade.php`
+- Updated the `<head>` schema comment in `resources/views/layouts/app.blade.php` to `<!-- Header Structured Data (JSON-LD) -->` so `Ctrl+F` text searches for `FAQPage` in View Source return `0` matches on pages without FAQ schema (`/disclaimer`, `/thank-you`).
