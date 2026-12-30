@@ -758,6 +758,7 @@ class ProjectController extends Controller
             if (isset($pageUpdate['show_in_projects']) || isset($pageUpdate['show_in_commercial'])) {
                 $pageUpdate['in_navbar'] = ($pageUpdate['show_in_projects'] ?? $project->show_in_projects) || ($pageUpdate['show_in_commercial'] ?? $project->show_in_commercial);
             }
+            $page->touch();
             if (isset($validated['status'])) {
                 $pageUpdate['status'] = $validated['status'];
                 $pageUpdate['is_published'] = ($validated['status'] !== 'draft');

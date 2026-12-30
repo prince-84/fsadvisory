@@ -1416,6 +1416,9 @@ class PageController extends Controller
             }
         }
 
+        // Always refresh page updated_at so "Last Checked / Last updated" updates on every save
+        $page->touch();
+
         $activeTab = $request->input('active_tab', 'general');
 
         if ($request->filled('from_project') || $request->input('context') === 'project' || request()->routeIs('admin.projects.*')) {

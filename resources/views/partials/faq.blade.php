@@ -50,6 +50,10 @@ if (empty($dbFaqs) && ($pageSlug === null || $pageSlug === '/' || $pageSlug === 
     $dbFaqs = $faqsDefault;
 }
 
+if (request()->is('disclaimer', 'thank-you') || in_array(trim((string) ($pageSlug ?? ''), '/'), ['disclaimer', 'thank-you'], true)) {
+    $dbFaqs = [];
+}
+
 $faqUniq = 'faq_' . substr(md5($faqHeading . $pageSlug), 0, 8);
 @endphp
 

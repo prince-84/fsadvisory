@@ -537,8 +537,14 @@ if (! function_exists('get_page_faqs')) {
         }
 
         // 2. CMS Page: only return FAQs if the faq section is active AND has visible Q&A items
+        if (request()->is('disclaimer', 'thank-you')) {
+            return [];
+        }
         $pageInstance = $page ?? view()->shared('page') ?? page_data();
         if ($pageInstance) {
+            if (in_array(trim((string) $pageInstance->slug, '/'), ['disclaimer', 'thank-you'], true)) {
+                return [];
+            }
             $faqSec = $pageInstance->relationLoaded('sections')
                 ? $pageInstance->sections->firstWhere('section_key', 'faq')
                 : $pageInstance->sections()->where('section_key', 'faq')->first();

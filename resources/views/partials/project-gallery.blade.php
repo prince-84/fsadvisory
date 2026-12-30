@@ -80,7 +80,7 @@
 
         <div class="StandardProjectGallery-module__MeUPXW__lightboxContent" onclick="event.stopPropagation()" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 90vw; max-height: 88vh;">
             <div style="position: relative; width: min(85vw, 1100px); height: min(75vh, 730px); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.5); background: #000; display: flex; align-items: center; justify-content: center;">
-                <img id="{{ $galleryUid }}_lightboxImg" src="" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                <img id="{{ $galleryUid }}_lightboxImg" src="" alt="{{ ($page->title ?? 'Project') . ' Gallery Preview' }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
             </div>
             <p id="{{ $galleryUid }}_lightboxCaption" style="color: #e5ded5; font-size: 14px; margin-top: 14px; text-align: center; max-width: 700px; line-height: 1.5;"></p>
         </div>

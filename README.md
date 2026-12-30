@@ -7959,3 +7959,9 @@ is bi
 
 ## Part 308 — Inline `!important` White Text & No-Underline on Project Card Badges/Buttons
 - Added inline `style="color: #ffffff !important; text-decoration: none !important;"` on `.fsProjBadge`, `button.fsProjEnquireBtn`, `a.fsProjWaBtn` (`resources/views/partials/project-card.blade.php`) and `button.fsCardAiBtn` (`resources/views/partials/project-card-ai.blade.php`) so article/dynamic-page `.saimaContentCol` / `.saimaDynamicArticleContent` rules can never turn card button/badge labels dark or underlined.
+
+## Part 309 — SEO Audit Fixes (Disclaimer/Thank-You FAQs, Gallery Lightbox Alt, 161KB HTML Reduction, Auto Updated Date)
+- **Point 1**: Blocked template FAQs and `FAQPage` JSON-LD schema on `/disclaimer` and `/thank-you` in `app/helpers.php` (`get_page_faqs()`) and `resources/views/partials/faq.blade.php`.
+- **Point 2 & 5**: Stripped `161 KB` (`219` unused static `react-international-phone-country-selector-dropdown` `<li><img></li>` tags with `alt=""`) from `resources/views/partials/page-hero.blade.php` — `public/js/universal-phone-selector.js` upgrades `.react-international-phone-input-container` dynamically at runtime, eliminating all 219 empty-alt warnings and shrinking HTML size by ~161 KB on hub/guide pages.
+- **Point 4**: Added default descriptive `alt` text on `#{{ $galleryUid }}_lightboxImg` in `resources/views/partials/project-gallery.blade.php`.
+- **Point 6**: Added `$page->touch()` on save in `app/Http/Controllers/Admin/PageController.php` and `app/Http/Controllers/Admin/ProjectController.php` so `Last Checked / Last updated` updates automatically on every CMS save.
