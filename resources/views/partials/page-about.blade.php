@@ -370,10 +370,14 @@
         @endif
 
         @php
-            $createdAtSource = $page?->created_at ?? $projectObj?->created_at;
-            $updatedAtSource = $page?->updated_at ?? $projectObj?->updated_at;
+            $createdAtSource = $projectObj?->created_at ?? $page?->created_at;
+            $updatedCandidates = array_filter([$projectObj?->updated_at, $page?->updated_at]);
+            $updatedAtSource = !empty($updatedCandidates)
+                ? collect($updatedCandidates)->map(fn ($d) => \Carbon\Carbon::parse($d))->max()
+                : null;
             $createdDateLabel = $createdAtSource ? \Carbon\Carbon::parse($createdAtSource)->format('d M Y') : now()->format('d M Y');
-            $updatedDateLabel = $updatedAtSource ? \Carbon\Carbon::parse($updatedAtSource)->format('d M Y') : now()->format('d M Y');
+            $updatedDateLabel = $updatedAtSource ? $updatedAtSource->format('d M Y') : now()->format('d M Y');
+            $lastUpdatedFull = $updatedAtSource ? $updatedAtSource->format('j F Y') : now()->format('j F Y');
             $trustWaMsg = "Hello FS Advisory, I need advice regarding {$projectTitle}. " . url()->current();
             $trustWaHref = 'https://wa.me/923322495575?text=' . rawurlencode($trustWaMsg);
         @endphp
@@ -411,6 +415,9 @@
                 </a>
             </div>
         </div>
+        @if($projectObj || request()->is('project/*'))
+            <p class="fsProjectLastUpdatedLine" style="font-size: 13.5px; color: #475569; margin: 12px 0 0 0; font-weight: 400;">Last updated: {{ $lastUpdatedFull }}</p>
+        @endif
     </div>
 
     <script>

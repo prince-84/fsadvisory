@@ -7916,6 +7916,7 @@ is bi
 - Updated `.fsMapDetailCard` under `@media (max-width: 768px)` in `resources/views/map/index.blade.php` to a compact floating card (`max-height: 48vh`, `left/right/bottom: 10px`, `border-radius: 16px`, `92px` media height, tighter padding/typography) so the map and red-highlighted project remain clearly visible above the card on mobile.
 
 ## Part 296 — Fix List View `Enquire Now` Modal Trigger
+... [truncated for diff preview]
 - Fixed `onclick` attribute quoting in `/map` List view (`resources/views/map/index.blade.php`) by passing project title and URL via `data-enq-title` / `data-enq-url` attributes instead of unescaped `JSON.stringify` inside double-quoted `onclick="..."`, so clicking `Enquire Now` in List view opens `#fsEnquireModal` cleanly.
 
 ## Part 297 — Compact Floating Mobile Card on `/map`
@@ -7975,5 +7976,6 @@ is bi
 ## Part 311 — Auto SEO `alt` & `loading="lazy"` Fallback for Blog Body Images
 - Updated `resources/views/blogs/show.blade.php` to automatically inject a clean descriptive `alt` attribute (derived from the image filename slug or `$blog->title`) and `loading="lazy"` onto any `<img>` inside `$blog->content` that lacks an `alt` attribute, while preserving any custom `alt` set in the admin editor.
 
-## Part 312 — Semantic Hero `<img>` with `alt` on Project Detail Pages
-- Replaced `<div class="fsProjectHeroBg" style="background-image: ...">` in `resources/views/partials/project-hero.blade.php` with `<img src="{{ $heroBgUrl }}" alt="{{ $heroAltText }}" class="fsProjectHeroBg" fetchpriority="high" decoding="async">` (`object-fit: cover; object-position: center right`) so every project page hero image renders a real `alt` attribute (from CMS `bg_image_alt` / `image_alt` or project title fallback).
+## Part 313 — Skip `FAQPage` Schema on Disclaimer/Thank-You & Show Dynamic `Last updated:` on Project Pages
+- Added `disclaimer` and `thank-you` to the `render_header_schemas()` exclusion in `app/helpers.php` so `FAQPage` JSON-LD is never output on those two pages while `RealEstateAgent` schema remains intact.
+- Updated `resources/views/partials/page-about.blade.php` to compute the latest `updated_at` across `$projectObj` and `$page` and render `Last updated: [j F Y]` dynamically on every project detail page.

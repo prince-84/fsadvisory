@@ -804,9 +804,9 @@ if (! function_exists('render_header_schemas')) {
                 ];
             }
 
-            // 2. Dynamic FAQPage Schema (skip on About page which has no visible FAQs)
-            $isAboutPage = ($page !== null && in_array(trim((string) $page->slug), ['about-us', 'about'], true))
-                || ($page === null && (request()->is('about-us') || request()->is('about')));
+            // 2. Dynamic FAQPage Schema (skip on About, Disclaimer, and Thank You pages)
+            $isAboutPage = ($page !== null && in_array(trim((string) $page->slug, '/'), ['about-us', 'about', 'disclaimer', 'thank-you'], true))
+                || request()->is('about-us', 'about', 'disclaimer', 'thank-you');
 
             $faqSchemaString = '';
             $faqs = [];
