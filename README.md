@@ -7965,3 +7965,9 @@ is bi
 - **Point 2 & 5**: Stripped `161 KB` (`219` unused static `react-international-phone-country-selector-dropdown` `<li><img></li>` tags with `alt=""`) from `resources/views/partials/page-hero.blade.php` — `public/js/universal-phone-selector.js` upgrades `.react-international-phone-input-container` dynamically at runtime, eliminating all 219 empty-alt warnings and shrinking HTML size by ~161 KB on hub/guide pages.
 - **Point 4**: Added default descriptive `alt` text on `#{{ $galleryUid }}_lightboxImg` in `resources/views/partials/project-gallery.blade.php`.
 - **Point 6**: Added `$page->touch()` on save in `app/Http/Controllers/Admin/PageController.php` and `app/Http/Controllers/Admin/ProjectController.php` so `Last Checked / Last updated` updates automatically on every CMS save.
+
+## Part 310 — Strengthen Backend Lead Validation & Rate Limiting
+- Strengthened `LeadController::store()` validation in `app/Http/Controllers/LeadController.php`:
+  - Enforced `name` (`min:2`, safe character regex) + `strip_tags` sanitization on `name`, `phone`, `comment`.
+  - Enforced international phone digit validation (`8–15` digits, exact `12` digits when starting with `92` for Pakistan `+92`, and rejection of repeated single-digit spam numbers) plus `email:rfc`.
+- Added `throttle:15,1` rate-limit middleware on `POST /api/leads` in `routes/web.php` to prevent automated spam submissions.

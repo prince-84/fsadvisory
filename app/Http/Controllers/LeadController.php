@@ -14,15 +14,35 @@ class LeadController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'phone' => 'required|string|max:50',
-            'email' => 'nullable|email|max:255',
-            'comment' => 'nullable|string|max:2000',
-            'project' => 'nullable|string|max:255',
-            'country' => 'nullable|string|max:10',
-            'page_url' => 'nullable|string|max:1000',
-            'campaign_url' => 'nullable|string|max:1000',
+            'name' => ['required', 'string', 'min:2', 'max:255', 'regex:/^[\pL\pN\s\.\-\']+$/u'],
+            'phone' => ['required', 'string', 'max:50', function ($attribute, $value, $fail) {
+                $digits = preg_replace('/\D+/', '', (string) $value);
+                if (strlen($digits) < 8 || strlen($digits) > 15) {
+                    $fail('Please enter a valid international phone number (8 to 15 digits).');
+                    return;
+                }
+                if (str_starts_with($digits, '92') && strlen($digits) !== 12) {
+                    $fail('Please enter a valid 10-digit Pakistan number after +92.');
+                    return;
+                }
+                $tail = strlen($digits) > 6 ? substr($digits, -8) : $digits;
+                if (preg_match('/^(\d)\1+$/', $tail)) {
+                    $fail('Please enter a valid phone number.');
+                }
+            }],
+            'email' => ['nullable', 'email:rfc', 'max:255'],
+            'comment' => ['nullable', 'string', 'max:2000'],
+            'project' => ['nullable', 'string', 'max:255'],
+            'country' => ['nullable', 'string', 'max:10'],
+            'page_url' => ['nullable', 'string', 'max:1000'],
+            'campaign_url' => ['nullable', 'string', 'max:1000'],
         ]);
+
+        $validated['name'] = trim(strip_tags($validated['name']));
+        $validated['phone'] = trim(strip_tags($validated['phone']));
+        if (!empty($validated['comment'])) {
+            $validated['comment'] = trim(strip_tags($validated['comment']));
+        }
 
         $ip = $request->ip();
 

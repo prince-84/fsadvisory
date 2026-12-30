@@ -109,7 +109,7 @@ Route::get('/sitemap/{slug}-sitemap', function (string $slug) {
 })->where('slug', '[a-zA-Z0-9\-_]+');
 
 // API & Form Leads Endpoints
-Route::post('/api/leads', [LeadController::class, 'store'])->name('leads.store');
+Route::post('/api/leads', [LeadController::class, 'store'])->middleware('throttle:15,1')->name('leads.store');
 Route::get('/api/detect-country', [LeadController::class, 'detectCountry'])->name('leads.detect-country');
 Route::get('/api/navbar-items', function (\Illuminate\Http\Request $request) {
     $currentSlug = $request->query('current_slug');
