@@ -718,8 +718,35 @@ html, body {
                     @endif
 
                     <!-- 3. Long Content (Full Article) -->
+                    @php
+                        $renderedBlogContent = preg_replace_callback('/<img\b[^>]*>/i', function ($m) use ($blog) {
+                            $tag = $m[0];
+                            $hasAlt = preg_match('/\balt\s*=\s*(["\'])(.*?)\1/i', $tag, $am) && trim($am[2]) !== '';
+                            if (!$hasAlt) {
+                                $altText = $blog->title;
+                                if (preg_match('/\bsrc\s*=\s*(["\'])(.*?)\1/i', $tag, $sm)) {
+                                    $base = pathinfo(parse_url($sm[2], PHP_URL_PATH) ?? '', PATHINFO_FILENAME);
+                                    $base = preg_replace('/^\d+_/', '', (string) $base);
+                                    $base = trim(preg_replace('/[-_]+/', ' ', $base));
+                                    if ($base !== '') {
+                                        $altText = ucfirst($base);
+                                    }
+                                }
+                                $altAttr = ' alt="' . e($altText) . '"';
+                                if (preg_match('/\balt\s*=\s*(["\'])\s*\1/i', $tag)) {
+                                    $tag = preg_replace('/\balt\s*=\s*(["\'])\s*\1/i', trim($altAttr), $tag, 1);
+                                } else {
+                                    $tag = preg_replace('/<img\b/i', '<img' . $altAttr, $tag, 1);
+                                }
+                            }
+                            if (!preg_match('/\bloading\s*=/i', $tag)) {
+                                $tag = preg_replace('/<img\b/i', '<img loading="lazy"', $tag, 1);
+                            }
+                            return $tag;
+                        }, (string) $blog->content);
+                    @endphp
                     <article class="blogArticleContent">
-                        {!! $blog->content !!}
+                        {!! $renderedBlogContent !!}
                     </article>
 
                 </div>

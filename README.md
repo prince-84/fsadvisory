@@ -7971,3 +7971,6 @@ is bi
   - Enforced `name` (`min:2`, safe character regex) + `strip_tags` sanitization on `name`, `phone`, `comment`.
   - Enforced international phone digit validation (`8–15` digits, exact `12` digits when starting with `92` for Pakistan `+92`, and rejection of repeated single-digit spam numbers) plus `email:rfc`.
 - Added `throttle:15,1` rate-limit middleware on `POST /api/leads` in `routes/web.php` to prevent automated spam submissions.
+
+## Part 311 — Auto SEO `alt` & `loading="lazy"` Fallback for Blog Body Images
+- Updated `resources/views/blogs/show.blade.php` to automatically inject a clean descriptive `alt` attribute (derived from the image filename slug or `$blog->title`) and `loading="lazy"` onto any `<img>` inside `$blog->content` that lacks an `alt` attribute, while preserving any custom `alt` set in the admin editor.
